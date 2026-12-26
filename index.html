@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFF7EC">
+<title>Sunny 영어 통화</title>
+<script>
+/* 테마 깜빡임 방지: 저장된 테마를 먼저 적용 */
+(function(){ try { var t = localStorage.getItem('ecb.theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();
+</script>
+<style>
+/* ============================================================
+   Design tokens (light / dark)
+   ============================================================ */
+:root {
+  --bg: #FFF7EC;
+  --bg-outer: #F1E4D1;
+  --glow: #FFE2B8;
+  --surface: #FFFFFF;
+  --surface-2: #FFF4E4;
+  --fill: #F3E7D6;
+  --text: #2A1F14;
+  --quiet: #735F4B;
+  --faint: #9A8773;
+  --line: rgba(90, 60, 20, 0.14);
+  --accent: #F59A18;
+  --accent-strong: #E18409;
+  --accent-ink: #8A4A00;
+  --accent-soft: #FFE6C1;
+  --on-accent: #2E1700;
+  --green: #0F7F53;
+  --green-soft: #DDF3E8;
+  --red: #D92D35;
+  --red-soft: #FFE5E6;
+  --warn-bg: #FFE9D4;
+  --warn-text: #6B3200;
+  --tip-bg: #FFF1C9;
+  --tip-text: #5A4100;
+  --face: #FFFDF7;
+  --eye: #F59A18;
+  --toast-bg: #2A1F14;
+  --toast-text: #FFF7EC;
+  --shadow-soft: 0 10px 28px rgba(120, 70, 10, 0.10);
+  --shadow-key: 0 8px 20px rgba(245, 154, 24, 0.30);
+  --focus: #C26A00;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15110C;
+    --bg-outer: #0B0805;
+    --glow: #33220F;
+    --surface: #221B13;
+    --surface-2: #2A2117;
+    --fill: #33281B;
+    --text: #F7EFE3;
+    --quiet: #C2B09B;
+    --faint: #8C7B69;
+    --line: rgba(255, 230, 190, 0.14);
+    --accent: #FFAE3B;
+    --accent-strong: #FFBE5C;
+    --accent-ink: #FFCB80;
+    --accent-soft: #4A3314;
+    --on-accent: #2A1600;
+    --green: #5CD6A0;
+    --green-soft: #173326;
+    --red: #FF6B70;
+    --red-soft: #3D1819;
+    --warn-bg: #3E2A14;
+    --warn-text: #FFD2A0;
+    --tip-bg: #3A2E12;
+    --tip-text: #FFE2A0;
+    --face: #FFF7E8;
+    --eye: #FF9F1C;
+    --toast-bg: #F7EFE3;
+    --toast-text: #1E160E;
+    --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
+    --shadow-key: 0 8px 22px rgba(255, 174, 59, 0.22);
+    --focus: #FFAE3B;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #15110C;
+  --bg-outer: #0B0805;
+  --glow: #33220F;
+  --surface: #221B13;
+  --surface-2: #2A2117;
+  --fill: #33281B;
+  --text: #F7EFE3;
+  --quiet: #C2B09B;
+  --faint: #8C7B69;
+  --line: rgba(255, 230, 190, 0.14);
+  --accent: #FFAE3B;
+  --accent-strong: #FFBE5C;
+  --accent-ink: #FFCB80;
+  --accent-soft: #4A3314;
+  --on-accent: #2A1600;
+  --green: #5CD6A0;
+  --green-soft: #173326;
+  --red: #FF6B70;
+  --red-soft: #3D1819;
+  --warn-bg: #3E2A14;
+  --warn-text: #FFD2A0;
+  --tip-bg: #3A2E12;
+  --tip-text: #FFE2A0;
+  --face: #FFF7E8;
+  --eye: #FF9F1C;
+  --toast-bg: #F7EFE3;
+  --toast-text: #1E160E;
+  --shadow-soft: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --shadow-key: 0 8px 22px rgba(255, 174, 59, 0.22);
+  --focus: #FFAE3B;
+  color-scheme: dark;
+}
+
+/* ============================================================
+   Base
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; height: 100%; }
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg-outer);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", "Segoe UI", Roboto, "Liberation Sans", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; }
+input { font: inherit; }
+p { margin: 0; }
+h1, h2, h3 { word-break: keep-all; }
+a { color: var(--accent-ink); font-weight: 700; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 8px; }
+.ic { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.app {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: var(--bg);
+}
+@media (min-width: 540px) {
+  .app { box-shadow: 0 0 70px rgba(60, 30, 0, 0.12); }
+}
+.screen { display: flex; flex-direction: column; min-height: 0; flex: none; height: 100dvh; overflow: hidden; }
+
+/* ============================================================
+   Top bar
+   ============================================================ */
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 10px 4px 16px; gap: 8px; flex: none;
+}
+.brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.brand-mark { width: 28px; height: 28px; color: var(--accent); flex: none; }
+.brand-name { font-size: 16px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+.top-actions { display: flex; align-items: center; gap: 2px; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: grid; place-items: center; color: var(--text); flex: none;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.icon-btn:hover { background: var(--fill); }
+.icon-btn:active { transform: scale(0.93); }
+.icon-btn .ic { width: 22px; height: 22px; }
+
+/* ============================================================
+   Home
+   ============================================================ */
+.screen.home {
+  background: radial-gradient(120% 46% at 50% 0%, var(--glow) 0%, transparent 72%) var(--bg);
+}
+.home-body {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px;
+  padding: 0 18px 8px;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+.home-dock {
+  flex: none; display: flex; flex-direction: column; gap: 8px;
+  padding: 8px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--bg);
+}
+.hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 0; }
+.char-hero { width: min(36vw, 132px); aspect-ratio: 1 / 1; position: relative; flex: none; }
+.char-hero::before {
+  content: ""; position: absolute; inset: 10%; border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 154, 24, 0.20) 0%, rgba(245, 154, 24, 0) 70%);
+  filter: blur(6px); pointer-events: none;
+}
+.hero-title {
+  margin: 2px 0 2px; font-size: 21px; line-height: 1.28; font-weight: 800;
+  letter-spacing: -0.02em; text-wrap: balance;
+}
+.hero-sub { color: var(--quiet); font-size: 13.5px; line-height: 1.5; }
+.mode-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%;
+  padding: 9px 12px 9px 16px; border-radius: 18px; background: var(--surface);
+  transition: transform 0.12s ease; flex: none;
+}
+.mode-row:active { transform: scale(0.985); }
+.mode-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.mode-label { font-size: 12px; color: var(--quiet); font-weight: 600; }
+.mode-value { font-size: 15px; font-weight: 700; }
+.mode-change {
+  flex: none; font-size: 13px; font-weight: 700; color: var(--accent-ink);
+  background: var(--accent-soft); padding: 8px 13px; border-radius: 999px;
+}
+.sc-head { display: flex; align-items: baseline; justify-content: space-between; margin: 2px 2px 8px; gap: 8px; }
+.sc-head h2 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.01em; }
+.sec-note { font-size: 12.5px; color: var(--quiet); flex: none; }
+.sc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sc-card {
+  display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left;
+  padding: 11px 13px 9px; border-radius: 18px; background: var(--surface);
+  min-height: 82px; transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+.sc-card:active { transform: scale(0.97); }
+.sc-card[aria-checked="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); }
+.sc-card:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 66px; }
+.sc-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.01em; }
+.sc-sub { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+.sc-meta { margin-top: auto; padding-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--accent-ink); }
+.ai-card {
+  background: var(--surface); border-radius: 18px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.ai-card-title { font-size: 16px; font-weight: 800; }
+.ai-card-sub { font-size: 13px; color: var(--quiet); line-height: 1.5; }
+.topic-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.topic-pill { font-size: 12.5px; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); padding: 5px 10px; border-radius: 999px; }
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 60px; padding: 0 22px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent);
+  font-size: 18px; font-weight: 800; letter-spacing: -0.01em; width: 100%;
+  box-shadow: var(--shadow-key);
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+.btn-primary:active { transform: scale(0.97); filter: brightness(0.96); }
+.btn-primary .ic { width: 22px; height: 22px; }
+.btn-quiet {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 0 16px; border-radius: 999px; width: 100%;
+  background: var(--surface); font-size: 15px; font-weight: 700;
+  transition: transform 0.12s ease;
+}
+.btn-quiet:active { transform: scale(0.97); }
+.btn-quiet .ic { width: 18px; height: 18px; }
+
+.help {
+  margin-top: 2px; background: var(--surface); border-radius: 18px; padding: 0 16px; flex: none;
+}
+.help summary, .transcript summary, .sum-tr summary, .adv summary {
+  list-style: none; cursor: pointer;
+}
+.help summary::-webkit-details-marker,
+.transcript summary::-webkit-details-marker,
+.sum-tr summary::-webkit-details-marker,
+.adv summary::-webkit-details-marker { display: none; }
+.help summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 11px 0; font-size: 14px; font-weight: 700; min-height: 44px;
+}
+.chevs {
+  width: 9px; height: 9px; border-right: 2px solid var(--quiet); border-bottom: 2px solid var(--quiet);
+  transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s ease; flex: none; margin-right: 5px;
+}
+details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px); }
+.help-body { padding: 0 0 14px; font-size: 13.5px; line-height: 1.62; color: var(--quiet); display: flex; flex-direction: column; gap: 8px; }
+.help-body b { color: var(--text); }
+.help-body ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
+.help-body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: var(--fill); padding: 1px 6px; border-radius: 6px; color: var(--text); word-break: break-all; }
+
+/* ============================================================
+   Character SVG
+   ============================================================ */
+.char-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.char-svg .ch-ring {
+  fill: none; stroke: var(--accent); stroke-width: 5; opacity: 0;
+  transform-box: fill-box; transform-origin: center;
+}
+.char-svg .ch-face { fill: var(--face); stroke: var(--accent); stroke-width: 7; }
+.char-svg .ch-eye { fill: var(--eye); }
+.char-svg .ch-bob { transform-box: fill-box; transform-origin: center; animation: bob 4.8s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.char-svg .ch-head { transform-box: fill-box; transform-origin: 50% 55%; transition: transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1); }
+.char-svg .ch-eyes, .char-svg .ch-mouths { opacity: 1; }
+.char-svg .ch-eyes, .char-svg .ch-mouth {
+  opacity: 0; transition: opacity 0.16s ease, transform 0.28s cubic-bezier(0.34, 1.5, 0.64, 1);
+}
+.char-svg .ch-eyes { transform-box: fill-box; transform-origin: center; }
+.char-svg .ch-mouth { fill: none; stroke: var(--eye); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.char-svg .m-happy, .char-svg .m-speak { transform-box: fill-box; transform-origin: center; stroke: none; fill: var(--eye); }
+.char-svg .ch-eye-line { fill: none; stroke: var(--eye); stroke-width: 13; stroke-linecap: round; }
+.char-svg .ch-eye-white { fill: #FFFFFF; stroke: var(--eye); stroke-width: 6; }
+.char-svg .ch-pupil { fill: var(--eye); }
+.char-svg .ch-pupil { transform-box: fill-box; transform-origin: center; }
+
+/* idle: gentle blink + calm smile */
+.char-svg[data-state="idle"] .eyes-normal .ch-eye {
+  animation: blink 4.4s infinite; transform-box: fill-box; transform-origin: center;
+}
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 94%, 96% { transform: scaleY(0.1); } }
+.char-svg[data-state="idle"] .eyes-normal,
+.char-svg[data-state="idle"] .m-idle { opacity: 1; }
+
+/* listening: wider eyes, tilted head, closed mouth, mic pulse */
+.char-svg[data-state="listening"] .eyes-normal { opacity: 1; transform: scale(1.18); }
+.char-svg[data-state="listening"] .m-listen { opacity: 1; }
+.char-svg[data-state="listening"] .ch-head { transform: rotate(-6deg) translateY(4px); }
+.char-svg[data-state="listening"] .ch-ring.ring1 { animation: halo 1.5s ease-out infinite; }
+.char-svg[data-state="listening"] .ch-ring.ring2 { animation: halo 1.5s ease-out 0.55s infinite; }
+@keyframes halo {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.14); opacity: 0; }
+}
+
+/* thinking: pupils wander up and sideways, pursed mouth */
+.char-svg[data-state="thinking"] .eyes-think { opacity: 1; }
+.char-svg[data-state="thinking"] .m-think { opacity: 1; }
+.char-svg[data-state="thinking"] .ch-head { transform: rotate(3deg) translateY(-3px); }
+.char-svg[data-state="thinking"] .ch-pupil { animation: lookAround 2.2s ease-in-out infinite; }
+@keyframes lookAround {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(8px, -9px); }
+  50% { transform: translate(9px, -2px); }
+  75% { transform: translate(2px, -10px); }
+}
+
+/* speaking: mouth opens and closes rhythmically (ry set by JS) */
+.char-svg[data-state="speaking"] .eyes-normal { opacity: 1; transform: scale(1.04); }
+.char-svg[data-state="speaking"] .m-speak { opacity: 1; }
+.char-svg[data-state="speaking"] .ch-head { transform: rotate(-2deg); }
+
+/* happy: crescent eyes + big open smile + little pop */
+.char-svg[data-state="happy"] .eyes-happy { opacity: 1; }
+.char-svg[data-state="happy"] .m-happy { opacity: 1; }
+.char-svg[data-state="happy"] .ch-head { animation: happyPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) 1; }
+.char-svg[data-state="happy"] .ch-bob { animation: bobFast 1.5s ease-in-out infinite; }
+@keyframes happyPop { 0% { transform: scale(1) rotate(0deg); } 45% { transform: scale(1.06) rotate(-4deg); } 100% { transform: scale(1) rotate(0deg); } }
+@keyframes bobFast { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+/* ============================================================
+   Call screen
+   ============================================================ */
+.call-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 16px 4px; flex: none; min-height: 48px;
+}
+.call-chip {
+  font-size: 12.5px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft);
+  padding: 6px 12px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 72%;
+}
+.call-timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; color: var(--quiet); flex: none; }
+.call-stage {
+  flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overflow-anchor: none;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 2px 18px 8px;
+}
+.char-stage { width: min(36vw, 148px, 20vh); aspect-ratio: 1 / 1; flex: none; position: relative; margin-top: 2px; }
+.call-identity { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.call-name { font-size: 12px; font-weight: 800; letter-spacing: 0.03em; color: var(--accent-ink); line-height: 1.4; }
+.call-status { font-size: 13.5px; font-weight: 600; color: var(--quiet); text-align: center; min-height: 20px; padding: 0 6px; line-height: 1.45; }
+.subtitle {
+  width: 100%; min-height: 78px; background: var(--surface); border-radius: 20px;
+  padding: 12px 15px; display: flex; flex-direction: column; gap: 4px; justify-content: center;
+}
+.sub-en { font-size: 18px; line-height: 1.36; font-weight: 700; letter-spacing: -0.005em; overflow-wrap: anywhere; word-break: normal; }
+.sub-ko { font-size: 13.5px; line-height: 1.42; color: var(--quiet); font-weight: 500; }
+.sub-en.is-interim { font-weight: 600; color: var(--accent-ink); }
+.sub-off-hint { font-size: 14px; color: var(--quiet); text-align: center; }
+.tip {
+  width: 100%; background: var(--tip-bg); color: var(--tip-text); border-radius: 16px;
+  padding: 9px 13px; display: flex; flex-direction: column; gap: 1px; flex: none;
+}
+.tip-label { font-size: 11.5px; font-weight: 800; opacity: 0.85; }
+.tip-text { font-size: 13.5px; line-height: 1.48; font-weight: 600; }
+.hints { width: 100%; display: flex; flex-direction: column; gap: 4px; flex: none; }
+.hints-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 0 4px; }
+.hints-title { font-size: 12.5px; font-weight: 800; color: var(--quiet); flex: none; }
+.hints-note { margin: 0 4px; font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+.hint-list {
+  display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px;
+  scroll-snap-type: x mandatory; scrollbar-width: none; min-width: 0;
+}
+.hint-list::-webkit-scrollbar { display: none; }
+.hint-chip {
+  flex: 0 0 auto; max-width: 86%; scroll-snap-align: start;
+  background: var(--surface); border-radius: 16px; padding: 9px 14px 10px;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.hint-en { font-size: 15px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; word-break: normal; }
+.hint-ko { font-size: 12.5px; color: var(--quiet); }
+.notice {
+  width: 100%; background: var(--warn-bg); color: var(--warn-text); border-radius: 16px;
+  padding: 10px 14px; font-size: 13px; line-height: 1.52; font-weight: 600; flex: none;
+}
+
+.call-dock {
+  flex: none; display: flex; flex-direction: column; gap: 8px;
+  padding: 4px 14px calc(10px + env(safe-area-inset-bottom));
+}
+.transcript { background: var(--surface); border-radius: 16px; overflow: hidden; }
+.transcript summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 0 14px; min-height: 44px; font-size: 13.5px; font-weight: 700;
+}
+.tr-sum-left { display: flex; align-items: center; gap: 8px; }
+.tr-count { font-weight: 600; color: var(--quiet); font-size: 12.5px; }
+.tr-list { max-height: 150px; overflow-y: auto; padding: 0 14px 10px; display: flex; flex-direction: column; gap: 8px; }
+.tr-item { display: flex; flex-direction: column; gap: 0; }
+.tr-who { font-size: 11px; font-weight: 800; color: var(--quiet); }
+.tr-item.bot .tr-who { color: var(--accent-ink); }
+.tr-en { font-size: 14px; line-height: 1.42; font-weight: 600; }
+.tr-ko { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+
+.textbar {
+  display: flex; align-items: center; gap: 8px; background: var(--surface);
+  border-radius: 999px; padding: 4px 4px 4px 16px; min-height: 52px;
+}
+.textbar:has(.text-input:focus) { box-shadow: 0 0 0 2px var(--accent); }
+.text-input {
+  flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px;
+  color: var(--text); outline: none; height: 44px; line-height: 44px; padding: 0;
+}
+.text-input::placeholder { color: var(--faint); font-size: 14px; }
+.send-btn {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--accent);
+  color: var(--on-accent); display: grid; place-items: center; transition: transform 0.12s ease;
+}
+.send-btn:active { transform: scale(0.93); }
+.send-btn .ic { width: 19px; height: 19px; }
+
+.tool-row { display: flex; gap: 8px; }
+.tool {
+  flex: 1; min-height: 44px; border-radius: 999px; background: var(--surface);
+  font-size: 13.5px; font-weight: 600; color: var(--quiet);
+  display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0 6px;
+  transition: transform 0.12s ease; white-space: nowrap; min-width: 0;
+}
+.tool:active { transform: scale(0.97); }
+.tool b { font-weight: 800; color: var(--text); }
+
+.ctl-row { display: flex; align-items: flex-start; justify-content: center; gap: 28px; padding-top: 2px; }
+.ctl-col { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 88px; flex: none; }
+.round-label { font-size: 11.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.round {
+  display: grid; place-items: center; border-radius: 50%;
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+  touch-action: manipulation; -webkit-user-select: none; user-select: none;
+}
+.round:active { transform: scale(0.94); }
+.round-mic { width: 60px; height: 60px; background: var(--surface); color: var(--text); }
+.round-mic .ic { width: 26px; height: 26px; }
+.round-mic .ic-micoff { display: none; }
+.round-mic.is-off { color: var(--quiet); }
+.round-mic.is-off .ic-mic { display: none; }
+.round-mic.is-off .ic-micoff { display: block; }
+.round-mic.is-rec { background: var(--accent); color: var(--on-accent); animation: micPulse 1.15s ease-out infinite; }
+.round-mic.is-ptt { touch-action: none; }
+@keyframes micPulse {
+  0% { box-shadow: 0 0 0 0 rgba(245, 154, 24, 0.55); }
+  100% { box-shadow: 0 0 0 15px rgba(245, 154, 24, 0); }
+}
+.round-end { width: 72px; height: 72px; background: var(--red); color: #FFFFFF; box-shadow: 0 8px 18px rgba(217, 45, 53, 0.28); }
+.round-end .ic { width: 30px; height: 30px; transform: rotate(135deg); }
+.round-replay { width: 52px; height: 52px; background: var(--surface); color: var(--text); margin-top: 4px; }
+.round-replay .ic { width: 22px; height: 22px; }
+.round-replay.is-playing { background: var(--accent-soft); color: var(--accent-ink); }
+
+/* ============================================================
+   Summary
+   ============================================================ */
+.sum-head-title { font-size: 16px; font-weight: 800; }
+.icon-btn-spacer { width: 44px; flex: none; }
+.summary-body {
+  flex: 1; padding: 0 18px 16px; display: flex; flex-direction: column; gap: 12px;
+  overflow-y: auto;
+}
+.sum-hero { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
+.char-sum { width: 118px; aspect-ratio: 1 / 1; flex: none; }
+.sum-title { margin: 2px 0 0; font-size: 23px; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+.sum-sub { color: var(--quiet); font-size: 13.5px; }
+.sum-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { background: var(--surface); border-radius: 18px; padding: 11px 6px 10px; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.stat b { font-size: 22px; font-weight: 800; line-height: 1.2; }
+.stat span { font-size: 12px; color: var(--quiet); font-weight: 600; }
+.sum-sec { background: var(--surface); border-radius: 20px; padding: 13px 14px 6px; }
+.sum-sec h2 { margin: 0 0 4px 2px; font-size: 15px; font-weight: 800; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sec-hint { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+.learn-list { list-style: none; margin: 0; padding: 0; }
+.learn-item { display: flex; align-items: center; gap: 11px; padding: 8px 0; }
+.say-btn {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft);
+  color: var(--accent-ink); display: grid; place-items: center; transition: transform 0.12s ease, background 0.15s ease;
+}
+.say-btn:active { transform: scale(0.93); }
+.say-btn .ic { width: 20px; height: 20px; }
+.say-btn.is-playing { background: var(--accent); color: var(--on-accent); }
+.learn-text { min-width: 0; }
+.learn-en { font-size: 15px; font-weight: 700; line-height: 1.38; overflow-wrap: anywhere; word-break: normal; }
+.learn-ko { font-size: 12.5px; color: var(--quiet); line-height: 1.4; }
+.corr-item { display: flex; gap: 8px; padding: 7px 2px 9px; font-size: 13.5px; line-height: 1.55; font-weight: 500; }
+.corr-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 8px; }
+.sum-empty { padding: 4px 2px 12px; font-size: 13.5px; color: var(--quiet); line-height: 1.5; }
+.sum-tr { background: var(--surface); border-radius: 18px; padding: 0 14px; }
+.sum-tr summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; font-size: 13.5px; font-weight: 700; }
+.sum-tr .tr-list { max-height: 220px; padding: 0 0 12px; }
+.summary-foot {
+  flex: none; display: flex; flex-direction: column; gap: 8px;
+  padding: 10px 18px calc(14px + env(safe-area-inset-bottom)); background: var(--bg);
+}
+.summary-foot .btn-primary { min-height: 54px; font-size: 16.5px; }
+
+/* ============================================================
+   Settings sheet
+   ============================================================ */
+.modal {
+  position: fixed; inset: 0; z-index: 60; display: flex; align-items: flex-end; justify-content: center;
+  background: rgba(20, 12, 4, 0.46);
+}
+.modal-sheet {
+  width: 100%; max-width: 480px; max-height: 91dvh; background: var(--bg);
+  border-radius: 26px 26px 0 0; display: flex; flex-direction: column;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -12px 44px rgba(0, 0, 0, 0.28);
+  animation: sheetUp 0.22s ease-out;
+}
+@keyframes sheetUp { from { transform: translateY(36px); opacity: 0.5; } to { transform: translateY(0); opacity: 1; } }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 8px 4px 20px; flex: none; }
+.sheet-head h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.sheet-body { overflow-y: auto; padding: 4px 18px 24px; display: flex; flex-direction: column; gap: 18px; }
+.sheet-body section h3 { margin: 0 0 8px 2px; font-size: 14px; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+.sheet-note { margin: 6px 0 0; font-size: 12.5px; line-height: 1.56; color: var(--quiet); }
+.badge { font-size: 11px; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); padding: 2px 8px; border-radius: 999px; }
+.seg { display: flex; gap: 4px; background: var(--fill); padding: 4px; border-radius: 16px; }
+.seg-opt {
+  flex: 1; min-height: 44px; border-radius: 12px; font-size: 13.5px; font-weight: 700; color: var(--quiet);
+  padding: 6px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  text-align: center; line-height: 1.3; transition: background 0.15s ease, color 0.15s ease; min-width: 0;
+}
+.seg-opt:active { transform: scale(0.97); }
+.seg-opt small { font-size: 11px; font-weight: 500; opacity: 0.9; }
+.seg-opt[aria-checked="true"] { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07); }
+.seg-vert { flex-direction: column; }
+.seg-vert .seg-opt { align-items: flex-start; text-align: left; padding: 10px 14px; min-height: 58px; }
+.seg-opt.ai-on[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+.field-row { display: flex; gap: 8px; }
+.field-input {
+  flex: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 14px; background: var(--surface);
+  padding: 0 14px; font-size: 16px; color: var(--text); outline: 2px solid transparent;
+}
+.field-input:focus { outline-color: var(--accent); }
+.field-input.is-nudge { outline-color: var(--red); }
+.btn-small {
+  flex: none; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--accent);
+  color: var(--on-accent); font-weight: 800; font-size: 14px; transition: transform 0.12s ease;
+}
+.btn-small:active { transform: scale(0.96); }
+.btn-small.danger { background: var(--surface); color: var(--red); }
+.key-status { margin-top: 8px; font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+.key-status.ok { color: var(--green); }
+.adv { margin-top: 6px; }
+.adv summary { font-size: 13px; font-weight: 700; color: var(--quiet); padding: 8px 0; min-height: 40px; display: flex; align-items: center; }
+.adv-input { width: 100%; min-height: 46px; border: 0; border-radius: 12px; background: var(--surface); padding: 0 12px; font-size: 15px; color: var(--text); outline: 2px solid transparent; }
+.adv-input:focus { outline-color: var(--accent); }
+.key-actions { display: flex; gap: 8px; margin-top: 10px; }
+.key-actions .btn-small { flex: 1; }
+
+/* ============================================================
+   Toast
+   ============================================================ */
+.toast {
+  position: fixed; left: 50%; bottom: calc(26px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 12px); z-index: 90; max-width: 88vw; text-align: center;
+  background: var(--toast-bg); color: var(--toast-text); font-size: 13.5px; font-weight: 700;
+  padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ============================================================
+   Short screens & motion preferences
+   ============================================================ */
+@media (max-height: 700px) {
+  .char-stage { width: min(32vw, 126px, 18vh); }
+  .char-hero { width: min(32vw, 108px); }
+  .subtitle { min-height: 66px; padding: 9px 13px; }
+  .sub-en { font-size: 16.5px; }
+  .ctl-row { gap: 20px; }
+  .round-end { width: 64px; height: 64px; }
+  .round-end .ic { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .char-svg .ch-bob, .char-svg[data-state="idle"] .eyes-normal .ch-eye,
+  .char-svg[data-state="thinking"] .ch-pupil, .char-svg .ch-ring,
+  .char-svg[data-state="happy"] .ch-head, .round-mic.is-rec { animation: none !important; }
+  .char-svg[data-state="listening"] .ch-ring.ring1 { opacity: 0.4; }
+  .modal-sheet { animation: none; }
+}
+</style>
+</head>
+<body>
+<!-- Icon shelf (inline SVG symbols) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="ic-mic" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4"/><path d="M8 23h8"/></symbol>
+    <symbol id="ic-micoff" viewBox="0 0 24 24"><path d="M1 1l22 22"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/><path d="M15 9.34V4a3 3 0 0 0-5.94-.6"/><path d="M17 16.95A7 7 0 0 1 5 12v-2"/><path d="M19 10v2a7 7 0 0 1-.11 1.23"/><path d="M12 19v4"/><path d="M8 23h8"/></symbol>
+    <symbol id="ic-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+    <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M4.93 4.93l1.7 1.7M17.37 17.37l1.7 1.7M2 12h2.4M19.6 12H22M4.93 19.07l1.7-1.7M17.37 6.63l1.7-1.7"/></symbol>
+    <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+    <symbol id="ic-auto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="ic-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></symbol>
+    <symbol id="ic-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="ic-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- ============================ HOME ============================ -->
+  <section class="screen home" id="screenHome" aria-label="홈">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13.2" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <rect x="10.4" y="9.6" width="2.8" height="7.4" rx="1.4" fill="currentColor"/>
+          <rect x="18.8" y="9.6" width="2.8" height="7.4" rx="1.4" fill="currentColor"/>
+          <path d="M9.2 19 Q16 26 22.8 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Sunny English Call</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기" title="테마">
+          <svg class="ic" aria-hidden="true"><use id="themeIconUse" href="#ic-auto"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="설정 열기" title="설정">
+          <svg class="ic" aria-hidden="true"><use href="#ic-gear"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="home-body">
+      <section class="hero">
+        <div class="char-hero" data-char aria-hidden="true"></div>
+        <h1 class="hero-title">영어, 전화 걸듯 말해 보세요</h1>
+        <p class="hero-sub"><span id="heroSub1">Sunny와 2분이면 끝나는 상황극 영어 통화</span><br><span id="heroSub2">무료 · API 키 없이 바로 돼요</span></p>
+      </section>
+
+      <button class="mode-row" id="modeRow" type="button" aria-haspopup="dialog">
+        <span class="mode-text">
+          <span class="mode-label">대화 모드</span>
+          <span class="mode-value" id="modeValue">무료 상황극 모드</span>
+        </span>
+        <span class="mode-change">변경</span>
+      </button>
+
+      <section class="scenarios" aria-labelledby="scTitle" id="scSection">
+        <div class="sc-head">
+          <h2 id="scTitle">어떤 상황으로 연습할까요?</h2>
+          <span class="sec-note" id="scNote">5가지 상황</span>
+        </div>
+        <div class="sc-grid" id="scGrid" role="radiogroup" aria-labelledby="scTitle"></div>
+        <div class="ai-card" id="aiCard" hidden>
+          <div class="ai-card-title">자유 주제로 수다 떨기</div>
+          <div class="ai-card-sub">영어로 편하게 말해 보세요. Sunny가 받아 주고, 문장도 바로 고쳐 줘요.</div>
+          <div class="topic-row">
+            <span class="topic-pill">오늘 하루</span>
+            <span class="topic-pill">여행 계획</span>
+            <span class="topic-pill">좋아하는 음식</span>
+            <span class="topic-pill">주말 이야기</span>
+          </div>
+        </div>
+      </section>
+
+      <details class="help" id="helpPanel">
+        <summary>
+          <span>도움말 · 마이크가 안 될 때</span>
+          <span class="chevs" aria-hidden="true"></span>
+        </summary>
+        <div class="help-body">
+          <p><b>마이크 사용 팁 (안드로이드 크롬 · PC 크롬)</b></p>
+          <ul>
+            <li>Chrome은 <code>https://</code> 주소나 <code>localhost</code>에서만 마이크를 허용해요. HTML 파일을 그냥 열면(<code>file://</code> 또는 <code>content://</code>) 마이크 권한이 막힐 수 있어요.</li>
+            <li>마이크가 안 되면 <b>아래 입력창에 영어로 타이핑</b>해서 똑같이 대화를 연습할 수 있어요. 읽어주기(목소리)는 파일로 열어도 대개 됩니다.</li>
+            <li>안드로이드 폰에서 마이크를 쓰려면 이 파일을 <b>GitHub Pages 같은 HTTPS 주소</b>에 올려서 여는 게 가장 안정적이에요. PC에서는 폴더에서 <code>python -m http.server</code>를 실행하고 <code>http://localhost:8000/english-call-buddy.html</code>로 열어도 돼요.</li>
+            <li>처음에 뜨는 <b>"마이크 허용"</b>을 눌러 주세요. 한 번 거절했다면 주소창의 자물쇠(사이트 설정) → 마이크 → 허용으로 바꾸면 돼요.</li>
+            <li>음성 인식은 인터넷 연결이 필요해요(크롬이 구글 서버에서 영어를 알아들어요). 목소리는 기기에 있는 영어(en-US) 음성을 자동으로 골라 써요.</li>
+            <li>이 앱은 무료 기능만 써요. 결제 유도는 없어요. 'AI 자유 대화'는 설정에서 <b>본인 Gemini API 키</b>를 넣었을 때만 켜지고, 키는 이 브라우저(localStorage)에만 저장돼요.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="home-dock">
+      <button class="btn-primary" id="startBtn" type="button">
+        <svg class="ic" aria-hidden="true"><use href="#ic-phone"/></svg>
+        <span id="startLabel">통화 시작</span>
+      </button>
+      <button class="btn-quiet" id="lastSummaryBtn" type="button" hidden>
+        <svg class="ic" aria-hidden="true"><use href="#ic-book"/></svg>
+        <span id="lastSummaryLabel">지난 통화 복습</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================ CALL ============================ -->
+  <section class="screen call" id="screenCall" aria-label="영어 통화" hidden>
+    <header class="call-head">
+      <div class="call-chip" id="callModeChip">무료 상황극</div>
+      <div class="call-timer" id="callTimer" aria-label="통화 시간">00:00</div>
+    </header>
+
+    <div class="call-stage" id="callStage">
+      <div class="char-stage" data-char aria-hidden="true"></div>
+      <div class="call-identity">
+        <span class="call-name">SUNNY</span>
+        <span class="call-status" id="callStatus" aria-live="polite">연결 중…</span>
+      </div>
+
+      <div class="subtitle" id="subtitleBox" aria-live="polite">
+        <p class="sub-en" id="subEn"></p>
+        <p class="sub-ko" id="subKo"></p>
+        <p class="sub-off-hint" id="subOffHint" hidden>자막이 꺼져 있어요. 들으면서 따라 말해 보세요.</p>
+      </div>
+
+      <div class="tip" id="tipBox" hidden>
+        <span class="tip-label">교정 팁</span>
+        <p class="tip-text" id="tipText"></p>
+      </div>
+
+      <div class="hints" id="hintsBox" hidden>
+        <div class="hints-head">
+          <span class="hints-title">이렇게 말해 보세요</span>
+        </div>
+        <div class="hint-list" id="hintList"></div>
+        <p class="hints-note" id="hintNote" hidden></p>
+      </div>
+
+      <div class="notice" id="noticeBox" role="alert" hidden></div>
+    </div>
+
+    <div class="call-dock">
+      <details class="transcript" id="transcriptPanel">
+        <summary>
+          <span class="tr-sum-left"><span>대화 스크립트</span><span class="tr-count" id="trCount">0개</span></span>
+          <span class="chevs" aria-hidden="true"></span>
+        </summary>
+        <div class="tr-list" id="trList"></div>
+      </details>
+
+      <form class="textbar" id="textForm" autocomplete="off" novalidate>
+        <input class="text-input" id="textInput" type="text" lang="en" enterkeyhint="send"
+               placeholder="영어로 입력 (예: I'd like a latte, please.)"
+               aria-label="영어로 답 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+        <button class="send-btn" id="sendBtn" type="submit" aria-label="보내기">
+          <svg class="ic" aria-hidden="true"><use href="#ic-send"/></svg>
+        </button>
+      </form>
+
+      <div class="tool-row">
+        <button class="tool" id="tglSub" type="button" aria-pressed="true" aria-label="자막 켜기 끄기">자막 <b id="subLabel">ON</b></button>
+        <button class="tool" id="tglSpeed" type="button" aria-label="말 속도 바꾸기">속도 <b id="speedLabel">보통</b></button>
+        <button class="tool" id="tglTalk" type="button" aria-label="듣기 방식 바꾸기">듣기 <b id="talkLabel">자동</b></button>
+      </div>
+
+      <div class="ctl-row">
+        <div class="ctl-col">
+          <button class="round round-mic" id="micBtn" type="button" aria-label="마이크 끄기" aria-pressed="true">
+            <svg class="ic ic-mic" aria-hidden="true"><use href="#ic-mic"/></svg>
+            <svg class="ic ic-micoff" aria-hidden="true"><use href="#ic-micoff"/></svg>
+          </button>
+          <span class="round-label" id="micLabel">마이크 켜짐</span>
+        </div>
+        <div class="ctl-col">
+          <button class="round round-end" id="endBtn" type="button" aria-label="통화 종료">
+            <svg class="ic" aria-hidden="true"><use href="#ic-phone"/></svg>
+          </button>
+          <span class="round-label">통화 종료</span>
+        </div>
+        <div class="ctl-col">
+          <button class="round round-replay" id="replayBtn" type="button" aria-label="Sunny 마지막 문장 다시 듣기">
+            <svg class="ic" aria-hidden="true"><use href="#ic-volume"/></svg>
+          </button>
+          <span class="round-label">다시 듣기</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ SUMMARY ============================ -->
+  <section class="screen summary" id="screenSummary" aria-label="통화 요약" hidden>
+    <header class="call-head">
+      <button class="icon-btn" id="sumCloseBtn" type="button" aria-label="홈으로">
+        <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+      </button>
+      <div class="sum-head-title">통화 요약</div>
+      <span class="icon-btn-spacer" aria-hidden="true"></span>
+    </header>
+
+    <div class="summary-body">
+      <div class="sum-hero">
+        <div class="char-sum" data-char aria-hidden="true"></div>
+        <h1 class="sum-title" id="sumTitle">수고했어요!</h1>
+        <p class="sum-sub" id="sumSub"></p>
+      </div>
+
+      <div class="sum-stats">
+        <div class="stat"><b id="statTurns">0</b><span>말한 문장</span></div>
+        <div class="stat"><b id="statTime">0:00</b><span>통화 시간</span></div>
+        <div class="stat"><b id="statTips">0</b><span>교정 팁</span></div>
+      </div>
+
+      <section class="sum-sec" id="sumLearnSec">
+        <h2>오늘의 표현 <span class="sec-hint">버튼을 누르면 다시 들려줘요</span></h2>
+        <ul class="learn-list" id="sumLearns"></ul>
+      </section>
+
+      <section class="sum-sec" id="sumTipSec">
+        <h2>교정 팁</h2>
+        <div id="sumTips"></div>
+      </section>
+
+      <details class="sum-tr" id="sumTrDetails">
+        <summary>
+          <span>대화 스크립트 다시 보기</span>
+          <span class="tr-sum-left"><span class="tr-count" id="sumTrCount"></span><span class="chevs" aria-hidden="true"></span></span>
+        </summary>
+        <div class="tr-list" id="sumTrList"></div>
+      </details>
+    </div>
+
+    <footer class="summary-foot">
+      <button class="btn-primary" id="sumAgainBtn" type="button"><span id="sumAgainLabel">다시 연습하기</span></button>
+      <button class="btn-quiet" id="sumHomeBtn" type="button">홈으로</button>
+    </footer>
+  </section>
+
+  <!-- ============================ SETTINGS SHEET ============================ -->
+  <div class="modal" id="settingsModal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+      <div class="sheet-head">
+        <h2 id="setTitle">설정</h2>
+        <button class="icon-btn" id="setCloseBtn" type="button" aria-label="설정 닫기">
+          <svg class="ic" aria-hidden="true"><use href="#ic-x"/></svg>
+        </button>
+      </div>
+      <div class="sheet-body">
+
+        <section>
+          <h3>대화 모드</h3>
+          <div class="seg seg-vert" id="setMode" role="radiogroup" aria-label="대화 모드">
+            <button class="seg-opt" type="button" role="radio" data-mode="free" aria-checked="true">
+              <span>무료 상황극 모드</span>
+              <small>5가지 상황극을 API 키 없이 · 무료</small>
+            </button>
+            <button class="seg-opt ai-on" type="button" role="radio" data-mode="ai" aria-checked="false">
+              <span>AI 자유 대화 모드</span>
+              <small>내 Gemini API 키로 어떤 주제든 + 실시간 문장 교정</small>
+            </button>
+          </div>
+        </section>
+
+        <section>
+          <h3>Gemini API 키 <span class="badge">선택 · AI 모드 전용</span></h3>
+          <p class="sheet-note">AI 자유 대화를 쓸 때만 필요해요. 키가 없으면 무료 상황극 모드로 바로 동작해요.</p>
+          <div class="field-row" style="margin-top:8px">
+            <input class="field-input" id="keyInput" type="password" placeholder="AIza…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gemini API 키">
+            <button class="btn-small" id="keySaveBtn" type="button">저장</button>
+          </div>
+          <div class="key-status" id="keyStatus">저장된 키 없음</div>
+          <details class="adv">
+            <summary><span>고급 · 모델 이름 바꾸기</span><span class="chevs" style="margin-left:8px" aria-hidden="true"></span></summary>
+            <input class="adv-input" id="modelInput" type="text" placeholder="gemini-3.5-flash-lite" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Gemini 모델 이름">
+            <p class="sheet-note">비워 두면 기본 모델(gemini-3.5-flash-lite)을 써요.</p>
+          </details>
+          <div class="key-actions">
+            <button class="btn-small danger" id="keyClearBtn" type="button" hidden>저장된 키 삭제</button>
+          </div>
+          <p class="sheet-note">키는 <b>이 브라우저(localStorage)에만</b> 저장되고, AI 자유 대화를 할 때만 Google Gemini 서버로 보내요. 키는 <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio</a>에서 발급받을 수 있어요.</p>
+        </section>
+
+        <section>
+          <h3>말 속도</h3>
+          <div class="seg" id="setSpeed" role="radiogroup" aria-label="말 속도">
+            <button class="seg-opt" type="button" role="radio" data-speed="slow" aria-checked="false">느리게</button>
+            <button class="seg-opt" type="button" role="radio" data-speed="normal" aria-checked="true">보통</button>
+            <button class="seg-opt" type="button" role="radio" data-speed="fast" aria-checked="false">빠르게</button>
+          </div>
+        </section>
+
+        <section>
+          <h3>듣기 방식</h3>
+          <div class="seg" id="setTalk" role="radiogroup" aria-label="듣기 방식">
+            <button class="seg-opt" type="button" role="radio" data-talk="auto" aria-checked="true">자동 듣기</button>
+            <button class="seg-opt" type="button" role="radio" data-talk="ptt" aria-checked="false">누르고 말하기</button>
+          </div>
+          <p class="sheet-note">자동 듣기: Sunny가 말을 마치면 마이크가 저절로 켜져요. 누르고 말하기: 마이크 버튼을 누르고 있는 동안만 들어요.</p>
+        </section>
+
+        <section>
+          <h3>자막 (영어 + 한국어 뜻)</h3>
+          <div class="seg" id="setSubs" role="radiogroup" aria-label="자막 표시">
+            <button class="seg-opt" type="button" role="radio" data-subs="1" aria-checked="true">표시</button>
+            <button class="seg-opt" type="button" role="radio" data-subs="0" aria-checked="false">숨김</button>
+          </div>
+        </section>
+
+        <section>
+          <h3>화면 테마</h3>
+          <div class="seg" id="setTheme" role="radiogroup" aria-label="화면 테마">
+            <button class="seg-opt" type="button" role="radio" data-theme="system" aria-checked="true">시스템</button>
+            <button class="seg-opt" type="button" role="radio" data-theme="light" aria-checked="false">라이트</button>
+            <button class="seg-opt" type="button" role="radio" data-theme="dark" aria-checked="false">다크</button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<!-- Character SVG template (cloned into every [data-char]) -->
+<template id="tplChar">
+  <svg class="char-svg" data-state="idle" viewBox="0 0 400 400" role="img" aria-label="Sunny 캐릭터">
+    <g class="ch-halo">
+      <circle class="ch-ring ring1" cx="200" cy="200" r="168"/>
+      <circle class="ch-ring ring2" cx="200" cy="200" r="168"/>
+    </g>
+    <g class="ch-bob">
+      <g class="ch-head">
+        <circle class="ch-face" cx="200" cy="200" r="160"/>
+        <g class="ch-eyes eyes-normal">
+          <rect class="ch-eye" x="162.5" y="139" width="13" height="40" rx="6.5"/>
+          <rect class="ch-eye" x="224.5" y="139" width="13" height="40" rx="6.5"/>
+        </g>
+        <g class="ch-eyes eyes-happy">
+          <path class="ch-eye-line" d="M148 168 Q 169 136 190 168"/>
+          <path class="ch-eye-line" d="M210 168 Q 231 136 252 168"/>
+        </g>
+        <g class="ch-eyes eyes-think">
+          <circle class="ch-eye-white" cx="169" cy="160" r="22"/>
+          <circle class="ch-eye-white" cx="231" cy="160" r="22"/>
+          <circle class="ch-pupil" cx="169" cy="160" r="9"/>
+          <circle class="ch-pupil" cx="231" cy="160" r="9"/>
+        </g>
+        <g class="ch-mouths">
+          <path class="ch-mouth m-idle" d="M126.5 194 A 74.4 74.4 0 0 0 273.5 194"/>
+          <path class="ch-mouth m-listen" d="M180 248 Q 200 258 220 248"/>
+          <path class="ch-mouth m-think" d="M176 252 Q 188 238 200 250 Q 212 238 224 252"/>
+          <ellipse class="ch-mouth m-speak" cx="200" cy="246" rx="24" ry="6"/>
+          <path class="ch-mouth m-happy" d="M124 194 A 76 76 0 0 0 276 194 Z"/>
+        </g>
+      </g>
+    </g>
+  </svg>
+</template>
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     Small helpers
+     ============================================================ */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  function lsGet(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+  function lsSet(key, value) { try { localStorage.setItem(key, value); return true; } catch (e) { return false; } }
+  function lsRemove(key) { try { localStorage.removeItem(key); } catch (e) {} }
+
+  const STORE = {
+    key: 'ecb.geminiKey',
+    model: 'ecb.model',
+    mode: 'ecb.mode',
+    scenario: 'ecb.scenario',
+    speed: 'ecb.speed',
+    subs: 'ecb.subs',
+    talk: 'ecb.talk',
+    theme: 'ecb.theme',
+    last: 'ecb.lastSummary'
+  };
+
+  const SPEEDS = {
+    slow: { label: '느리게', rate: 0.78 },
+    normal: { label: '보통', rate: 0.95 },
+    fast: { label: '빠른', rate: 1.14 }
+  };
+  const SPEED_ORDER = ['slow', 'normal', 'fast'];
+  const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+  const MODEL_FALLBACKS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-flash-lite-latest'];
+
+  /* ============================================================
+     Scenario scripts (100% free, no API key)
+     ============================================================ */
+  const SCENARIOS = [
+    {
+      id: 'cafe', title: '카페 주문', sub: '라떼 한 잔 주문하고 결제까지', meta: '5턴 · 약 2분',
+      opening: { en: 'Hi there! Welcome to Sunny Café. What can I get for you today?', ko: '안녕하세요! 써니 카페에 오신 걸 환영해요. 오늘 뭐 드실래요?' },
+      steps: [
+        {
+          hint: "주문할 땐 'I'd like ~, please.'가 가장 자연스러워요.",
+          suggestions: [
+            { en: "I'd like an iced latte, please.", ko: '아이스 라떼 한 잔 주세요.' },
+            { en: 'Can I get a hot Americano?', ko: '따뜻한 아메리카노 한 잔 주시겠어요?' },
+            { en: "I'd like a cup of green tea, please.", ko: '녹차 한 잔 주세요.' }
+          ],
+          learn: { en: "I'd like an iced latte, please.", ko: '아이스 라떼 한 잔 주세요.' },
+          rules: [
+            { keys: ['latte', 'cappuccino', 'mocha'], reply: { en: 'A latte! Great choice. Would you like it hot or iced?', ko: '라떼요! 좋은 선택이에요. 따뜻하게 드릴까요, 아이스로 드릴까요?' } },
+            { keys: ['americano', 'coffee', 'espresso'], reply: { en: 'An Americano, coming right up. Hot or iced?', ko: '아메리카노요, 바로 준비할게요. 따뜻한 걸로 드릴까요, 아이스로요?' } },
+            { keys: ['tea', 'chai', 'matcha', 'ade'], reply: { en: 'Tea sounds lovely. Hot or iced?', ko: '차 좋아요. 따뜻하게 드릴까요, 아이스로 드릴까요?' } }
+          ],
+          fallback: { en: 'Sure! What kind of drink would you like?', ko: '네! 어떤 음료를 원하세요?' }
+        },
+        {
+          hint: "따뜻한 건 hot, 차가운 건 iced라고 해요.",
+          suggestions: [
+            { en: 'Iced, please.', ko: '아이스로 주세요.' },
+            { en: 'Hot, please.', ko: '따뜻한 걸로 주세요.' },
+            { en: "I'd like it iced, please.", ko: '아이스로 할게요.' }
+          ],
+          learn: { en: 'Iced, please.', ko: '아이스로 주세요.' },
+          rules: [
+            { keys: ['iced', 'ice', 'cold'], reply: { en: 'Iced it is! What size would you like — small, medium, or large?', ko: '아이스로요! 사이즈는 스몰, 미디엄, 라지 중 어떤 걸로 드릴까요?' } },
+            { keys: ['hot', 'warm'], reply: { en: 'Hot it is! What size would you like — small, medium, or large?', ko: '따뜻한 걸로요! 사이즈는 스몰, 미디엄, 라지 중 어떤 걸로 드릴까요?' } }
+          ],
+          fallback: { en: 'Sorry, did you want it hot or iced?', ko: '죄송해요, 따뜻하게 드릴까요, 아이스로 드릴까요?' }
+        },
+        {
+          hint: '사이즈는 small · medium · large로 말해요.',
+          suggestions: [
+            { en: 'Medium, please.', ko: '미디엄으로요.' },
+            { en: 'Large, please.', ko: '라지로 주세요.' },
+            { en: 'Small, please.', ko: '스몰로 주세요.' }
+          ],
+          learn: { en: 'Medium, please.', ko: '미디엄으로요.' },
+          rules: [
+            { keys: ['small', 'little'], reply: { en: 'A small one, sure. Anything to eat with that? Our croissants are fresh.', ko: '스몰이요, 알겠습니다. 같이 드실 것도 있으세요? 갓 구운 크루아상이 있어요.' } },
+            { keys: ['medium', 'regular', 'middle'], reply: { en: 'Medium, perfect. Anything to eat with that? Our croissants are fresh.', ko: '미디엄이요, 좋아요. 같이 드실 것도 있으세요? 갓 구운 크루아상이 있어요.' } },
+            { keys: ['large', 'big', 'grande'], reply: { en: 'A large one, great. Anything to eat with that? Our croissants are fresh.', ko: '라지요, 좋아요. 같이 드실 것도 있으세요? 갓 구운 크루아상이 있어요.' } }
+          ],
+          fallback: { en: 'No problem. What size — small, medium, or large?', ko: '괜찮아요. 스몰, 미디엄, 라지 중 어떤 걸로 드릴까요?' }
+        },
+        {
+          hint: "더 필요 없다고 할 땐 'No, that's all, thank you.'라고 해요.",
+          suggestions: [
+            { en: 'Yes, one croissant, please.', ko: '네, 크루아상 하나 주세요.' },
+            { en: "No, thank you. That's all.", ko: '아니요, 그게 다예요.' },
+            { en: 'What do you recommend?', ko: '뭐가 맛있어요?' }
+          ],
+          learn: { en: "No, thank you. That's all.", ko: '아니요, 그게 다예요.' },
+          rules: [
+            { keys: ['recommend', 'suggest', 'popular', 'best', 'famous'], stay: true, reply: { en: 'Our butter croissant is the most popular. Shall I add one?', ko: '버터 크루아상이 제일 인기예요. 하나 넣어 드릴까요?' } },
+            { keys: ['croissant', 'sandwich', 'cake', 'muffin', 'cookie', 'bagel', 'bread', 'donut'], reply: { en: "Great choice! I'll add that to your order. How would you like to pay?", ko: '좋은 선택이에요! 주문에 넣을게요. 어떻게 결제하시겠어요?' } },
+            { keys: ['no', 'nothing', 'all', 'done', 'just'], reply: { en: "No problem. So that's everything. How would you like to pay?", ko: '네, 알겠습니다. 그럼 그게 다네요. 어떻게 결제하시겠어요?' } },
+            { keys: ['yes', 'yeah', 'sure', 'ok'], reply: { en: "Sure, I'll add a croissant. How would you like to pay?", ko: '네, 크루아상 하나 넣을게요. 어떻게 결제하시겠어요?' } }
+          ],
+          fallback: { en: 'Sure. Would you like to add a croissant, or is that all?', ko: '네. 크루아상 하나 넣어 드릴까요, 아니면 그게 다인가요?' }
+        },
+        {
+          hint: "카드로 낼 땐 'By card, please.' 한마디면 돼요.",
+          suggestions: [
+            { en: 'By card, please.', ko: '카드로요.' },
+            { en: "I'll pay by card.", ko: '카드로 결제할게요.' },
+            { en: 'Do you take cash?', ko: '현금도 받아요?' }
+          ],
+          learn: { en: 'By card, please.', ko: '카드로요.' },
+          rules: [
+            { keys: ['cash', 'bill', 'coin'], reply: { en: 'Sorry, we only take cards. Your total is six dollars and fifty cents. Your drink will be ready soon. Have a lovely day!', ko: '죄송하지만 카드만 받아요. 총 6달러 50센트입니다. 음료 곧 나올게요. 좋은 하루 보내세요!' } },
+            { keys: ['card', 'credit', 'debit', 'apple', 'samsung', 'visa', 'master', 'pay'], reply: { en: 'Of course. Your total is six dollars and fifty cents. Your drink will be ready in a minute. Have a lovely day!', ko: '네, 카드요. 총 6달러 50센트입니다. 음료는 금방 나와요. 좋은 하루 보내세요!' } }
+          ],
+          fallback: { en: 'Just to confirm, how would you like to pay?', ko: '확인차 여쭤요, 어떻게 결제하시겠어요?' }
+        }
+      ]
+    },
+
+    {
+      id: 'airport', title: '공항 체크인', sub: '여권 보여주고 좌석 고르기', meta: '4턴 · 약 2분',
+      opening: { en: 'Good morning! Welcome to Sun Air. May I see your passport, please?', ko: '좋은 아침이에요! 썬 에어에 오신 걸 환영해요. 여권 보여 주시겠어요?' },
+      steps: [
+        {
+          hint: "여권을 건넬 때는 'Here you are.'라고 말해요.",
+          suggestions: [
+            { en: 'Here you are.', ko: '여기 있습니다.' },
+            { en: "Sure, here's my passport.", ko: '네, 여권 여기 있어요.' },
+            { en: 'Yes, of course.', ko: '네, 그럼요.' }
+          ],
+          learn: { en: "Here's my passport.", ko: '여권 여기 있어요.' },
+          rules: [
+            { keys: ['passport', 'here', 'course', 'sure', 'yes'], reply: { en: 'Thank you. Are you checking in any bags today?', ko: '감사합니다. 오늘 부치실 짐이 있으세요?' } }
+          ],
+          fallback: { en: 'May I see your passport first, please?', ko: '먼저 여권 보여 주시겠어요?' }
+        },
+        {
+          hint: '기내용 가방은 carry-on, 부치는 짐은 checked bag이라고 해요.',
+          suggestions: [
+            { en: 'Yes, one suitcase.', ko: '네, 캐리어 하나요.' },
+            { en: 'No, just a carry-on.', ko: '아니요, 기내용 가방만요.' },
+            { en: 'I have one bag to check.', ko: '부칠 가방이 하나 있어요.' }
+          ],
+          learn: { en: 'No, just a carry-on.', ko: '아니요, 기내용 가방만요.' },
+          rules: [
+            { keys: ['no', 'carry', 'carry-on', 'hand', 'only', 'just'], reply: { en: 'No checked bags, got it. Window seat or aisle seat?', ko: '부치는 짐은 없으시군요. 창가 자리와 통로 자리 중 어디로 드릴까요?' } },
+            { keys: ['one', 'two', 'suitcase', 'luggage', 'bag', 'check', 'yes', 'three'], reply: { en: 'One bag, sure. Please put it on the scale. Looks good! Window seat or aisle seat?', ko: '가방 하나요, 알겠습니다. 저울 위에 올려 주세요. 좋아요! 창가 자리와 통로 자리 중 어디로 드릴까요?' } }
+          ],
+          fallback: { en: 'Will you be checking in any bags today?', ko: '오늘 부치실 짐이 있으세요?' }
+        },
+        {
+          hint: '창가 자리는 window, 통로 자리는 aisle이라고 해요.',
+          suggestions: [
+            { en: 'A window seat, please.', ko: '창가 자리로 주세요.' },
+            { en: 'An aisle seat, please.', ko: '통로 자리로 주세요.' },
+            { en: 'Either is fine.', ko: '아무 쪽이나 괜찮아요.' }
+          ],
+          learn: { en: 'A window seat, please.', ko: '창가 자리로 주세요.' },
+          rules: [
+            { keys: ['window'], reply: { en: "A window seat, great. Here's your boarding pass. Do you have any questions?", ko: '창가 자리요, 좋아요. 탑승권 여기 있습니다. 궁금한 거 있으세요?' } },
+            { keys: ['aisle'], reply: { en: "An aisle seat, sure. Here's your boarding pass. Do you have any questions?", ko: '통로 자리요, 알겠습니다. 탑승권 여기 있습니다. 궁금한 거 있으세요?' } },
+            { keys: ['any', 'either', 'fine', 'matter', 'whatever', 'dont care', "don't care"], reply: { en: "I'll give you a window seat. Here's your boarding pass. Do you have any questions?", ko: '창가 자리로 드릴게요. 탑승권 여기 있습니다. 궁금한 거 있으세요?' } }
+          ],
+          fallback: { en: 'Would you prefer a window seat or an aisle seat?', ko: '창가 자리와 통로 자리 중 어느 쪽이 좋으세요?' }
+        },
+        {
+          hint: '게이트는 gate, 탑승은 boarding이라고 해요.',
+          suggestions: [
+            { en: 'Which gate is it?', ko: '몇 번 게이트예요?' },
+            { en: 'What time is boarding?', ko: '탑승은 몇 시예요?' },
+            { en: "No, thank you. I'm good.", ko: '아니요, 괜찮아요.' }
+          ],
+          learn: { en: 'Which gate is it?', ko: '몇 번 게이트예요?' },
+          rules: [
+            { keys: ['gate'], reply: { en: 'Gate 12B, just a five-minute walk from here. Boarding starts at 9:30. Have a safe flight!', ko: '12B 게이트예요. 여기서 걸어서 5분이면 돼요. 탑승은 9시 30분에 시작해요. 안전한 여행 되세요!' } },
+            { keys: ['boarding', 'time', 'when'], reply: { en: 'Boarding starts at 9:30 at gate 12B. Have a safe flight!', ko: '탑승은 9시 30분, 12B 게이트에서 시작해요. 안전한 여행 되세요!' } },
+            { keys: ['bathroom', 'restroom', 'toilet'], reply: { en: 'The restroom is right behind the security check. Your gate is 12B. Have a safe flight!', ko: '화장실은 보안 검색대 바로 뒤에 있어요. 게이트는 12B예요. 안전한 여행 되세요!' } },
+            { keys: ['no', 'nothing', 'thanks', 'fine', 'good', 'all'], reply: { en: 'Alright then. Your gate is 12B, and boarding starts at 9:30. Have a safe flight!', ko: '네, 알겠습니다. 게이트는 12B이고 탑승은 9시 30분이에요. 안전한 여행 되세요!' } }
+          ],
+          fallback: { en: 'Is there anything else I can help you with?', ko: '더 도와드릴 게 있을까요?' }
+        }
+      ]
+    },
+
+    {
+      id: 'hotel', title: '호텔 체크인', sub: '예약 확인부터 와이파이까지', meta: '4턴 · 약 2분',
+      opening: { en: 'Good evening! Welcome to the Sunny Hotel. Do you have a reservation with us?', ko: '안녕하세요! 써니 호텔에 오신 걸 환영합니다. 예약하셨어요?' },
+      steps: [
+        {
+          hint: "예약했다고 할 땐 'I have a reservation under the name ~.'이라고 해요.",
+          suggestions: [
+            { en: 'Yes, I have a reservation under the name Jung.', ko: '네, 정 이름으로 예약했어요.' },
+            { en: 'Yes, under Jung.', ko: '네, 정 이름으로요.' },
+            { en: "No, I don't have a reservation.", ko: '아니요, 예약 안 했어요.' }
+          ],
+          learn: { en: 'I have a reservation under the name Jung.', ko: '정 이름으로 예약했어요.' },
+          rules: [
+            { keys: ['no', 'not'], stay: true, reply: { en: 'No problem. Do you need a room for tonight?', ko: '괜찮아요. 오늘 밤 방이 필요하세요?' } },
+            { keys: ['reservation', 'reserved', 'booked', 'booking', 'under', 'have a'], reply: { en: "Let me check... Yes, I see it. A single room for two nights. May I see your ID or passport, please?", ko: '잠시 확인해 볼게요… 네, 찾았어요. 1인실 2박이네요. 신분증이나 여권 보여 주시겠어요?' } },
+            { keys: ['jung', 'kim', 'park', 'lee', 'choi', 'han', 'kang', 'cho', 'jeong', 'my name', 'name is'], reply: { en: "Thanks, I've got it. A single room for two nights. May I see your ID or passport, please?", ko: '감사합니다, 확인됐어요. 1인실 2박이네요. 신분증이나 여권 보여 주시겠어요?' } },
+            { keys: ['yes', 'yeah', 'room', 'tonight', 'need', 'want', 'sure'], stay: true, reply: { en: 'Great. Could I have your name for the booking, please?', ko: '좋아요. 예약하실 분 성함이 어떻게 되세요?' } }
+          ],
+          fallback: { en: 'Do you have a reservation with us? Could I have your name, please?', ko: '예약하셨어요? 성함이 어떻게 되세요?' }
+        },
+        {
+          hint: "여권을 건넬 땐 'Here's my passport.'라고 해요.",
+          suggestions: [
+            { en: "Here's my passport.", ko: '여기 여권이요.' },
+            { en: 'Sure, here you are.', ko: '네, 여기 있어요.' },
+            { en: "Here's my ID.", ko: '여기 신분증이요.' }
+          ],
+          learn: { en: "Here's my passport.", ko: '여기 여권이요.' },
+          rules: [
+            { keys: ['here', 'passport', 'id', 'sure', 'yes', 'course'], reply: { en: "Thank you. Would you like to add breakfast? It's fifteen dollars per person.", ko: '감사합니다. 조식을 추가하시겠어요? 1인당 15달러예요.' } }
+          ],
+          fallback: { en: 'May I see your ID or passport, please?', ko: '신분증이나 여권 보여 주시겠어요?' }
+        },
+        {
+          hint: "필요 없다고 할 땐 'No, thank you.'면 충분해요.",
+          suggestions: [
+            { en: 'No, thank you.', ko: '아니요, 괜찮아요.' },
+            { en: 'Yes, please. What time is breakfast?', ko: '네, 조식 몇 시예요?' },
+            { en: 'Is breakfast included?', ko: '조식 포함인가요?' }
+          ],
+          learn: { en: 'Is breakfast included?', ko: '조식 포함인가요?' },
+          rules: [
+            { keys: ['included', 'include', 'free', 'extra', 'how much', 'cost', 'price'], stay: true, reply: { en: "It's fifteen dollars extra. Would you like to add it?", ko: '따로 15달러예요. 추가하시겠어요?' } },
+            { keys: ['no', 'not', 'thanks', 'skip', 'none'], reply: { en: 'Alright. Your room is 502, and check-out is at 11 a.m. Is there anything else you need?', ko: '네. 502호이고 체크아웃은 오전 11시예요. 더 필요하신 건 없으세요?' } },
+            { keys: ['yes', 'add', 'sure', 'want', 'please', 'time', 'breakfast'], reply: { en: "Great, I've added breakfast. It's from 7 to 10 a.m. Your room is 502. Is there anything else you need?", ko: '좋아요, 조식 추가했어요. 조식은 오전 7시부터 10시까지예요. 502호입니다. 더 필요하신 건 없으세요?' } }
+          ],
+          fallback: { en: 'Would you like to add breakfast for fifteen dollars?', ko: '15달러짜리 조식을 추가하시겠어요?' }
+        },
+        {
+          hint: '체크아웃은 check-out, 와이파이는 Wi-Fi라고 해요.',
+          suggestions: [
+            { en: 'What time is check-out?', ko: '체크아웃은 몇 시예요?' },
+            { en: 'Could I get the Wi-Fi password?', ko: '와이파이 비밀번호 알려 주시겠어요?' },
+            { en: "No, that's all. Thank you.", ko: '아니요, 그게 다예요. 감사합니다.' }
+          ],
+          learn: { en: 'Could I get the Wi-Fi password?', ko: '와이파이 비밀번호 알려 주시겠어요?' },
+          rules: [
+            { keys: ['check out', 'checkout', 'check-out'], reply: { en: 'Check-out is at 11 a.m. We hope you enjoy your stay!', ko: '체크아웃은 오전 11시예요. 편안한 투숙 되세요!' } },
+            { keys: ['wifi', 'wi-fi', 'internet', 'password'], reply: { en: 'The Wi-Fi password is sunny2026. Enjoy your stay!', ko: '와이파이 비밀번호는 sunny2026이에요. 편안한 투숙 되세요!' } },
+            { keys: ['elevator', 'lift', 'breakfast'], reply: { en: 'The elevator is on your right, and breakfast is from 7 to 10 a.m. Enjoy your stay!', ko: '엘리베이터는 오른쪽에 있고, 조식은 오전 7시~10시예요. 편안한 투숙 되세요!' } },
+            { keys: ['no', 'nothing', 'thanks', 'all', 'good', 'fine'], reply: { en: 'No problem. Enjoy your stay!', ko: '네, 편안한 투숙 되세요!' } }
+          ],
+          fallback: { en: 'Is there anything else you need?', ko: '더 필요하신 건 없으세요?' }
+        }
+      ]
+    },
+
+    {
+      id: 'restaurant', title: '식당 주문', sub: '자리 안내부터 계산서까지', meta: '4턴 · 약 2분',
+      opening: { en: 'Good evening! Welcome to Sunny Kitchen. How many people are in your party?', ko: '안녕하세요! 써니 키친에 오신 걸 환영합니다. 몇 분이세요?' },
+      steps: [
+        {
+          hint: "'두 명이요'는 'Table for two, please.'라고 해요.",
+          suggestions: [
+            { en: 'Table for two, please.', ko: '두 명 자리 주세요.' },
+            { en: 'Just one, please.', ko: '혼자예요.' },
+            { en: 'A table for four, please.', ko: '네 명 자리 주세요.' }
+          ],
+          learn: { en: 'Table for two, please.', ko: '두 명 자리 주세요.' },
+          rules: [
+            { keys: ['two', 'three', 'four', 'five', 'one', 'just', 'single', 'people', 'party', 'alone'], reply: { en: "Right this way. Here's the menu. Can I get you something to drink first?", ko: '이쪽으로 오세요. 메뉴 여기 있습니다. 먼저 마실 것 드릴까요?' } }
+          ],
+          fallback: { en: 'How many people are in your party?', ko: '몇 분이세요?' }
+        },
+        {
+          hint: "'물 주세요'는 'Just water, please.'라고 해요.",
+          suggestions: [
+            { en: 'Just water, please.', ko: '물이면 돼요.' },
+            { en: 'Two glasses of water, please.', ko: '물 두 잔 주세요.' },
+            { en: "I'll have iced tea, please.", ko: '아이스티로 할게요.' }
+          ],
+          learn: { en: 'Just water, please.', ko: '물이면 돼요.' },
+          rules: [
+            { keys: ['water'], reply: { en: 'Water it is. Are you ready to order?', ko: '물로 드릴게요. 주문하시겠어요?' } },
+            { keys: ['tea', 'soda', 'coke', 'cola', 'juice', 'beer', 'wine', 'coffee'], reply: { en: 'Good choice. Are you ready to order?', ko: '좋은 선택이에요. 주문하시겠어요?' } }
+          ],
+          fallback: { en: 'What would you like to drink?', ko: '마실 것은 뭘로 드릴까요?' }
+        },
+        {
+          hint: "'~ 주세요'는 'I'd like the ~, please.' 또는 'I'll have the ~.'예요.",
+          suggestions: [
+            { en: "I'd like the grilled fish, please.", ko: '생선구이 주세요.' },
+            { en: "I'll have the bibimbap.", ko: '비빔밥으로 할게요.' },
+            { en: "What's today's special?", ko: '오늘의 특선이 뭐예요?' }
+          ],
+          learn: { en: "What's today's special?", ko: '오늘의 특선이 뭐예요?' },
+          rules: [
+            { keys: ['special', 'recommend', 'popular'], stay: true, reply: { en: "Today's special is grilled salmon with vegetables. Would you like to try it?", ko: '오늘의 특선은 구운 연어와 야채예요. 드셔 보시겠어요?' } },
+            { keys: ['salmon', 'fish', 'try', 'sound', 'yes', 'sure'], reply: { en: 'One grilled salmon, great choice. Would you like anything else?', ko: '구운 연어 하나요, 좋은 선택이에요. 더 드실 건 없으세요?' } },
+            { keys: ['bibimbap', 'rice'], reply: { en: 'Bibimbap, excellent. Would you like anything else?', ko: '비빔밥이요, 좋아요. 더 드실 건 없으세요?' } },
+            { keys: ['steak', 'pasta', 'chicken', 'soup', 'noodle', 'salad', 'pizza', 'pork', 'beef'], reply: { en: 'Good choice! Would you like anything else?', ko: '좋은 선택이에요! 더 드실 건 없으세요?' } }
+          ],
+          fallback: { en: 'Are you ready to order, or do you have a question about the menu?', ko: '주문하시겠어요, 아니면 메뉴가 궁금하세요?' }
+        },
+        {
+          hint: "계산서는 'the check' 또는 'the bill'이라고 해요.",
+          suggestions: [
+            { en: "No, that's all. The check, please.", ko: '아니요, 그게 다예요. 계산서 주세요.' },
+            { en: 'Could we have the bill, please?', ko: '계산서 좀 주시겠어요?' },
+            { en: 'Nothing else, thank you.', ko: '더 없어요, 감사합니다.' }
+          ],
+          learn: { en: 'Could we have the bill, please?', ko: '계산서 좀 주시겠어요?' },
+          rules: [
+            { keys: ['dessert', 'coffee', 'cake', 'cappuccino'], stay: true, reply: { en: "Sure! I'll bring the dessert menu.", ko: '네! 디저트 메뉴 가져다드릴게요.' } },
+            { keys: ['check', 'bill', 'pay'], reply: { en: 'Of course. Your total is forty dollars. Thank you for coming!', ko: '네. 총 40달러입니다. 와 주셔서 감사해요!' } },
+            { keys: ['no', 'nothing', 'all', 'done', 'thanks', 'enough'], reply: { en: 'Alright. Your total is forty dollars. Thank you for coming!', ko: '네. 총 40달러입니다. 와 주셔서 감사해요!' } }
+          ],
+          fallback: { en: 'Anything else for you today?', ko: '오늘 더 필요하신 건 없으세요?' }
+        }
+      ]
+    },
+
+    {
+      id: 'smalltalk', title: '가벼운 스몰토크', sub: '날씨·주말 이야기 나누기', meta: '4턴 · 약 2분',
+      opening: { en: "Hi! What a nice winter day today, isn't it? How are you doing?", ko: '안녕하세요! 오늘 겨울 날씨 좋네요, 그죠? 요즘 어떻게 지내세요?' },
+      steps: [
+        {
+          hint: "안부를 물을 때는 'I'm doing well, thanks. How about you?'라고 해요.",
+          suggestions: [
+            { en: "I'm doing well, thanks. How about you?", ko: '잘 지내요, 고마워요. 당신은요?' },
+            { en: 'Pretty good, thank you.', ko: '꽤 좋아요, 고마워요.' },
+            { en: 'Not bad. How are you?', ko: '그럭저럭 괜찮아요. 잘 지내세요?' }
+          ],
+          learn: { en: "I'm doing well, thanks. How about you?", ko: '잘 지내요, 고마워요. 당신은요?' },
+          rules: [
+            { keys: ['how about you', 'how are you', 'and you', 'you'], reply: { en: "I'm great, thanks! Do you like this kind of winter weather?", ko: '저도 잘 지내요, 고마워요! 이런 겨울 날씨 좋아하세요?' } },
+            { keys: ['well', 'good', 'fine', 'great', 'not bad', 'okay', 'excellent', 'so so'], reply: { en: "That's great to hear! Do you like this kind of winter weather?", ko: '다행이에요! 이런 겨울 날씨 좋아하세요?' } }
+          ],
+          fallback: { en: "I'm good, thanks! How are you feeling today?", ko: '저는 좋아요, 고마워요! 오늘 기분은 어떠세요?' }
+        },
+        {
+          hint: "취향을 말할 땐 'I love ~' 또는 'I prefer ~'를 써요.",
+          suggestions: [
+            { en: 'Yes, I love winter.', ko: '네, 겨울을 좋아해요.' },
+            { en: "It's a bit cold for me.", ko: '저한테는 좀 추워요.' },
+            { en: 'I prefer spring.', ko: '저는 봄이 더 좋아요.' }
+          ],
+          learn: { en: 'Yes, I love winter.', ko: '네, 겨울을 좋아해요.' },
+          rules: [
+            { keys: ['cold', 'hate', 'dislike', 'no', 'not', 'hot', 'summer', 'warm'], reply: { en: 'I know, winter can be really cold! What do you usually do on weekends?', ko: '그쵸, 겨울은 정말 추울 때가 있죠! 주말에는 보통 뭐 하세요?' } },
+            { keys: ['love', 'like', 'yes', 'spring', 'winter', 'autumn', 'fall', 'snow', 'prefer'], reply: { en: 'Me too, I love this season! What do you usually do on weekends?', ko: '저도요, 이 계절 좋아해요! 주말에는 보통 뭐 하세요?' } }
+          ],
+          fallback: { en: 'Do you like this kind of weather?', ko: '이런 날씨 좋아하세요?' }
+        },
+        {
+          hint: "'보통 ~해요'는 'I usually ~'라고 해요.",
+          suggestions: [
+            { en: 'I usually go for a walk with my family.', ko: '보통 가족과 산책해요.' },
+            { en: 'I like watching movies at home.', ko: '집에서 영화 보는 걸 좋아해요.' },
+            { en: 'I work on weekends.', ko: '주말에도 일해요.' }
+          ],
+          learn: { en: 'I usually go for a walk with my family.', ko: '보통 가족과 산책해요.' },
+          rules: [
+            { keys: ['work', 'busy', 'job', 'overtime'], reply: { en: 'You work on weekends? You must be busy! What do you do to relax?', ko: '주말에도 일하세요? 바쁘시겠어요! 스트레스 풀려고 뭐 하세요?' } },
+            { keys: ['walk', 'family', 'hike', 'exercise', 'gym', 'park', 'run', 'bike', 'golf'], reply: { en: 'That sounds healthy and nice! What do you do to relax?', ko: '건강에도 좋고 멋지네요! 스트레스 풀려고는 뭐 하세요?' } },
+            { keys: ['movie', 'read', 'music', 'cook', 'travel', 'tv', 'drama', 'youtube', 'book', 'game'], reply: { en: 'That sounds fun! What do you do to relax?', ko: '재미있겠네요! 스트레스 풀려고는 뭐 하세요?' } }
+          ],
+          fallback: { en: 'That sounds nice! What do you usually do on weekends?', ko: '좋네요! 주말에는 보통 뭐 하세요?' }
+        },
+        {
+          hint: "'~하는 걸 좋아해요'는 'I like -ing'라고 해요.",
+          suggestions: [
+            { en: 'I like listening to music and walking.', ko: '음악 듣기와 산책을 좋아해요.' },
+            { en: 'I exercise every morning.', ko: '매일 아침 운동해요.' },
+            { en: 'I watch YouTube at home.', ko: '집에서 유튜브를 봐요.' }
+          ],
+          learn: { en: 'It was so nice talking with you.', ko: '이야기 나눠서 정말 좋았어요.' },
+          rules: [
+            { keys: ['music', 'walk', 'exercise', 'youtube', 'read', 'cook', 'tv', 'drama', 'gym', 'family', 'movie', 'travel', 'coffee', 'tea'], reply: { en: 'That sounds wonderful. It was so nice talking with you. See you next time!', ko: '정말 멋지네요. 오늘 이야기 나눠서 좋았어요. 다음에 또 봐요!' } }
+          ],
+          fallback: { en: 'Really? That sounds interesting. It was so nice talking with you. See you next time!', ko: '그래요? 재미있겠네요. 오늘 이야기 나눠서 좋았어요. 다음에 또 봐요!' }
+        }
+      ]
+    }
+  ];
+
+  const AI_OPENING = {
+    en: "Hi! I'm Sunny. It's so nice to talk with you. What would you like to talk about today?",
+    ko: '안녕하세요! 저는 써니예요. 만나서 반가워요. 오늘은 무슨 이야기를 해 볼까요?'
+  };
+  const AI_STARTERS = [
+    { en: "I'd like to talk about my day.", ko: '오늘 하루 이야기를 하고 싶어요.' },
+    { en: 'Can we talk about food?', ko: '음식 이야기해도 될까요?' },
+    { en: 'I want to practice travel English.', ko: '여행 영어를 연습하고 싶어요.' }
+  ];
+
+  /* ============================================================
+     Pure text helpers (used by the free roleplay engine)
+     ============================================================ */
+  function normalizeText(s) {
+    return String(s || '').toLowerCase()
+      .replace(/[\u2018\u2019`\u00b4]/g, "'")
+      .replace(/[.,!?;:"()\[\]{}\u2013\u2014]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function escapeRe(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  function keyMatches(norm, key) {
+    const k = normalizeText(key);
+    if (!k) return false;
+    try {
+      const re = new RegExp('(?:^|[^a-z])' + escapeRe(k) + "(?:s|es|ed|d|ing)?(?=$|[^a-z'])");
+      if (re.test(norm)) return true;
+    } catch (e) {}
+    return norm.indexOf(k) !== -1;
+  }
+  const SUG_STOP = {
+    a: 1, an: 1, the: 1, to: 1, i: 1, im: 1, you: 1, is: 1, it: 1, its: 1, my: 1, your: 1, please: 1, thank: 1, thanks: 1,
+    can: 1, could: 1, would: 1, get: 1, have: 1, like: 1, id: 1, "i'd": 1, here: 1, are: 1, do: 1, for: 1, at: 1, of: 1, and: 1,
+    am: 1, be: 1, this: 1, that: 1, we: 1, us: 1, one: 1, very: 1, much: 1, yes: 1, yeah: 1, sure: 1, well: 1, just: 1
+  };
+  function suggestionScore(suggestion, text) {
+    const st = normalizeText(suggestion).split(' ').filter(function (w) { return w && !SUG_STOP[w]; });
+    if (!st.length) return 0;
+    const ut = {};
+    normalizeText(text).split(' ').forEach(function (w) { if (w) ut[w] = 1; });
+    let hit = 0;
+    for (let i = 0; i < st.length; i++) {
+      const w = st[i];
+      if (ut[w] || ut[w + 's'] || ut[w.replace(/s$/, '')]) hit++;
+    }
+    return hit / st.length;
+  }
+  const CORRECTION_RULES = [
+    { re: /\bi\s+(?:want|wanna)\b/i, unless: /would like|i'd like/i, tip: "'I want ~'보다 'I'd like ~, please.'가 더 공손하고 자연스러워요." },
+    { re: /\bgive me\b/i, tip: "'Give me ~'는 조금 딱딱해요. 'Can I get ~?'이나 'I'd like ~, please.'로 말해 보세요." },
+    { re: /\bi\s+no\b|\bi\s+not\b/i, tip: "'I no ~' 대신 'No, thank you.' 또는 'I don't ~'라고 해요." },
+    { re: /\bmy name (?!is\b)[a-z]/i, tip: "'My name is ~.'처럼 is를 꼭 넣어 주세요." },
+    { re: /\bhow much (?!is\b|are\b|does\b|do\b|for\b)/i, tip: "'How much is it?'처럼 is를 넣어 주세요." },
+    { re: /\bwhere (?:is )?bathroom\b/i, tip: "'Where is the bathroom?'처럼 the를 넣어 주세요." },
+    { re: /\bi am go\b/i, tip: "'I am go'가 아니라 'I am going'이 맞아요." },
+    { re: /\b(he|she|it) don't\b/i, tip: 'he · she · it 뒤에는 don\'t 대신 doesn\'t를 써요.' },
+    { re: /\b(i|we|they|you) is\b/i, tip: 'I · we · they · you 뒤에는 is 대신 am/are를 써요.' },
+    { re: /\bi am agree\b/i, tip: "'I am agree'가 아니라 'I agree.'라고 해요." },
+    { re: /\bmore better\b/i, tip: "'more better'가 아니라 'better'예요." },
+    { re: /\bvery like\b/i, tip: "'very like' 대신 'really like' 또는 'love'를 써요." }
+  ];
+  function getCorrectionTip(text) {
+    const t = String(text || '').trim();
+    if (!t) return null;
+    if (/[가-힣]/.test(t) && !/[a-zA-Z]/.test(t)) return "영어로 말해 보세요! 아래 추천 문장을 그대로 따라 해도 좋아요.";
+    if (/[가-힣]/.test(t)) return '한국어 대신 영어로 말해 보세요. 아래 추천 문장을 참고해요.';
+    for (let i = 0; i < CORRECTION_RULES.length; i++) {
+      const rule = CORRECTION_RULES[i];
+      if (rule.re.test(t) && !(rule.unless && rule.unless.test(t))) return rule.tip;
+    }
+    if (t.split(/\s+/).length === 1 && t.length <= 14) return '한 단어로도 통했어요! 문장으로 말하는 연습을 하면 더 좋아요.';
+    return null;
+  }
+  function evaluateStep(step, text) {
+    const norm = normalizeText(text);
+    for (let i = 0; i < step.rules.length; i++) {
+      const rule = step.rules[i];
+      for (let j = 0; j < rule.keys.length; j++) {
+        if (keyMatches(norm, rule.keys[j])) return { matched: true, rule: rule, stay: !!rule.stay };
+      }
+    }
+    return { matched: false, rule: null, stay: true, fallback: step.fallback };
+  }
+
+  /* ============================================================
+     Elements
+     ============================================================ */
+  const el = {
+    html: document.documentElement,
+    screenHome: $('#screenHome'),
+    screenCall: $('#screenCall'),
+    screenSummary: $('#screenSummary'),
+    themeBtn: $('#themeBtn'),
+    themeIconUse: $('#themeIconUse'),
+    settingsBtn: $('#settingsBtn'),
+    modeRow: $('#modeRow'),
+    modeValue: $('#modeValue'),
+    heroSub1: $('#heroSub1'),
+    heroSub2: $('#heroSub2'),
+    scSection: $('#scSection'),
+    scTitle: $('#scTitle'),
+    scNote: $('#scNote'),
+    scGrid: $('#scGrid'),
+    aiCard: $('#aiCard'),
+    startBtn: $('#startBtn'),
+    startLabel: $('#startLabel'),
+    lastSummaryBtn: $('#lastSummaryBtn'),
+    lastSummaryLabel: $('#lastSummaryLabel'),
+    helpPanel: $('#helpPanel'),
+
+    callModeChip: $('#callModeChip'),
+    callTimer: $('#callTimer'),
+    callStage: $('#callStage'),
+    callStatus: $('#callStatus'),
+    subtitleBox: $('#subtitleBox'),
+    subEn: $('#subEn'),
+    subKo: $('#subKo'),
+    subOffHint: $('#subOffHint'),
+    tipBox: $('#tipBox'),
+    tipText: $('#tipText'),
+    hintsBox: $('#hintsBox'),
+    hintNote: $('#hintNote'),
+    hintList: $('#hintList'),
+    noticeBox: $('#noticeBox'),
+    transcriptPanel: $('#transcriptPanel'),
+    trCount: $('#trCount'),
+    trList: $('#trList'),
+    textForm: $('#textForm'),
+    textInput: $('#textInput'),
+    tglSub: $('#tglSub'),
+    subLabel: $('#subLabel'),
+    tglSpeed: $('#tglSpeed'),
+    speedLabel: $('#speedLabel'),
+    tglTalk: $('#tglTalk'),
+    talkLabel: $('#talkLabel'),
+    micBtn: $('#micBtn'),
+    micLabel: $('#micLabel'),
+    endBtn: $('#endBtn'),
+    replayBtn: $('#replayBtn'),
+
+    sumCloseBtn: $('#sumCloseBtn'),
+    sumTitle: $('#sumTitle'),
+    sumSub: $('#sumSub'),
+    statTurns: $('#statTurns'),
+    statTime: $('#statTime'),
+    statTips: $('#statTips'),
+    sumLearnSec: $('#sumLearnSec'),
+    sumLearns: $('#sumLearns'),
+    sumTipSec: $('#sumTipSec'),
+    sumTips: $('#sumTips'),
+    sumTrDetails: $('#sumTrDetails'),
+    sumTrCount: $('#sumTrCount'),
+    sumTrList: $('#sumTrList'),
+    sumAgainBtn: $('#sumAgainBtn'),
+    sumAgainLabel: $('#sumAgainLabel'),
+    sumHomeBtn: $('#sumHomeBtn'),
+
+    settingsModal: $('#settingsModal'),
+    setCloseBtn: $('#setCloseBtn'),
+    setMode: $('#setMode'),
+    keyInput: $('#keyInput'),
+    keySaveBtn: $('#keySaveBtn'),
+    keyStatus: $('#keyStatus'),
+    keyClearBtn: $('#keyClearBtn'),
+    modelInput: $('#modelInput'),
+    setSpeed: $('#setSpeed'),
+    setTalk: $('#setTalk'),
+    setSubs: $('#setSubs'),
+    setTheme: $('#setTheme'),
+    toast: $('#toast')
+  };
+
+  /* ============================================================
+     Preferences (localStorage)
+     ============================================================ */
+  const prefs = {
+    key: lsGet(STORE.key) || '',
+    model: lsGet(STORE.model) || '',
+    mode: lsGet(STORE.mode) === 'ai' ? 'ai' : 'free',
+    scenario: lsGet(STORE.scenario) || 'cafe',
+    speed: SPEED_ORDER.indexOf(lsGet(STORE.speed)) !== -1 ? lsGet(STORE.speed) : 'normal',
+    subs: lsGet(STORE.subs) !== '0',
+    talk: lsGet(STORE.talk) === 'ptt' ? 'ptt' : 'auto',
+    theme: ['light', 'dark', 'system'].indexOf(lsGet(STORE.theme)) !== -1 ? lsGet(STORE.theme) : 'system'
+  };
+  if (!prefs.key.trim() && prefs.mode === 'ai') { prefs.mode = 'free'; }
+  if (!SCENARIOS.some(function (s) { return s.id === prefs.scenario; })) prefs.scenario = 'cafe';
+
+  function isAiMode() { return prefs.mode === 'ai' && !!prefs.key.trim(); }
+  function getScenario(id) {
+    for (let i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) return SCENARIOS[i];
+    return SCENARIOS[0];
+  }
+
+  /* ============================================================
+     Runtime state
+     ============================================================ */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  const synth = (typeof window.speechSynthesis !== 'undefined') ? window.speechSynthesis : null;
+  const HAS_UTTER = (typeof window.SpeechSynthesisUtterance !== 'undefined');
+
+  const rt = {
+    screen: 'home',
+    inCall: false,
+    char: 'idle',
+    micOn: true,
+    expecting: false,
+    busy: false,
+    step: 0,
+    session: null,
+    aiHistory: [],
+    rec: null,
+    recMode: null,
+    recFinal: '',
+    recInterim: '',
+    recErr: null,
+    recStartedAt: 0,
+    pttDown: false,
+    lastPtrUp: 0,
+    pttTail: null,
+    autoRetries: 0,
+    listenTimer: null,
+    timerId: null,
+    startedAt: 0,
+    abortToken: 0,
+    speakSeq: 0,
+    subBase: { en: '', ko: '' },
+    subUser: '',
+    subInterim: '',
+    lastBot: null,
+    demoBtn: null,
+    demoUtter: null,
+    utter: null,
+    summary: null,
+    settingsOpen: false,
+    lastSummary: null,
+    wakeLock: null
+  };
+
+  /* ============================================================
+     Character
+     ============================================================ */
+  function mountChars() {
+    const tpl = document.getElementById('tplChar');
+    $$('[data-char]').forEach(function (host) {
+      host.innerHTML = '';
+      host.appendChild(tpl.content.cloneNode(true));
+    });
+    syncChar();
+  }
+  function syncChar() {
+    $$('.char-svg').forEach(function (svg) { svg.dataset.state = rt.char; });
+  }
+  function setChar(state, status) {
+    rt.char = state;
+    syncChar();
+    if (status !== undefined) setStatus(status);
+  }
+  function setStatus(text) {
+    if (!el.callStatus) return;
+    const t = text == null ? '' : String(text);
+    if (el.callStatus.textContent !== t) el.callStatus.textContent = t;
+  }
+  function stageTop() {
+    try { if (el.callStage) el.callStage.scrollTop = 0; } catch (e) {}
+  }
+  function readyStatus() {
+    if (prefs.talk === 'ptt') return '마이크 버튼을 누르고 있는 동안 말해 보세요';
+    if (!SR) return '아래 입력창에 영어로 입력해 보세요';
+    if (!rt.micOn) return '마이크가 꺼져 있어요. 켜거나 아래에 입력해 보세요';
+    return '이제 말해 보세요';
+  }
+
+  /* ============================================================
+     Voice output (speechSynthesis)
+     ============================================================ */
+  let voices = [];
+  let chosenVoice = null;
+  function scoreVoice(v) {
+    const n = String(v.name || '').toLowerCase();
+    const l = String(v.lang || '');
+    let s = 0;
+    if (/^en[-_]us/i.test(l)) s += 30;
+    else if (/^en[-_]gb/i.test(l)) s += 8;
+    else if (/^en/i.test(l)) s += 4;
+    if (n.indexOf('google') !== -1) s += 26;
+    if (n.indexOf('natural') !== -1) s += 24;
+    if (n.indexOf('samantha') !== -1) s += 20;
+    if (/aria|jenny|guy|emma|ava|andrew|brian|ana/.test(n)) s += 16;
+    if (/zira|david|mark|hazel|susan/.test(n)) s += 10;
+    if (n.indexOf('online') !== -1) s += 5;
+    if (v.localService) s += 6;
+    if (/female|woman/.test(n)) s += 1;
+    if (n.indexOf('espeak') !== -1 || n.indexOf('compact') !== -1) s -= 12;
+    return s;
+  }
+  function pickVoice() {
+    if (!synth) return null;
+    try { if (!voices.length) voices = synth.getVoices() || []; } catch (e) {}
+    if (!voices.length) return chosenVoice;
+    const en = voices.filter(function (v) { return /^en([-_]|$)/i.test(String(v.lang || '')); });
+    const us = en.filter(function (v) { return /^en[-_]us/i.test(String(v.lang || '')); });
+    const pool = (us.length ? us : en).slice(0);
+    if (!pool.length) { chosenVoice = null; return null; }
+    pool.sort(function (a, b) { return scoreVoice(b) - scoreVoice(a); });
+    chosenVoice = pool[0];
+    return chosenVoice;
+  }
+  function loadVoices() {
+    if (!synth) return;
+    try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
+    pickVoice();
+  }
+  if (synth) {
+    loadVoices();
+    try { synth.addEventListener('voiceschanged', loadVoices); } catch (e) { if ('onvoiceschanged' in synth) synth.onvoiceschanged = loadVoices; }
+    // some Android builds populate voices only after a first getVoices call + tiny delay
+    setTimeout(loadVoices, 400);
+    setTimeout(loadVoices, 1500);
+  }
+
+  let mouthTimer = null;
+  function mouthEls() { return $$('.char-svg .m-speak'); }
+  function startMouthLoop() {
+    stopMouthLoop();
+    let t = 0;
+    const tick = function () {
+      t++;
+      const wave = 0.5 + 0.5 * Math.sin(t * 1.35);
+      const rnd = Math.random();
+      const open = 5 + (0.55 * rnd + 0.45 * wave) * 27;
+      const rx = 21 + rnd * 10;
+      mouthEls().forEach(function (m) {
+        m.setAttribute('ry', open.toFixed(1));
+        m.setAttribute('rx', rx.toFixed(1));
+      });
+    };
+    tick();
+    mouthTimer = setInterval(tick, 105);
+  }
+  function stopMouthLoop() {
+    if (mouthTimer) { clearInterval(mouthTimer); mouthTimer = null; }
+    mouthEls().forEach(function (m) { m.setAttribute('ry', '6'); m.setAttribute('rx', '24'); });
+  }
+  function estimateSpeakMs(text) {
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean).length || 1;
+    const rate = SPEEDS[prefs.speed].rate;
+    const ms = (words / (2.7 * rate)) * 1000 + 900;
+    return Math.max(1400, Math.min(ms, 20000));
+  }
+  function speak(text, ko) {
+    const mySeq = ++rt.speakSeq;
+    const myToken = rt.abortToken;
+    rt.subBase = { en: text, ko: ko || '' };
+    rt.subUser = '';
+    rt.subInterim = '';
+    rt.lastBot = { en: text, ko: ko || '' };
+    renderSubtitle();
+    setChar('speaking', 'Sunny가 말하는 중…');
+    stageTop();
+    startMouthLoop();
+    return new Promise(function (resolve) {
+      let finished = false;
+      let wd = null;
+      const done = function (result) {
+        if (finished) return;
+        finished = true;
+        if (wd) clearTimeout(wd);
+        if (mySeq === rt.speakSeq) stopMouthLoop();
+        const ok = (mySeq === rt.speakSeq && myToken === rt.abortToken);
+        resolve(ok ? (result || 'ok') : 'cancelled');
+      };
+      const est = estimateSpeakMs(text);
+      if (!synth || !HAS_UTTER) {
+        wd = setTimeout(function () { done('ok'); }, Math.min(est, 2600));
+        return;
+      }
+      try { synth.cancel(); } catch (e) {}
+      try { if (synth.paused) synth.resume(); } catch (e) {}
+      wd = setTimeout(function () { done('ok'); }, est + 3500);
+      try {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        const v = chosenVoice || pickVoice();
+        if (v) u.voice = v;
+        u.rate = SPEEDS[prefs.speed].rate;
+        u.pitch = 1.04;
+        u.volume = 1;
+        u.onend = function () { done('ok'); };
+        u.onerror = function (ev) {
+          const errCode = (ev && ev.error) ? ev.error : 'unknown';
+          if (errCode !== 'canceled' && errCode !== 'interrupted') {
+            toast('음성 출력 오류(' + errCode + '): 폰 미디어 볼륨과 영어(미국) 음성을 확인해 주세요');
+          }
+          done('ok');
+        };
+        rt.utter = u; // keep a reference (Chrome GC workaround)
+        synth.speak(u);
+      } catch (e) {
+        toast('음성 출력이 막혔어요. 폰 미디어 볼륨과 브라우저 설정을 확인해 주세요');
+        done('ok');
+      }
+    });
+  }
+  function speakDemo(text, btn) {
+    if (!synth || !HAS_UTTER) { toast('이 브라우저는 읽어주기를 지원하지 않아요'); return; }
+    const wasPlaying = rt.demoBtn === btn && btn.classList.contains('is-playing');
+    try { synth.cancel(); } catch (e) {}
+    try { if (synth.paused) synth.resume(); } catch (e) {}
+    if (rt.demoBtn) rt.demoBtn.classList.remove('is-playing');
+    rt.demoBtn = null;
+    if (wasPlaying) return;
+    rt.demoBtn = btn;
+    btn.classList.add('is-playing');
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    const v = chosenVoice || pickVoice();
+    if (v) u.voice = v;
+    u.rate = SPEEDS[prefs.speed].rate;
+    u.pitch = 1.04;
+    const clear = function () {
+      btn.classList.remove('is-playing');
+      if (rt.demoBtn === btn) rt.demoBtn = null;
+    };
+    u.onend = clear;
+    u.onerror = function (ev) {
+      const errCode = (ev && ev.error) ? ev.error : 'unknown';
+      if (errCode !== 'canceled' && errCode !== 'interrupted') {
+        toast('음성 출력 오류(' + errCode + '): 폰 미디어 볼륨과 영어(미국) 음성을 확인해 주세요');
+      }
+      clear();
+    };
+    rt.demoUtter = u;
+    try { synth.speak(u); } catch (e) { clear(); }
+  }
+
+  /* ============================================================
+     Subtitle / tip / hints / notice / toast
+     ============================================================ */
+  function renderSubtitle() {
+    const interim = rt.subInterim || '';
+    el.subtitleBox.classList.toggle('subs-off', !prefs.subs);
+    if (interim) {
+      el.subEn.textContent = interim;
+      el.subEn.classList.add('is-interim');
+      el.subEn.classList.remove('is-user');
+      el.subEn.hidden = false;
+      el.subKo.hidden = true; el.subKo.textContent = '';
+      el.subOffHint.hidden = true;
+      return;
+    }
+    if (rt.subUser) {
+      el.subEn.textContent = rt.subUser;
+      el.subEn.classList.remove('is-interim');
+      el.subEn.classList.add('is-user');
+      el.subEn.hidden = false;
+      el.subKo.hidden = true; el.subKo.textContent = '';
+      el.subOffHint.hidden = true;
+      return;
+    }
+    el.subEn.classList.remove('is-interim', 'is-user');
+    if (prefs.subs) {
+      el.subEn.textContent = rt.subBase.en || '';
+      el.subEn.hidden = !rt.subBase.en;
+      el.subKo.textContent = rt.subBase.ko || '';
+      el.subKo.hidden = !rt.subBase.ko;
+      el.subOffHint.hidden = true;
+    } else {
+      el.subEn.textContent = ''; el.subEn.hidden = true;
+      el.subKo.textContent = ''; el.subKo.hidden = true;
+      el.subOffHint.hidden = false;
+    }
+  }
+  function showTip(text) {
+    if (!text) { hideTip(); return; }
+    el.tipText.textContent = text;
+    el.tipBox.hidden = false;
+  }
+  function hideTip() { el.tipBox.hidden = true; el.tipText.textContent = ''; }
+  function showHints(list, note) {
+    const items = Array.isArray(list) ? list : [];
+    el.hintList.innerHTML = '';
+    if (!items.length) { el.hintsBox.hidden = true; return; }
+    items.forEach(function (it) {
+      const chip = document.createElement('div');
+      chip.className = 'hint-chip';
+      const en = document.createElement('span');
+      en.className = 'hint-en'; en.lang = 'en'; en.textContent = it.en || '';
+      const ko = document.createElement('span');
+      ko.className = 'hint-ko'; ko.textContent = it.ko || '';
+      chip.appendChild(en);
+      if (it.ko) chip.appendChild(ko);
+      el.hintList.appendChild(chip);
+    });
+    el.hintNote.textContent = note ? ('힌트 · ' + note) : '';
+    el.hintNote.hidden = !note;
+    el.hintsBox.hidden = false;
+    el.hintList.scrollLeft = 0;
+  }
+  function showNotice(text) {
+    el.noticeBox.textContent = text;
+    el.noticeBox.hidden = false;
+  }
+  function hideNotice() { el.noticeBox.hidden = true; el.noticeBox.textContent = ''; }
+  let toastTimer = null;
+  function toast(msg) {
+    el.toast.textContent = msg;
+    el.toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 2400);
+  }
+
+  /* ============================================================
+     Transcript
+     ============================================================ */
+  function transcriptItem(turn) {
+    const item = document.createElement('div');
+    item.className = 'tr-item ' + (turn.role === 'me' ? 'me' : 'bot');
+    const who = document.createElement('span');
+    who.className = 'tr-who';
+    who.textContent = turn.role === 'me' ? '나' : 'Sunny';
+    const en = document.createElement('p');
+    en.className = 'tr-en'; en.lang = 'en'; en.textContent = turn.en || '';
+    item.appendChild(who);
+    item.appendChild(en);
+    if (turn.ko) {
+      const ko = document.createElement('p');
+      ko.className = 'tr-ko'; ko.textContent = turn.ko;
+      item.appendChild(ko);
+    }
+    return item;
+  }
+  function addTranscript(role, en, ko) {
+    if (rt.session) rt.session.turns.push({ role: role, en: en, ko: ko || '' });
+    el.trList.appendChild(transcriptItem({ role: role, en: en, ko: ko }));
+    el.trCount.textContent = el.trList.children.length + '개';
+    el.trList.scrollTop = el.trList.scrollHeight;
+  }
+
+  /* ============================================================
+     Screens & home rendering
+     ============================================================ */
+  function showScreen(name) {
+    rt.screen = name;
+    el.screenHome.hidden = name !== 'home';
+    el.screenCall.hidden = name !== 'call';
+    el.screenSummary.hidden = name !== 'summary';
+    try { window.scrollTo(0, 0); } catch (e) {}
+    if (name === 'home') setChar('idle');
+    if (name === 'summary') setChar('happy');
+  }
+
+  function buildScenarioGrid() {
+    el.scGrid.innerHTML = '';
+    SCENARIOS.forEach(function (sc) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sc-card';
+      b.dataset.id = sc.id;
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', String(sc.id === prefs.scenario));
+      const t = document.createElement('span'); t.className = 'sc-title'; t.textContent = sc.title;
+      const s = document.createElement('span'); s.className = 'sc-sub'; s.textContent = sc.sub;
+      const m = document.createElement('span'); m.className = 'sc-meta'; m.textContent = sc.meta;
+      b.appendChild(t); b.appendChild(s); b.appendChild(m);
+      b.addEventListener('click', function () { selectScenario(sc.id); });
+      el.scGrid.appendChild(b);
+    });
+  }
+  function selectScenario(id) {
+    prefs.scenario = id;
+    lsSet(STORE.scenario, id);
+    $$('#scGrid .sc-card').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.id === id)); });
+    renderHome();
+  }
+
+  function renderHome() {
+    const ai = isAiMode();
+    el.modeValue.textContent = ai ? 'AI 자유 대화 모드 · 내 Gemini 키' : '무료 상황극 모드 · API 키 필요 없음';
+    if (el.heroSub1) el.heroSub1.textContent = ai ? 'Sunny와 어떤 주제든 자유롭게 영어 수다' : 'Sunny와 2분이면 끝나는 상황극 영어 통화';
+    if (el.heroSub2) el.heroSub2.textContent = ai ? '내 Gemini 키 사용 · 문장 바로 교정' : '무료 · API 키 없이 바로 돼요';
+    el.scTitle.textContent = ai ? '어떤 이야기를 해 볼까요?' : '어떤 상황으로 연습할까요?';
+    el.scNote.textContent = ai ? '자유 대화' : '5가지 상황';
+    el.scGrid.hidden = ai;
+    el.aiCard.hidden = !ai;
+    el.startLabel.textContent = ai ? '자유 대화 시작' : '통화 시작';
+    // last summary button
+    let last = null;
+    try { last = JSON.parse(lsGet(STORE.last) || 'null'); } catch (e) { last = null; }
+    rt.lastSummary = (last && typeof last === 'object' && last.title) ? last : null;
+    if (rt.lastSummary) {
+      const d = new Date(rt.lastSummary.date);
+      const md = isNaN(d.getTime()) ? '' : ' · ' + (d.getMonth() + 1) + '/' + d.getDate();
+      el.lastSummaryLabel.textContent = '지난 통화 복습' + md;
+      el.lastSummaryBtn.hidden = false;
+    } else {
+      el.lastSummaryBtn.hidden = true;
+    }
+  }
+
+  /* ============================================================
+     Call lifecycle
+     ============================================================ */
+  function startTimer() {
+    rt.startedAt = Date.now();
+    el.callTimer.textContent = '00:00';
+    if (rt.timerId) clearInterval(rt.timerId);
+    rt.timerId = setInterval(function () {
+      const s = Math.floor((Date.now() - rt.startedAt) / 1000);
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      el.callTimer.textContent = mm + ':' + ss;
+    }, 500);
+  }
+
+  function startCall() {
+    closeSettings(true);
+    const ai = isAiMode();
+    const sc = ai ? null : getScenario(prefs.scenario);
+    rt.abortToken++;
+    rt.speakSeq++;
+    rt.session = {
+      startedAt: Date.now(), mode: ai ? 'ai' : 'free',
+      scenarioId: sc ? sc.id : null, title: sc ? sc.title : 'AI 자유 대화',
+      turns: [], learns: [], corrections: [], userCount: 0, completed: false
+    };
+    rt.aiHistory = [];
+    rt.step = 0;
+    rt.expecting = false;
+    rt.busy = false;
+    rt.micOn = true;
+    rt.pttDown = false;
+    rt.autoRetries = 0;
+    rt.rec = null; rt.recMode = null; rt.recFinal = ''; rt.recInterim = ''; rt.recErr = null;
+    clearTimeout(rt.listenTimer);
+    clearTimeout(rt.pttTail);
+    rt.subBase = { en: '', ko: '' };
+    rt.subUser = '';
+    rt.subInterim = '';
+    rt.lastBot = null;
+
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    stopMouthLoop();
+    el.trList.innerHTML = '';
+    el.trCount.textContent = '0개';
+    el.transcriptPanel.open = false;
+    el.textInput.value = '';
+    hideTip(); hideNotice(); showHints([]);
+    renderSubtitle();
+    el.callModeChip.textContent = ai ? 'AI 자유 대화 · Gemini' : sc.title + ' · 무료 상황극';
+    el.callModeChip.dataset.mode = ai ? 'ai' : 'free';
+    updateToolUI();
+    updateMicUI();
+
+    rt.inCall = true;
+    showScreen('call');
+    startTimer();
+    try { history.pushState({ ecb: 'call' }, ''); } catch (e) {}
+    requestWakeLock();
+
+    const token = rt.abortToken;
+    (async function () {
+      setChar('thinking', '연결 중…');
+      await sleep(ai ? 520 : 680);
+      if (!rt.inCall || token !== rt.abortToken) return;
+      const opening = ai ? AI_OPENING : sc.opening;
+      rt.busy = true;
+      rt.expecting = false;
+      const res = await speak(opening.en, opening.ko);
+      if (!rt.inCall || token !== rt.abortToken || res === 'cancelled') return;
+      addTranscript('bot', opening.en, opening.ko);
+      rt.busy = false;
+      rt.expecting = true;
+      setChar('idle', readyStatus());
+      if (ai) showHints(AI_STARTERS, '아무 주제나 영어로 말해 보세요. 한국어로 써도 돼요.');
+      else setStepHints(rt.step);
+      if (!SR) noteNoSR();
+      else if (isFileProtocol()) showNotice('파일로 열면 마이크가 막힐 수 있어요. 안 되면 아래 입력창에 영어로 입력해 보세요. (HTTPS 주소에서 열면 마이크가 가장 안정적이에요)');
+      listenIfReady();
+    })();
+  }
+
+  function isFileProtocol() {
+    try { return location.protocol === 'file:' || location.protocol === 'content:'; } catch (e) { return false; }
+  }
+  function requestWakeLock() {
+    try {
+      if (!rt.inCall || rt.wakeLock) return;
+      if (!('wakeLock' in navigator) || document.visibilityState !== 'visible') return;
+      navigator.wakeLock.request('screen').then(function (lock) {
+        rt.wakeLock = lock;
+        try { lock.addEventListener('release', function () { if (rt.wakeLock === lock) rt.wakeLock = null; }); } catch (e) {}
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function releaseWakeLock() {
+    try { if (rt.wakeLock) { rt.wakeLock.release(); rt.wakeLock = null; } } catch (e) {}
+  }
+
+  function setStepHints(i) {
+    if (rt.session.mode !== 'free') return;
+    const sc = getScenario(rt.session.scenarioId);
+    const step = sc.steps[i];
+    if (!step) { showHints([]); return; }
+    showHints(step.suggestions || [], step.hint || '');
+  }
+
+  function listenIfReady() {
+    clearTimeout(rt.listenTimer);
+    if (!rt.inCall || !rt.expecting || rt.busy) return;
+    if (prefs.talk !== 'auto') { updateMicUI(); return; }
+    if (!rt.micOn) { updateMicUI(); return; }
+    if (!SR) { updateMicUI(); return; }
+    rt.listenTimer = setTimeout(function () {
+      if (rt.inCall && rt.expecting && !rt.busy && rt.micOn && prefs.talk === 'auto' && !rt.rec) startRec('auto');
+    }, 200);
+  }
+
+  function submitUserText(raw, source) {
+    if (!rt.inCall || rt.busy || !rt.expecting) return;
+    const text = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!text) return;
+    rt.autoRetries = 0;
+    rt.expecting = false;
+    rt.busy = true;
+    rt.session.userCount++;
+    rt.subUser = text;
+    rt.subInterim = '';
+    hideTip(); hideNotice(); showHints([]);
+    addTranscript('me', text, '');
+    renderSubtitle();
+    setChar('thinking', '생각 중…');
+    stageTop();
+    updateMicUI();
+    if (rt.session.mode === 'ai') handleAI(text);
+    else handleFree(text);
+  }
+
+  async function handleFree(text) {
+    const token = rt.abortToken;
+    const sc = getScenario(rt.session.scenarioId);
+    const step = sc.steps[rt.step];
+    if (!step) { endCall(false); return; }
+    const ev = evaluateStep(step, text);
+    const reply = ev.matched ? ev.rule.reply : step.fallback;
+    const stay = ev.stay;
+    const tip = getCorrectionTip(text);
+    let sugBest = 0;
+    (step.suggestions || []).forEach(function (s) { sugBest = Math.max(sugBest, suggestionScore(s.en, text)); });
+
+    await sleep(700 + Math.random() * 220);
+    if (!rt.inCall || token !== rt.abortToken) return;
+    if (ev.matched && !stay) {
+      setChar('happy', sugBest >= 0.5 ? '아주 좋아요!' : '좋아요!');
+      await sleep(820);
+      if (!rt.inCall || token !== rt.abortToken) return;
+    }
+    if (tip) { showTip(tip); rt.session.corrections.push(tip); }
+    const res = await speak(reply.en, reply.ko);
+    if (!rt.inCall || token !== rt.abortToken || res === 'cancelled') return;
+    addTranscript('bot', reply.en, reply.ko);
+
+    if (stay) {
+      rt.busy = false;
+      rt.expecting = true;
+      setChar('idle', '다시 한번 말해 볼까요?');
+      setStepHints(rt.step);
+      listenIfReady();
+      return;
+    }
+    if (step.learn) rt.session.learns.push({ en: step.learn.en, ko: step.learn.ko });
+    rt.step++;
+    if (rt.step >= sc.steps.length) {
+      rt.session.completed = true;
+      rt.busy = false;
+      rt.expecting = false;
+      showHints([]);
+      setChar('happy', '통화 완료! 정말 잘했어요');
+      await sleep(1300);
+      if (!rt.inCall || token !== rt.abortToken) return;
+      endCall(false);
+      return;
+    }
+    rt.busy = false;
+    rt.expecting = true;
+    setChar('idle', readyStatus());
+    setStepHints(rt.step);
+    listenIfReady();
+  }
+
+  /* ============================================================
+     AI free talk (optional, user's own Gemini API key)
+     ============================================================ */
+  const SYS_PROMPT = [
+    'You are "Sunny", a warm, cheerful English speaking partner for a Korean adult learner (intermediate-beginner, around 50 years old).',
+    'Always reply in simple, natural conversational English: 1 to 2 short sentences (max 22 words), easy vocabulary, then one simple follow-up question.',
+    "Gently correct the learner's English: if the user's message has a grammar or word-choice mistake or sounds unnatural, write a short Korean explanation that includes the corrected English sentence in \"correction\" (for example: \"'I want a coffee'보다 'I'd like a coffee, please.'가 자연스러워요.\") and put only the corrected English sentence in \"corrected\".",
+    "If the user's sentence is correct and natural, leave \"correction\" and \"corrected\" as empty strings and put a short Korean praise such as \"완벽해요!\" or \"좋아요!\" in \"praise\".",
+    'If the user writes in Korean, gently encourage them in "correction" to try it in English and give the English sentence they could say. Still reply naturally in English.',
+    '"ko" must be a natural Korean translation of "reply".',
+    '"hints" must contain 2 short, simple English sentences the learner could say next, each with its Korean meaning in "ko".',
+    'Stay friendly and encouraging, avoid sensitive topics, and output JSON only.'
+  ].join(' ');
+  const AI_SCHEMA = {
+    type: 'OBJECT',
+    properties: {
+      reply: { type: 'STRING', description: 'English reply: 1-2 short sentences ending with one simple question' },
+      ko: { type: 'STRING', description: 'Korean translation of reply' },
+      praise: { type: 'STRING', description: 'Short Korean praise, or empty string' },
+      correction: { type: 'STRING', description: 'Short Korean correction note including the corrected English sentence, or empty string' },
+      corrected: { type: 'STRING', description: 'Corrected English sentence only, or empty string' },
+      hints: {
+        type: 'ARRAY',
+        description: 'Two suggested English replies the learner could say next',
+        items: { type: 'OBJECT', properties: { en: { type: 'STRING' }, ko: { type: 'STRING' } }, required: ['en', 'ko'] }
+      }
+    },
+    required: ['reply', 'ko']
+  };
+
+  function ApiError(kind, status, detail) {
+    this.kind = kind; this.status = status || 0; this.detail = detail || '';
+  }
+  ApiError.prototype = Object.create(Error.prototype);
+  ApiError.prototype.constructor = ApiError;
+
+  function parseAiJson(txt) {
+    let s = String(txt || '').trim();
+    s = s.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    try { return JSON.parse(s); } catch (e) {}
+    const a = s.indexOf('{');
+    const b = s.lastIndexOf('}');
+    if (a >= 0 && b > a) { try { return JSON.parse(s.slice(a, b + 1)); } catch (e) {} }
+    return null;
+  }
+
+  async function callGemini(userText) {
+    const key = (prefs.key || '').trim();
+    if (!key) throw new ApiError('nokey');
+    const contents = rt.aiHistory.concat([{ role: 'user', text: userText }]).map(function (h) {
+      return { role: h.role === 'model' ? 'model' : 'user', parts: [{ text: h.text }] };
+    });
+    const body = {
+      systemInstruction: { parts: [{ text: SYS_PROMPT }] },
+      contents: contents,
+      generationConfig: {
+        temperature: 0.85,
+        maxOutputTokens: 600,
+        responseMimeType: 'application/json',
+        responseSchema: AI_SCHEMA
+      }
+    };
+    const models = [];
+    const first = (prefs.model || '').trim() || DEFAULT_MODEL;
+    models.push(first);
+    MODEL_FALLBACKS.forEach(function (m) { if (models.indexOf(m) === -1) models.push(m); });
+    let lastErr = null;
+    for (let i = 0; i < models.length; i++) {
+      const model = models[i];
+      let resp;
+      try {
+        resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+          body: JSON.stringify(body)
+        });
+      } catch (netErr) {
+        throw new ApiError('network', 0, String(netErr && netErr.message || netErr));
+      }
+      if (resp.ok) {
+        let data = null;
+        try { data = await resp.json(); } catch (e) { data = null; }
+        const cand = data && data.candidates && data.candidates[0];
+        const txt = cand && cand.content && Array.isArray(cand.content.parts)
+          ? cand.content.parts.map(function (p) { return p.text || ''; }).join('') : '';
+        if (!txt) {
+          const reason = data && data.promptFeedback && data.promptFeedback.blockReason;
+          throw new ApiError('empty', 200, reason || 'empty response');
+        }
+        const parsed = parseAiJson(txt);
+        if (!parsed || !parsed.reply) throw new ApiError('parse', 200, txt.slice(0, 160));
+        if (i > 0) { prefs.model = model; lsSet(STORE.model, model); }
+        rt.aiHistory.push({ role: 'user', text: userText });
+        rt.aiHistory.push({ role: 'model', text: String(parsed.reply) });
+        if (rt.aiHistory.length > 16) rt.aiHistory = rt.aiHistory.slice(-16);
+        return parsed;
+      }
+      let errText = '';
+      try { errText = await resp.text(); } catch (e) { errText = ''; }
+      lastErr = new ApiError('http', resp.status, errText.slice(0, 400));
+      const modelProblem = resp.status === 404 || (resp.status === 400 && /model/i.test(errText) && /not found|not supported|invalid|unknown/i.test(errText));
+      if (modelProblem) continue;
+      throw lastErr;
+    }
+    throw lastErr || new ApiError('http', 0, '');
+  }
+
+  function aiErrorMessage(err) {
+    const kind = err && err.kind;
+    const status = err && err.status;
+    if (kind === 'nokey') return 'Gemini API 키가 없어요. 설정에서 키를 넣거나 무료 상황극 모드로 바꿔 주세요.';
+    if (kind === 'network') return '인터넷에 연결하지 못했어요. 연결을 확인해 주세요.';
+    if (kind === 'empty') return 'AI가 답을 만들지 못했어요. 다른 말로 다시 해 보세요.';
+    if (kind === 'parse') return 'AI 답을 읽지 못했어요. 다시 한번 말해 보세요.';
+    if (status === 400 || status === 401 || status === 403) return 'Gemini API 키가 올바르지 않거나 쓸 수 없는 키예요. 설정에서 키를 확인해 주세요.';
+    if (status === 404) return 'Gemini 모델을 찾지 못했어요. 설정의 고급 항목에서 모델 이름을 확인해 주세요.';
+    if (status === 429) return 'Gemini 사용 한도를 잠시 넘었어요. 잠시 뒤에 다시 말해 보세요.';
+    if (status >= 500) return 'Gemini 서버가 잠시 바빠요. 조금 뒤에 다시 해 보세요.';
+    return 'AI 대화 중 문제가 생겼어요. 다시 한번 말해 보세요.';
+  }
+
+  async function handleAI(text) {
+    const token = rt.abortToken;
+    const started = Date.now();
+    try {
+      const res = await callGemini(text);
+      const wait = Math.max(0, 650 - (Date.now() - started));
+      if (wait) await sleep(wait);
+      if (!rt.inCall || token !== rt.abortToken) return;
+      const corr = String(res.correction || '').trim();
+      const corrected = String(res.corrected || '').trim();
+      const praise = String(res.praise || '').trim();
+      if (corr) { showTip(corr); rt.session.corrections.push(corr); }
+      if (corrected) rt.session.learns.push({ en: corrected, ko: '고쳐서 말한 문장' });
+      if (praise && !corr) {
+        setChar('happy', praise);
+        await sleep(700);
+        if (!rt.inCall || token !== rt.abortToken) return;
+      }
+      const reply = String(res.reply || '').trim();
+      const ko = String(res.ko || '').trim();
+      const sp = await speak(reply, ko);
+      if (!rt.inCall || token !== rt.abortToken || sp === 'cancelled') return;
+      addTranscript('bot', reply, ko);
+      let hints = [];
+      if (Array.isArray(res.hints)) {
+        hints = res.hints.filter(function (h) { return h && h.en; }).slice(0, 3).map(function (h) {
+          return { en: String(h.en), ko: String(h.ko || '') };
+        });
+      }
+      hints.forEach(function (h) { rt.session.learns.push(h); });
+      rt.busy = false;
+      rt.expecting = true;
+      setChar('idle', readyStatus());
+      if (hints.length) showHints(hints, '이렇게 이어서 말해 볼 수 있어요');
+      else showHints([], '');
+      listenIfReady();
+    } catch (err) {
+      if (!rt.inCall || token !== rt.abortToken) return;
+      showNotice(aiErrorMessage(err));
+      rt.expecting = true;
+      rt.busy = true;
+      const line = 'Hmm, I had a little trouble. Could you say that again?';
+      const lineKo = '앗, 잠시 문제가 생겼어요. 다시 한번 말해 줄래요?';
+      const sp = await speak(line, lineKo);
+      if (!rt.inCall || token !== rt.abortToken || sp === 'cancelled') return;
+      addTranscript('bot', line, lineKo);
+      rt.busy = false;
+      rt.expecting = true;
+      setChar('idle', '다시 말해 보세요');
+      listenIfReady();
+    }
+  }
+
+  /* ============================================================
+     Replay last Sunny line
+     ============================================================ */
+  async function replayLast() {
+    if (!rt.inCall) return;
+    if (rt.busy) { toast('Sunny가 말을 마치면 다시 들을 수 있어요'); return; }
+    if (!rt.lastBot || !rt.lastBot.en) return;
+    clearTimeout(rt.listenTimer);
+    if (rt.rec) stopRec();
+    const token = rt.abortToken;
+    rt.busy = true;
+    updateMicUI();
+    el.replayBtn.classList.add('is-playing');
+    const sp = await speak(rt.lastBot.en, rt.lastBot.ko);
+    el.replayBtn.classList.remove('is-playing');
+    if (!rt.inCall || token !== rt.abortToken || sp === 'cancelled') return;
+    rt.busy = false;
+    updateMicUI();
+    if (rt.expecting) {
+      setChar('idle', readyStatus());
+      listenIfReady();
+    }
+  }
+
+  /* ============================================================
+     Ending a call + summary
+     ============================================================ */
+  function fmtDur(sec) {
+    const s = Math.max(0, Math.round(sec || 0));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+  function fmtClock(d) {
+    try {
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    } catch (e) { return ''; }
+  }
+
+  function endCall(byUser) {
+    if (!rt.inCall) return;
+    const sess = rt.session;
+    rt.inCall = false;
+    rt.abortToken++;
+    rt.speakSeq++;
+    rt.expecting = false;
+    rt.busy = false;
+    rt.pttDown = false;
+    clearTimeout(rt.listenTimer); rt.listenTimer = null;
+    clearTimeout(rt.pttTail); rt.pttTail = null;
+    stopRec();
+    stopMouthLoop();
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (rt.timerId) { clearInterval(rt.timerId); rt.timerId = null; }
+    el.replayBtn.classList.remove('is-playing');
+    releaseWakeLock();
+    try { if (history.state && history.state.ecb === 'call') history.back(); } catch (e) {}
+    const dur = Math.max(0, Math.round((Date.now() - sess.startedAt) / 1000));
+
+    if (byUser && sess.userCount === 0) {
+      showScreen('home');
+      toast('통화를 종료했어요');
+      return;
+    }
+    const seen = {}; const learns = [];
+    sess.learns.forEach(function (l) {
+      if (l && l.en && !seen[l.en]) { seen[l.en] = 1; learns.push({ en: l.en, ko: l.ko || '' }); }
+    });
+    const seenC = {}; const corr = [];
+    sess.corrections.forEach(function (c) {
+      if (c && !seenC[c]) { seenC[c] = 1; corr.push(c); }
+    });
+    const summary = {
+      date: new Date().toISOString(),
+      mode: sess.mode,
+      scenarioId: sess.scenarioId,
+      title: sess.title,
+      durationSec: dur,
+      userCount: sess.userCount,
+      completed: !!sess.completed,
+      learns: learns.slice(0, 10),
+      corrections: corr.slice(0, 8),
+      turns: sess.turns.slice(-60)
+    };
+    lsSet(STORE.last, JSON.stringify(summary));
+    showSummary(summary);
+  }
+
+  function showSummary(summary) {
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (rt.demoBtn) { rt.demoBtn.classList.remove('is-playing'); rt.demoBtn = null; }
+    rt.summary = summary;
+    const ai = summary.mode === 'ai';
+    showScreen('summary');
+    el.sumTitle.textContent = summary.completed ? '통화 완료! 정말 잘했어요' : '오늘 연습 여기까지!';
+    const d = new Date(summary.date);
+    const dateStr = isNaN(d.getTime()) ? '' : ((d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + fmtClock(d));
+    el.sumSub.textContent = [ai ? 'AI 자유 대화 · Gemini' : ((summary.title || '상황극') + ' · 무료 상황극'), dateStr].filter(Boolean).join(' · ');
+    el.statTurns.textContent = String(summary.userCount || 0);
+    el.statTime.textContent = fmtDur(summary.durationSec || 0);
+    el.statTips.textContent = String((summary.corrections || []).length);
+
+    // learned expressions
+    el.sumLearns.innerHTML = '';
+    const learns = summary.learns || [];
+    if (!learns.length) {
+      const li = document.createElement('li');
+      li.className = 'sum-empty';
+      li.textContent = '이번 통화에서 모은 표현이 없어요. 한두 마디라도 말해 보면 표현이 차곡차곡 쌓여요.';
+      el.sumLearns.appendChild(li);
+    } else {
+      learns.forEach(function (it) {
+        const li = document.createElement('li');
+        li.className = 'learn-item';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'say-btn';
+        btn.setAttribute('aria-label', '다시 듣기: ' + it.en);
+        const icSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        icSvg.setAttribute('class', 'ic'); icSvg.setAttribute('aria-hidden', 'true');
+        const use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+        use.setAttribute('href', '#ic-volume');
+        icSvg.appendChild(use);
+        btn.appendChild(icSvg);
+        btn.addEventListener('click', function () { speakDemo(it.en, btn); });
+        const tx = document.createElement('div'); tx.className = 'learn-text';
+        const en = document.createElement('p'); en.className = 'learn-en'; en.lang = 'en'; en.textContent = it.en;
+        const ko = document.createElement('p'); ko.className = 'learn-ko'; ko.textContent = it.ko || '';
+        tx.appendChild(en);
+        if (it.ko) tx.appendChild(ko);
+        li.appendChild(btn); li.appendChild(tx);
+        el.sumLearns.appendChild(li);
+      });
+    }
+
+    // correction tips
+    el.sumTips.innerHTML = '';
+    const tips = summary.corrections || [];
+    if (!tips.length) {
+      const p = document.createElement('p');
+      p.className = 'sum-empty';
+      p.textContent = '교정 팁이 없었어요. 깔끔하게 말 잘하셨어요!';
+      el.sumTips.appendChild(p);
+    } else {
+      tips.forEach(function (t) {
+        const row = document.createElement('div'); row.className = 'corr-item';
+        const dot = document.createElement('span'); dot.className = 'corr-dot';
+        const p = document.createElement('p'); p.textContent = t;
+        row.appendChild(dot); row.appendChild(p);
+        el.sumTips.appendChild(row);
+      });
+    }
+
+    // transcript
+    el.sumTrList.innerHTML = '';
+    const turns = summary.turns || [];
+    turns.forEach(function (t) { el.sumTrList.appendChild(transcriptItem(t)); });
+    el.sumTrCount.textContent = turns.length + '개';
+    el.sumTrDetails.open = false;
+
+    // buttons
+    el.sumAgainBtn.dataset.mode = summary.mode || 'free';
+    el.sumAgainBtn.dataset.scenario = summary.scenarioId || '';
+    el.sumAgainLabel.textContent = ai ? 'AI 자유 대화 다시 하기' : "같은 상황으로 다시 연습하기";
+  }
+
+  function goHome() {
+    if (rt.inCall) { endCall(true); return; }
+    rt.abortToken++;
+    rt.speakSeq++;
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    if (rt.demoBtn) { rt.demoBtn.classList.remove('is-playing'); rt.demoBtn = null; }
+    showScreen('home');
+    renderHome();
+  }
+
+  /* ============================================================
+     Speech recognition
+     ============================================================ */
+  function noteNoSR() {
+    showNotice('이 브라우저에서는 음성 인식을 쓸 수 없어요(안드로이드·PC 크롬을 추천해요). 아래 입력창에 영어로 입력하면 똑같이 대화를 연습할 수 있어요.');
+  }
+
+  function startRec(mode) {
+    if (!rt.inCall || rt.rec || rt.busy || !rt.expecting) return;
+    if (mode === 'auto' && (!rt.micOn || prefs.talk !== 'auto')) return;
+    if (!SR) { noteNoSR(); updateMicUI(); return; }
+    let r;
+    try { r = new SR(); } catch (e) { noteNoSR(); return; }
+    r.lang = 'en-US';
+    r.continuous = false;
+    r.interimResults = true;
+    r.maxAlternatives = 1;
+    rt.rec = r;
+    rt.recMode = mode;
+    rt.recFinal = '';
+    rt.recInterim = '';
+    rt.recErr = null;
+    const myToken = rt.abortToken;
+
+    r.onstart = function () {
+      if (rt.rec !== r) return;
+      rt.recStartedAt = Date.now();
+      updateMicUI();
+      stageTop();
+      setChar('listening', mode === 'ptt' ? '듣고 있어요 — 손을 떼면 끝나요' : '듣고 있어요. 영어로 말해 보세요');
+    };
+    r.onspeechstart = function () {
+      if (rt.rec !== r) return;
+      setStatus(mode === 'ptt' ? '잘 듣고 있어요…' : '듣고 있어요…');
+    };
+    r.onresult = function (ev) {
+      if (rt.rec !== r) return;
+      let interim = '';
+      let finalText = '';
+      try {
+        for (let i = ev.resultIndex; i < ev.results.length; i++) {
+          const res = ev.results[i];
+          const txt = (res[0] && res[0].transcript) || '';
+          if (res.isFinal) finalText += txt; else interim += txt;
+        }
+      } catch (e) {}
+      if (finalText) rt.recFinal += finalText;
+      rt.recInterim = interim;
+      const shown = ((rt.recFinal || '') + ' ' + (interim || '')).trim();
+      if (shown) {
+        rt.subInterim = shown;
+        renderSubtitle();
+        hideNotice();
+      }
+    };
+    r.onerror = function (ev) {
+      if (rt.rec !== r) return;
+      rt.recErr = (ev && ev.error) || 'unknown';
+    };
+    r.onend = function () {
+      if (rt.rec !== r) return;
+      const err = rt.recErr;
+      const interim = rt.recInterim || '';
+      const text = ((rt.recFinal || '') || (err === 'no-speech' ? '' : interim) || '').trim();
+      const m = rt.recMode;
+      cleanupRec();
+      rt.subInterim = '';
+      renderSubtitle();
+      if (!rt.inCall || myToken !== rt.abortToken) return;
+      updateMicUI();
+      if (text) { submitUserText(text, 'voice'); return; }
+      handleRecNoText(err, m);
+    };
+    try {
+      r.start();
+    } catch (e) {
+      cleanupRec();
+      handleRecBlocking('start-failed');
+    }
+  }
+
+  function cleanupRec() {
+    const r = rt.rec;
+    rt.rec = null;
+    rt.recMode = null;
+    rt.recErr = null;
+    if (r) {
+      try { r.onstart = null; r.onspeechstart = null; r.onresult = null; r.onerror = null; r.onend = null; } catch (e) {}
+    }
+  }
+
+  function stopRec() {
+    const r = rt.rec;
+    cleanupRec();
+    if (r) { try { r.abort(); } catch (e) {} }
+  }
+
+  function handleRecNoText(err, mode) {
+    if (err === 'not-allowed' || err === 'service-not-allowed') { handleRecBlocking('denied'); return; }
+    if (err === 'audio-capture') { handleRecBlocking('nocapture'); return; }
+    if (err === 'network') { handleRecBlocking('network'); return; }
+    if (err === 'language-not-supported' || err === 'bad-grammar') { handleRecBlocking('unsupported'); return; }
+    // no-speech / aborted / unknown
+    if (mode === 'ptt') {
+      if (rt.pttDown) setStatus('아직 잘 못 들었어요. 다시 눌러서 말해 보세요');
+      setChar('idle', rt.pttDown ? '아직 잘 못 들었어요. 다시 눌러서 말해 보세요' : '마이크를 누르고 말해 보세요');
+      updateMicUI();
+      return;
+    }
+    rt.autoRetries++;
+    if (rt.autoRetries <= 2 && rt.inCall && rt.expecting && rt.micOn && prefs.talk === 'auto' && !rt.busy) {
+      setChar('idle', '잘 안 들렸어요. 한 번 더 말해 볼까요?');
+      rt.listenTimer = setTimeout(function () {
+        if (rt.inCall && rt.expecting && !rt.busy && rt.micOn && prefs.talk === 'auto' && !rt.rec) startRec('auto');
+      }, 500);
+    } else {
+      rt.micOn = false;
+      setChar('idle', '마이크가 잠시 꺼졌어요. 다시 들으려면 마이크를 누르거나 아래에 입력해 보세요');
+    }
+    updateMicUI();
+  }
+
+  function handleRecBlocking(kind) {
+    cleanupRec();
+    rt.subInterim = '';
+    renderSubtitle();
+    rt.micOn = false;
+    rt.autoRetries = 0;
+    if (kind === 'denied') {
+      setChar('idle', '마이크를 쓸 수 없어요');
+      showNotice(isFileProtocol()
+        ? '마이크 권한이 막혔어요. 파일로 열면(file://·content://) 크롬이 마이크를 막을 수 있어요. HTTPS 주소(GitHub Pages 등)에서 열거나 아래 입력창으로 연습해 주세요.'
+        : '마이크 권한이 없어요. 주소창의 사이트 설정에서 마이크를 "허용"으로 바꾼 뒤 마이크 버튼을 다시 눌러 주세요. 아래 입력창으로도 연습할 수 있어요.');
+    } else if (kind === 'nocapture') {
+      setChar('idle', '마이크를 찾을 수 없어요');
+      showNotice('마이크를 찾을 수 없어요. 다른 앱이 마이크를 쓰고 있지 않은지 확인해 주세요. 아래 입력창으로도 연습할 수 있어요.');
+    } else if (kind === 'network') {
+      setChar('idle', '인터넷 연결이 필요해요');
+      showNotice('음성 인식은 인터넷 연결이 필요해요. 연결을 확인한 뒤 마이크 버튼을 다시 눌러 주세요. 입력창은 그대로 쓸 수 있어요.');
+    } else if (kind === 'unsupported') {
+      setChar('idle', '음성 인식을 쓸 수 없어요');
+      showNotice('이 환경의 음성 인식이 영어(en-US)를 지원하지 않아요. 아래 입력창에 영어로 입력해 주세요.');
+    } else {
+      setChar('idle', '마이크를 시작하지 못했어요');
+      showNotice('마이크를 시작하지 못했어요. 아래 입력창에 영어로 입력해 주세요.');
+    }
+    updateMicUI();
+  }
+
+  function updateMicUI() {
+    const ptt = prefs.talk === 'ptt';
+    const btn = el.micBtn;
+    const recording = !!rt.rec;
+    btn.classList.toggle('is-ptt', ptt);
+    btn.classList.toggle('is-off', !ptt && (!rt.micOn || !SR));
+    btn.classList.toggle('is-rec', recording);
+    btn.setAttribute('aria-pressed', String(ptt ? (recording || rt.pttDown) : rt.micOn));
+    if (ptt) {
+      btn.setAttribute('aria-label', recording ? '듣는 중 — 손을 떼면 끝나요' : '누르고 말하기');
+      el.micLabel.textContent = recording ? '듣는 중…' : '누르고 말하기';
+    } else {
+      const on = rt.micOn && !!SR;
+      btn.setAttribute('aria-label', on ? '마이크 끄기' : '마이크 켜기');
+      if (!SR) el.micLabel.textContent = '입력으로 연습';
+      else el.micLabel.textContent = rt.micOn ? (recording ? '듣는 중…' : '마이크 켜짐') : '마이크 꺼짐';
+    }
+  }
+
+  function pttStart() {
+    if (!rt.inCall || prefs.talk !== 'ptt') return;
+    if (rt.rec) return;
+    if (!SR) { noteNoSR(); return; }
+    if (rt.busy || !rt.expecting) { setStatus('Sunny가 말을 마치면 눌러 주세요'); return; }
+    rt.pttDown = true;
+    rt.autoRetries = 0;
+    hideNotice();
+    updateMicUI();
+    startRec('ptt');
+  }
+
+  function pttStopRec() {
+    const r = rt.rec;
+    if (!r || rt.recMode !== 'ptt') return;
+    try { r.stop(); } catch (e) {}
+    clearTimeout(rt.pttTail);
+    rt.pttTail = setTimeout(function () {
+      if (rt.rec === r) {
+        const t = ((rt.recFinal || '') + ' ' + (rt.recInterim || '')).trim();
+        cleanupRec();
+        rt.subInterim = '';
+        renderSubtitle();
+        if (!rt.inCall) return;
+        updateMicUI();
+        if (t) submitUserText(t, 'voice'); else handleRecNoText('aborted', 'ptt');
+      }
+    }, 1300);
+  }
+
+  function pttEnd() {
+    if (!rt.pttDown) return;
+    rt.pttDown = false;
+    updateMicUI();
+    pttStopRec();
+  }
+
+  function onMicClick() {
+    if (!rt.inCall) return;
+    if (prefs.talk === 'ptt') {
+      if (Date.now() - (rt.lastPtrUp || 0) < 650) return; // pointer events already handled it
+      if (rt.rec) {
+        rt.pttDown = false;
+        updateMicUI();
+        pttStopRec();
+      } else {
+        pttStart();
+      }
+      return;
+    }
+    // auto mode: toggle mic on/off
+    if (!SR) { noteNoSR(); return; }
+    if (rt.micOn) {
+      rt.micOn = false;
+      clearTimeout(rt.listenTimer);
+      stopRec();
+      setChar('idle', '마이크가 꺼졌어요. 다시 켜면 들을게요');
+      updateMicUI();
+    } else {
+      rt.micOn = true;
+      rt.autoRetries = 0;
+      hideNotice();
+      updateMicUI();
+      if (rt.expecting && !rt.busy) {
+        setChar('idle', readyStatus());
+        listenIfReady();
+      } else {
+        toast('마이크를 켰어요');
+      }
+    }
+  }
+
+  /* ============================================================
+     Preferences UI
+     ============================================================ */
+  function updateToolUI() {
+    el.subLabel.textContent = prefs.subs ? 'ON' : 'OFF';
+    el.tglSub.setAttribute('aria-pressed', String(!!prefs.subs));
+    el.tglSub.setAttribute('aria-label', prefs.subs ? '자막 끄기' : '자막 켜기');
+    el.speedLabel.textContent = SPEEDS[prefs.speed].label;
+    el.tglSpeed.setAttribute('aria-label', '말 속도: ' + SPEEDS[prefs.speed].label + ' — 눌러서 바꾸기');
+    el.talkLabel.textContent = prefs.talk === 'ptt' ? '누르기' : '자동';
+    el.tglTalk.setAttribute('aria-label', '듣기 방식: ' + (prefs.talk === 'ptt' ? '누르고 말하기' : '자동 듣기') + ' — 눌러서 바꾸기');
+    updateMicUI();
+  }
+
+  function applyTheme() {
+    const t = prefs.theme;
+    if (t === 'light' || t === 'dark') el.html.setAttribute('data-theme', t);
+    else el.html.removeAttribute('data-theme');
+    const href = t === 'dark' ? '#ic-moon' : (t === 'light' ? '#ic-sun' : '#ic-auto');
+    if (el.themeIconUse) el.themeIconUse.setAttribute('href', href);
+    el.themeBtn.setAttribute('aria-label', '화면 테마: ' + (t === 'dark' ? '다크' : t === 'light' ? '라이트' : '시스템') + ' — 눌러서 바꾸기');
+    const isDark = t === 'dark' || (t === 'system' && !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches));
+    const old = document.querySelectorAll('meta[name="theme-color"]');
+    for (let i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    const m = document.createElement('meta');
+    m.name = 'theme-color';
+    m.content = isDark ? '#15110C' : '#FFF7EC';
+    document.head.appendChild(m);
+  }
+
+  function applyPrefs() {
+    applyTheme();
+    updateToolUI();
+    renderSubtitle();
+  }
+
+  function cycleSpeed() {
+    const i = SPEED_ORDER.indexOf(prefs.speed);
+    prefs.speed = SPEED_ORDER[(i + 1) % SPEED_ORDER.length];
+    lsSet(STORE.speed, prefs.speed);
+    applyPrefs();
+    renderSettings();
+    toast('말 속도: ' + SPEEDS[prefs.speed].label);
+  }
+  function toggleSubs() {
+    prefs.subs = !prefs.subs;
+    lsSet(STORE.subs, prefs.subs ? '1' : '0');
+    applyPrefs();
+    renderSettings();
+  }
+  function setSpeed(v) {
+    if (!SPEEDS[v]) return;
+    prefs.speed = v; lsSet(STORE.speed, v); applyPrefs(); renderSettings();
+  }
+  function setTalkMode(v) {
+    prefs.talk = v === 'ptt' ? 'ptt' : 'auto';
+    lsSet(STORE.talk, prefs.talk);
+    applyPrefs();
+    renderSettings();
+    clearTimeout(rt.listenTimer);
+    if (rt.rec) stopRec();
+    rt.pttDown = false;
+    updateMicUI();
+    if (rt.inCall && rt.expecting && !rt.busy) {
+      if (prefs.talk === 'auto') {
+        setChar('idle', readyStatus());
+        if (rt.micOn) listenIfReady();
+      } else {
+        setChar('idle', '마이크 버튼을 누르고 있는 동안 말해 보세요');
+      }
+    }
+    toast(prefs.talk === 'ptt' ? '듣기: 마이크를 누르고 있는 동안 들어요' : '듣기: Sunny가 말을 마치면 자동으로 들어요');
+  }
+  function cycleTalkMode() {
+    setTalkMode(prefs.talk === 'auto' ? 'ptt' : 'auto');
+  }
+  function setSubsPref(v) {
+    prefs.subs = v === '1' || v === true;
+    lsSet(STORE.subs, prefs.subs ? '1' : '0');
+    applyPrefs();
+    renderSettings();
+  }
+  function setThemePref(v) {
+    if (['light', 'dark', 'system'].indexOf(v) === -1) return;
+    prefs.theme = v;
+    lsSet(STORE.theme, v);
+    applyPrefs();
+    renderSettings();
+    toast('테마: ' + (v === 'dark' ? '다크' : v === 'light' ? '라이트' : '시스템'));
+  }
+  function cycleTheme() {
+    const order = ['system', 'light', 'dark'];
+    const next = order[(order.indexOf(prefs.theme) + 1) % order.length];
+    setThemePref(next);
+  }
+
+  function nudgeKeyField(msg) {
+    el.keyStatus.textContent = msg;
+    el.keyStatus.classList.remove('ok');
+    el.keyInput.classList.add('is-nudge');
+    try { el.keyInput.focus(); el.keyInput.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+    setTimeout(function () { el.keyInput.classList.remove('is-nudge'); }, 1600);
+  }
+
+  function renderSettings() {
+    $$('#setMode .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.mode === prefs.mode)); });
+    $$('#setSpeed .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.speed === prefs.speed)); });
+    $$('#setTalk .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.talk === prefs.talk)); });
+    $$('#setSubs .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.subs === (prefs.subs ? '1' : '0'))); });
+    $$('#setTheme .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.theme === prefs.theme)); });
+    const k = (prefs.key || '').trim();
+    el.keyStatus.classList.remove('ok');
+    el.keyClearBtn.hidden = !k;
+    if (k) {
+      el.keyStatus.textContent = '저장됨 · 끝 ' + k.slice(-4) + ' · 이 브라우저에만 보관';
+      el.keyStatus.classList.add('ok');
+      el.keyInput.placeholder = '새 키로 바꾸려면 붙여넣고 저장';
+    } else {
+      el.keyStatus.textContent = '저장된 키 없음 · 무료 상황극 모드는 키 없이도 돼요';
+      el.keyInput.placeholder = 'AIza…';
+    }
+    if (document.activeElement !== el.modelInput) el.modelInput.value = prefs.model || '';
+    el.modelInput.placeholder = DEFAULT_MODEL;
+  }
+
+  function openSettings() {
+    rt.settingsOpen = true;
+    rt.focusBeforeSettings = document.activeElement;
+    el.settingsModal.hidden = false;
+    renderSettings();
+    setTimeout(function () { try { el.setCloseBtn.focus({ preventScroll: true }); } catch (e) {} }, 40);
+  }
+  function closeSettings(silent) {
+    if (!rt.settingsOpen && el.settingsModal.hidden) return;
+    rt.settingsOpen = false;
+    el.settingsModal.hidden = true;
+    if (!silent) {
+      try {
+        const f = rt.focusBeforeSettings;
+        if (f && typeof f.focus === 'function' && document.body.contains(f)) f.focus({ preventScroll: true });
+      } catch (e) {}
+    }
+  }
+
+  function chooseMode(mode) {
+    if (mode === 'ai') {
+      if (!(prefs.key || '').trim()) {
+        nudgeKeyField('AI 자유 대화를 쓰려면 먼저 아래에 Gemini API 키를 넣고 저장해 주세요.');
+        return;
+      }
+      prefs.mode = 'ai';
+    } else {
+      prefs.mode = 'free';
+    }
+    lsSet(STORE.mode, prefs.mode);
+    renderSettings();
+    renderHome();
+    toast(prefs.mode === 'ai' ? 'AI 자유 대화 모드로 바꿨어요' : '무료 상황극 모드로 바꿨어요');
+  }
+
+  function saveKey() {
+    const v = el.keyInput.value.trim();
+    if (!v) { nudgeKeyField('키를 입력해 주세요.'); return; }
+    if (!/^[A-Za-z0-9_\-.]+$/.test(v) || v.length < 20) { nudgeKeyField('키 모양이 조금 이상해요. 복사한 값이 맞는지 확인해 주세요.'); return; }
+    const had = !!(prefs.key || '').trim();
+    prefs.key = v;
+    lsSet(STORE.key, v);
+    el.keyInput.value = '';
+    if (!had) { prefs.mode = 'ai'; lsSet(STORE.mode, 'ai'); }
+    renderSettings();
+    renderHome();
+    toast(prefs.mode === 'ai' ? '키를 저장했어요. AI 자유 대화 준비 완료!' : '키를 저장했어요');
+  }
+  function clearKey() {
+    prefs.key = '';
+    lsRemove(STORE.key);
+    if (prefs.mode === 'ai') { prefs.mode = 'free'; lsSet(STORE.mode, 'free'); }
+    el.keyInput.value = '';
+    renderSettings();
+    renderHome();
+    toast('저장된 키를 삭제했어요. 무료 상황극 모드로 동작해요');
+  }
+  function saveModel() {
+    const v = el.modelInput.value.trim();
+    if (v && !/^[A-Za-z0-9_.\-]+$/.test(v)) { toast('모델 이름은 영문·숫자·점·하이픈만 쓸 수 있어요'); return; }
+    prefs.model = v;
+    if (v) lsSet(STORE.model, v); else lsRemove(STORE.model);
+  }
+
+  /* ============================================================
+     Event wiring
+     ============================================================ */
+  function bindEvents() {
+    el.themeBtn.addEventListener('click', cycleTheme);
+    el.settingsBtn.addEventListener('click', openSettings);
+    el.modeRow.addEventListener('click', openSettings);
+    el.startBtn.addEventListener('click', startCall);
+    el.lastSummaryBtn.addEventListener('click', function () {
+      if (rt.lastSummary) showSummary(rt.lastSummary);
+    });
+
+    // Settings sheet
+    el.setCloseBtn.addEventListener('click', function () { closeSettings(); });
+    el.settingsModal.addEventListener('click', function (e) { if (e.target === el.settingsModal) closeSettings(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && rt.settingsOpen) closeSettings();
+    });
+    el.setMode.addEventListener('click', function (e) {
+      const b = e.target.closest('.seg-opt'); if (!b) return;
+      chooseMode(b.dataset.mode);
+    });
+    el.setSpeed.addEventListener('click', function (e) {
+      const b = e.target.closest('.seg-opt'); if (!b) return;
+      setSpeed(b.dataset.speed);
+    });
+    el.setTalk.addEventListener('click', function (e) {
+      const b = e.target.closest('.seg-opt'); if (!b) return;
+      setTalkMode(b.dataset.talk);
+    });
+    el.setSubs.addEventListener('click', function (e) {
+      const b = e.target.closest('.seg-opt'); if (!b) return;
+      setSubsPref(b.dataset.subs);
+    });
+    el.setTheme.addEventListener('click', function (e) {
+      const b = e.target.closest('.seg-opt'); if (!b) return;
+      setThemePref(b.dataset.theme);
+    });
+    el.keySaveBtn.addEventListener('click', saveKey);
+    el.keyInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); saveKey(); } });
+    el.keyClearBtn.addEventListener('click', clearKey);
+    el.modelInput.addEventListener('change', saveModel);
+    el.modelInput.addEventListener('blur', saveModel);
+
+    // Call controls
+    el.textForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const v = el.textInput.value.trim();
+      if (!rt.inCall) return;
+      if (!v) { try { el.textInput.focus(); } catch (err) {} return; }
+      if (rt.busy || !rt.expecting) { toast('Sunny가 말을 마치면 보내 주세요'); return; }
+      el.textInput.value = '';
+      try { el.textInput.blur(); } catch (err) {}
+      clearTimeout(rt.listenTimer);
+      if (rt.rec) stopRec();
+      rt.pttDown = false;
+      updateMicUI();
+      submitUserText(v, 'text');
+    });
+    el.tglSub.addEventListener('click', toggleSubs);
+    el.tglSpeed.addEventListener('click', cycleSpeed);
+    el.tglTalk.addEventListener('click', cycleTalkMode);
+    el.endBtn.addEventListener('click', function () { endCall(true); });
+    el.replayBtn.addEventListener('click', replayLast);
+
+    el.micBtn.addEventListener('click', onMicClick);
+    el.micBtn.addEventListener('pointerdown', function (e) {
+      if (prefs.talk !== 'ptt') return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      e.preventDefault();
+      try { el.micBtn.setPointerCapture(e.pointerId); } catch (err) {}
+      pttStart();
+    });
+    const ptrUp = function () {
+      if (prefs.talk !== 'ptt') return;
+      rt.lastPtrUp = Date.now();
+      pttEnd();
+    };
+    el.micBtn.addEventListener('pointerup', ptrUp);
+    el.micBtn.addEventListener('pointercancel', ptrUp);
+    el.micBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    el.micBtn.addEventListener('keydown', function (e) {
+      if (prefs.talk !== 'ptt') return;
+      if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); if (!e.repeat) pttStart(); }
+    });
+    el.micBtn.addEventListener('keyup', function (e) {
+      if (prefs.talk !== 'ptt') return;
+      if (e.key === ' ' || e.code === 'Space') { e.preventDefault(); rt.lastPtrUp = 0; pttEnd(); }
+    });
+
+    // Summary controls
+    el.sumHomeBtn.addEventListener('click', goHome);
+    el.sumCloseBtn.addEventListener('click', goHome);
+    el.sumAgainBtn.addEventListener('click', function () {
+      const mode = el.sumAgainBtn.dataset.mode;
+      const scId = el.sumAgainBtn.dataset.scenario;
+      if (mode === 'ai' && !isAiMode()) toast('AI 자유 대화는 Gemini API 키가 있어야 해요. 무료 상황극으로 시작할게요');
+      if (mode !== 'ai' && scId) { prefs.scenario = scId; lsSet(STORE.scenario, scId); }
+      startCall();
+    });
+
+    // Visibility changes (Android Chrome stops recognition in background)
+    document.addEventListener('visibilitychange', function () {
+      if (!rt.inCall) return;
+      if (document.hidden) {
+        clearTimeout(rt.listenTimer);
+        if (rt.rec) stopRec();
+        if (rt.expecting && !rt.busy) setChar('idle', '잠시 멈췄어요');
+        updateMicUI();
+      } else {
+        requestWakeLock();
+        if (rt.expecting && !rt.busy) {
+          setChar('idle', readyStatus());
+          listenIfReady();
+        }
+      }
+    });
+    // Android back button while in a call ends the call instead of leaving the page
+    window.addEventListener('popstate', function () {
+      if (rt.inCall) endCall(true);
+    });
+
+    // System theme changes
+    if (window.matchMedia) {
+      try {
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const onChange = function () { if (prefs.theme === 'system') applyTheme(); };
+        if (mq.addEventListener) mq.addEventListener('change', onChange); else if (mq.addListener) mq.addListener(onChange);
+      } catch (e) {}
+    }
+
+    // Unlock speech synthesis on first user gesture (helps some Android builds)
+    const unlock = function () {
+      if (!synth) return;
+      try {
+        if (!voices.length) loadVoices();
+      } catch (e) {}
+    };
+    document.addEventListener('pointerdown', unlock, { passive: true });
+  }
+
+  /* ============================================================
+     Init
+     ============================================================ */
+  function init() {
+    mountChars();
+    buildScenarioGrid();
+    bindEvents();
+    applyPrefs();
+    renderSettings();
+    renderHome();
+    showScreen('home');
+  }
+
+  // Expose a tiny test surface (pure logic only; harmless in production)
+  window.__ecb = {
+    SCENARIOS: SCENARIOS,
+    evaluateStep: evaluateStep,
+    getCorrectionTip: getCorrectionTip,
+    suggestionScore: suggestionScore,
+    normalizeText: normalizeText,
+    keyMatches: keyMatches
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
