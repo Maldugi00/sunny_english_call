@@ -671,6 +671,22 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 .sub-ko { font-size: 13.5px; line-height: 1.42; color: var(--quiet); font-weight: 500; }
 .sub-en.is-interim { font-weight: 600; color: var(--accent-ink); }
 .sub-off-hint { font-size: 14px; color: var(--quiet); text-align: center; }
+.sub-ko-bar {
+  width: 100%; display: flex; justify-content: flex-end; align-items: center; gap: 8px;
+  margin-top: -2px; flex: none;
+}
+.sub-ko-btn {
+  min-height: 44px; padding: 0 18px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: var(--accent-soft); color: var(--accent-ink);
+  font-size: 13.5px; font-weight: 800; line-height: 1; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(120, 70, 10, 0.10);
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+  touch-action: manipulation;
+}
+.sub-ko-btn:active { transform: scale(0.96); }
+.sub-ko-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.sub-ko-always { font-size: 12.5px; font-weight: 700; color: var(--quiet); padding: 0 4px; }
 .tip {
   width: 100%; background: var(--tip-bg); color: var(--tip-text); border-radius: 16px;
   padding: 9px 13px; display: flex; flex-direction: column; gap: 1px; flex: none;
@@ -847,6 +863,25 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 .seg-vert { flex-direction: column; }
 .seg-vert .seg-opt { align-items: flex-start; text-align: left; padding: 10px 14px; min-height: 58px; }
 .seg-opt.ai-on[aria-checked="true"] { background: var(--accent-soft); color: var(--accent-ink); }
+.switch-row {
+  display: flex; align-items: center; gap: 12px; background: var(--surface);
+  border-radius: 16px; padding: 12px 12px 12px 16px;
+}
+.switch-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.switch-title { font-size: 14px; font-weight: 800; }
+.switch-desc { font-size: 12.5px; line-height: 1.5; color: var(--quiet); }
+.switch {
+  flex: none; position: relative; width: 54px; height: 32px; border-radius: 999px;
+  background: var(--fill); transition: background 0.18s ease; touch-action: manipulation;
+}
+.switch::before { content: ""; position: absolute; inset: -6px; border-radius: 999px; }
+.switch-knob {
+  position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%;
+  background: #FFFFFF; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease;
+}
+.switch[aria-checked="true"] { background: var(--accent); }
+.switch[aria-checked="true"] .switch-knob { transform: translateX(22px); }
 .field-row { display: flex; gap: 8px; }
 .field-input {
   flex: 1; min-width: 0; min-height: 48px; border: 0; border-radius: 14px; background: var(--surface);
@@ -889,6 +924,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
   .char-hero { width: min(32vw, 108px); }
   .subtitle { min-height: 66px; padding: 9px 13px; }
   .sub-en { font-size: 16.5px; }
+  .sub-ko-btn { min-height: 40px; }
   .ctl-row { gap: 20px; }
   .round-end { width: 64px; height: 64px; }
   .round-end .ic { width: 26px; height: 26px; }
@@ -1052,6 +1088,11 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
         <p class="sub-en" id="subEn"></p>
         <p class="sub-ko" id="subKo"></p>
         <p class="sub-off-hint" id="subOffHint" hidden>자막이 꺼져 있어요. 들으면서 따라 말해 보세요.</p>
+      </div>
+
+      <div class="sub-ko-bar" id="subKoBar" hidden>
+        <span class="sub-ko-always" id="subKoAlwaysNote" hidden>해석 항상 표시 중</span>
+        <button class="sub-ko-btn" id="subKoBtn" type="button" aria-pressed="false" aria-controls="subKo">해석 보기</button>
       </div>
 
       <div class="tip" id="tipBox" hidden>
@@ -1229,10 +1270,23 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
         </section>
 
         <section>
-          <h3>자막 (영어 + 한국어 뜻)</h3>
+          <h3>자막 (영어 문장)</h3>
           <div class="seg" id="setSubs" role="radiogroup" aria-label="자막 표시">
             <button class="seg-opt" type="button" role="radio" data-subs="1" aria-checked="true">표시</button>
             <button class="seg-opt" type="button" role="radio" data-subs="0" aria-checked="false">숨김</button>
+          </div>
+        </section>
+
+        <section>
+          <h3>한국어 해석</h3>
+          <div class="switch-row">
+            <div class="switch-text">
+              <span class="switch-title" id="alwaysKoTitle">해석 항상 보기</span>
+              <span class="switch-desc">끄면 통화 중 해석이 숨겨지며, '해석 보기' 버튼으로 현재 문장만 볼 수 있어요.</span>
+            </div>
+            <button class="switch" id="setAlwaysKo" type="button" role="switch" aria-checked="false" aria-labelledby="alwaysKoTitle">
+              <span class="switch-knob" aria-hidden="true"></span>
+            </button>
           </div>
         </section>
 
@@ -1340,6 +1394,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     scenario: 'ecb.scenario',
     speed: 'ecb.speed',
     subs: 'ecb.subs',
+    alwaysShowKo: 'ecb.alwaysShowKo',
     talk: 'ecb.talk',
     theme: 'ecb.theme',
     last: 'ecb.lastSummary'
@@ -1819,6 +1874,9 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     subtitleBox: $('#subtitleBox'),
     subEn: $('#subEn'),
     subKo: $('#subKo'),
+    subKoBar: $('#subKoBar'),
+    subKoBtn: $('#subKoBtn'),
+    subKoAlwaysNote: $('#subKoAlwaysNote'),
     subOffHint: $('#subOffHint'),
     tipBox: $('#tipBox'),
     tipText: $('#tipText'),
@@ -1870,6 +1928,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     setSpeed: $('#setSpeed'),
     setTalk: $('#setTalk'),
     setSubs: $('#setSubs'),
+    setAlwaysKo: $('#setAlwaysKo'),
     setTheme: $('#setTheme'),
     toast: $('#toast')
   };
@@ -1884,6 +1943,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     scenario: lsGet(STORE.scenario) || 'cafe',
     speed: SPEED_ORDER.indexOf(lsGet(STORE.speed)) !== -1 ? lsGet(STORE.speed) : 'normal',
     subs: lsGet(STORE.subs) !== '0',
+    alwaysShowKo: lsGet(STORE.alwaysShowKo) === '1',
     talk: lsGet(STORE.talk) === 'ptt' ? 'ptt' : 'auto',
     theme: ['light', 'dark', 'system'].indexOf(lsGet(STORE.theme)) !== -1 ? lsGet(STORE.theme) : 'system'
   };
@@ -1931,6 +1991,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     subBase: { en: '', ko: '' },
     subUser: '',
     subInterim: '',
+    showKoThisTurn: false,
     lastBot: null,
     demoBtn: null,
     demoUtter: null,
@@ -2108,9 +2169,10 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     const ms = (words / (2.7 * rate)) * 1000 + 900;
     return Math.max(1400, Math.min(ms, 20000));
   }
-  function speak(text, ko) {
+  function speak(text, ko, keepKo) {
     const mySeq = ++rt.speakSeq;
     const myToken = rt.abortToken;
+    if (!keepKo) rt.showKoThisTurn = false;
     rt.subBase = { en: text, ko: ko || '' };
     rt.subUser = '';
     rt.subInterim = '';
@@ -2197,6 +2259,23 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
   /* ============================================================
      Subtitle / tip / hints / notice / toast
      ============================================================ */
+  function syncSubKoBar() {
+    if (!el.subKoBar) return;
+    const hasLine = !!(prefs.subs && rt.subBase.ko && !rt.subInterim && !rt.subUser);
+    if (!hasLine) { el.subKoBar.hidden = true; return; }
+    el.subKoBar.hidden = false;
+    if (prefs.alwaysShowKo) {
+      el.subKoBtn.hidden = true;
+      el.subKoBtn.setAttribute('aria-pressed', 'false');
+      el.subKoAlwaysNote.hidden = false;
+    } else {
+      el.subKoAlwaysNote.hidden = true;
+      el.subKoBtn.hidden = false;
+      el.subKoBtn.textContent = rt.showKoThisTurn ? '해석 숨기기' : '해석 보기';
+      el.subKoBtn.setAttribute('aria-pressed', String(!!rt.showKoThisTurn));
+      el.subKoBtn.setAttribute('aria-label', rt.showKoThisTurn ? '현재 문장 한국어 해석 숨기기' : '현재 문장 한국어 해석 보기');
+    }
+  }
   function renderSubtitle() {
     const interim = rt.subInterim || '';
     el.subtitleBox.classList.toggle('subs-off', !prefs.subs);
@@ -2207,6 +2286,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       el.subEn.hidden = false;
       el.subKo.hidden = true; el.subKo.textContent = '';
       el.subOffHint.hidden = true;
+      syncSubKoBar();
       return;
     }
     if (rt.subUser) {
@@ -2216,20 +2296,23 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       el.subEn.hidden = false;
       el.subKo.hidden = true; el.subKo.textContent = '';
       el.subOffHint.hidden = true;
+      syncSubKoBar();
       return;
     }
     el.subEn.classList.remove('is-interim', 'is-user');
     if (prefs.subs) {
       el.subEn.textContent = rt.subBase.en || '';
       el.subEn.hidden = !rt.subBase.en;
+      const showKo = !!rt.subBase.ko && (prefs.alwaysShowKo || rt.showKoThisTurn);
       el.subKo.textContent = rt.subBase.ko || '';
-      el.subKo.hidden = !rt.subBase.ko;
+      el.subKo.hidden = !showKo;
       el.subOffHint.hidden = true;
     } else {
       el.subEn.textContent = ''; el.subEn.hidden = true;
       el.subKo.textContent = ''; el.subKo.hidden = true;
       el.subOffHint.hidden = false;
     }
+    syncSubKoBar();
   }
   function showTip(text) {
     if (!text) { hideTip(); return; }
@@ -2398,6 +2481,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     rt.subBase = { en: '', ko: '' };
     rt.subUser = '';
     rt.subInterim = '';
+    rt.showKoThisTurn = false;
     rt.lastBot = null;
 
     clearPreview();
@@ -2486,6 +2570,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     rt.expecting = false;
     rt.busy = true;
     rt.session.userCount++;
+    rt.showKoThisTurn = false;
     rt.subUser = text;
     rt.subInterim = '';
     hideTip(); hideNotice(); showHints([]);
@@ -2737,7 +2822,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     rt.busy = true;
     updateMicUI();
     el.replayBtn.classList.add('is-playing');
-    const sp = await speak(rt.lastBot.en, rt.lastBot.ko);
+    const sp = await speak(rt.lastBot.en, rt.lastBot.ko, true);
     el.replayBtn.classList.remove('is-playing');
     if (!rt.inCall || token !== rt.abortToken || sp === 'cancelled') return;
     rt.busy = false;
@@ -3188,6 +3273,13 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     applyPrefs();
     renderSettings();
   }
+  function toggleKoThisTurn() {
+    if (prefs.alwaysShowKo) return;
+    if (!rt.subBase.ko) return;
+    if (rt.subInterim || rt.subUser) return;
+    rt.showKoThisTurn = !rt.showKoThisTurn;
+    renderSubtitle();
+  }
   function setSpeed(v) {
     if (!SPEEDS[v]) return;
     prefs.speed = v; lsSet(STORE.speed, v); applyPrefs(); renderSettings();
@@ -3220,6 +3312,17 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     applyPrefs();
     renderSettings();
   }
+  function setAlwaysShowKoPref(v) {
+    prefs.alwaysShowKo = (v === true || v === '1' || v === 'on');
+    lsSet(STORE.alwaysShowKo, prefs.alwaysShowKo ? '1' : '0');
+    if (!prefs.alwaysShowKo) rt.showKoThisTurn = false;
+    applyPrefs();
+    renderSettings();
+    toast(prefs.alwaysShowKo ? '해석 항상 보기: 켬 — 모든 문장의 해석이 보여요' : '해석 항상 보기: 끔 — 통화 중에는 해석 보기 버튼으로 현재 문장만 볼 수 있어요');
+  }
+  function toggleAlwaysShowKo() {
+    setAlwaysShowKoPref(!prefs.alwaysShowKo);
+  }
   function setThemePref(v) {
     if (['light', 'dark', 'system'].indexOf(v) === -1) return;
     prefs.theme = v;
@@ -3247,6 +3350,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     $$('#setSpeed .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.speed === prefs.speed)); });
     $$('#setTalk .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.talk === prefs.talk)); });
     $$('#setSubs .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.subs === (prefs.subs ? '1' : '0'))); });
+    el.setAlwaysKo.setAttribute('aria-checked', String(!!prefs.alwaysShowKo));
     $$('#setTheme .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.theme === prefs.theme)); });
     const k = (prefs.key || '').trim();
     el.keyStatus.classList.remove('ok');
@@ -3361,6 +3465,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       const b = e.target.closest('.seg-opt'); if (!b) return;
       setSubsPref(b.dataset.subs);
     });
+    el.setAlwaysKo.addEventListener('click', toggleAlwaysShowKo);
     el.setTheme.addEventListener('click', function (e) {
       const b = e.target.closest('.seg-opt'); if (!b) return;
       setThemePref(b.dataset.theme);
@@ -3387,6 +3492,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       submitUserText(v, 'text');
     });
     el.tglSub.addEventListener('click', toggleSubs);
+    el.subKoBtn.addEventListener('click', toggleKoThisTurn);
     el.tglSpeed.addEventListener('click', cycleSpeed);
     el.tglTalk.addEventListener('click', cycleTalkMode);
     el.endBtn.addEventListener('click', function () { endCall(true); });
