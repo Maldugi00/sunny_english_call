@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFF7EC">
-<title>Sunny 영어 통화</title>
+<title>Sunny 3개 국어 회화 통화</title>
 <link rel="preload" href="./robot-eyes.webp" as="image" type="image/webp">
 <script>
 /* 테마 깜빡임 방지: 저장된 테마를 먼저 적용 */
@@ -905,6 +905,65 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 .key-actions .btn-small { flex: 1; }
 
 /* ============================================================
+   Language selector + pronunciation coaching
+   ============================================================ */
+.lang-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; flex: none; }
+.lang-pill {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 46px; padding: 0 8px; border-radius: 999px;
+  background: var(--surface); font-size: 14.5px; font-weight: 800; color: var(--text);
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.lang-pill span { font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; opacity: 0.7; }
+.lang-pill:active { transform: scale(0.97); }
+.lang-pill[aria-checked="true"] { background: var(--accent); color: var(--on-accent); box-shadow: var(--shadow-key); }
+.lang-pill[aria-checked="true"] span { opacity: 0.85; }
+
+.sub-read { font-size: 13.5px; line-height: 1.4; color: var(--accent-ink); font-weight: 700; overflow-wrap: anywhere; word-break: normal; }
+.sub-pron { font-size: 12.5px; line-height: 1.4; color: var(--quiet); font-weight: 500; overflow-wrap: anywhere; word-break: normal; }
+
+.hint-goal {
+  width: 100%; background: var(--surface-2); border-radius: 14px; padding: 8px 12px 9px;
+  display: flex; flex-direction: column; gap: 1px; flex: none;
+}
+.hint-goal-label { font-size: 11px; font-weight: 800; color: var(--accent-ink); }
+.hint-goal-text { font-size: 15px; font-weight: 800; line-height: 1.38; overflow-wrap: anywhere; word-break: normal; }
+.hint-goal-tip { font-size: 12.5px; color: var(--quiet); line-height: 1.45; font-weight: 500; }
+.hint-read { font-size: 12px; color: var(--accent-ink); font-weight: 600; line-height: 1.4; }
+
+.pron {
+  width: 100%; background: var(--surface); border-radius: 18px; padding: 11px 13px 12px;
+  display: flex; flex-direction: column; gap: 6px; flex: none;
+  box-shadow: var(--shadow-soft);
+}
+.pron-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pron-label { font-size: 12.5px; font-weight: 800; color: var(--accent-ink); }
+.pron-score {
+  font-size: 12.5px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap;
+}
+.pron-score.great { background: var(--green-soft); color: var(--green); }
+.pron-score.fix { background: var(--red-soft); color: var(--red); }
+.pron-goal { font-size: 16px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; word-break: normal; }
+.pron-goal .pg-ok { color: var(--green); }
+.pron-goal .pg-miss { color: var(--red); text-decoration: underline wavy var(--red); text-underline-offset: 3px; }
+.pron-goal .pg-gap { display: inline-block; width: 0.5em; }
+.pron-lowconf { font-size: 12.5px; font-weight: 700; color: var(--warn-text); background: var(--warn-bg); border-radius: 10px; padding: 5px 9px; }
+.pron-tips { display: flex; flex-direction: column; gap: 4px; }
+.pron-tip { font-size: 13px; line-height: 1.5; color: var(--text); font-weight: 500; }
+.pron-tip b { font-weight: 800; color: var(--accent-ink); }
+.pron-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.pron-btn {
+  min-height: 44px; padding: 0 13px; border-radius: 999px;
+  background: var(--fill); color: var(--text); font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 4px; line-height: 1.2;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+.pron-btn.is-main { background: var(--accent-soft); color: var(--accent-ink); }
+.pron-btn:active { transform: scale(0.97); }
+.pron-note { font-size: 11.5px; line-height: 1.45; color: var(--quiet); margin: 0; }
+
+/* ============================================================
    Toast
    ============================================================ */
 .toast {
@@ -987,7 +1046,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
           <rect x="18.8" y="9.6" width="2.8" height="7.4" rx="1.4" fill="currentColor"/>
           <path d="M9.2 19 Q16 26 22.8 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
         </svg>
-        <span class="brand-name">Sunny English Call</span>
+        <span class="brand-name">Sunny 3개 국어 통화</span>
       </div>
       <div class="top-actions">
         <button class="icon-btn" id="themeBtn" type="button" aria-label="화면 테마 바꾸기" title="테마">
@@ -1009,9 +1068,15 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
           <button class="ct-chip" type="button" data-pv="speaking" aria-pressed="false">말하기</button>
           <button class="ct-chip" type="button" data-pv="happy" aria-pressed="false">기쁨</button>
         </div>
-        <h1 class="hero-title">영어, 전화 걸듯 말해 보세요</h1>
+        <h1 class="hero-title" id="heroTitle">영어, 전화 걸듯 말해 보세요</h1>
         <p class="hero-sub"><span id="heroSub1">Sunny와 2분이면 끝나는 상황극 영어 통화</span><br><span id="heroSub2">무료 · API 키 없이 바로 돼요</span></p>
       </section>
+
+      <div class="lang-row" id="langRow" role="radiogroup" aria-label="연습할 언어">
+        <button class="lang-pill" type="button" role="radio" data-lang="en" aria-checked="true">영어 <span>EN</span></button>
+        <button class="lang-pill" type="button" role="radio" data-lang="ja" aria-checked="false">일본어 <span>JA</span></button>
+        <button class="lang-pill" type="button" role="radio" data-lang="zh" aria-checked="false">중국어 <span>ZH</span></button>
+      </div>
 
       <button class="mode-row" id="modeRow" type="button" aria-haspopup="dialog">
         <span class="mode-text">
@@ -1029,7 +1094,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
         <div class="sc-grid" id="scGrid" role="radiogroup" aria-labelledby="scTitle"></div>
         <div class="ai-card" id="aiCard" hidden>
           <div class="ai-card-title">자유 주제로 수다 떨기</div>
-          <div class="ai-card-sub">영어로 편하게 말해 보세요. Sunny가 받아 주고, 문장도 바로 고쳐 줘요.</div>
+          <div class="ai-card-sub" id="aiCardSub">영어로 편하게 말해 보세요. Sunny가 받아 주고, 문장도 바로 고쳐 줘요.</div>
           <div class="topic-row">
             <span class="topic-pill">오늘 하루</span>
             <span class="topic-pill">여행 계획</span>
@@ -1048,10 +1113,11 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
           <p><b>마이크 사용 팁 (안드로이드 크롬 · PC 크롬)</b></p>
           <ul>
             <li>Chrome은 <code>https://</code> 주소나 <code>localhost</code>에서만 마이크를 허용해요. HTML 파일을 그냥 열면(<code>file://</code> 또는 <code>content://</code>) 마이크 권한이 막힐 수 있어요.</li>
-            <li>마이크가 안 되면 <b>아래 입력창에 영어로 타이핑</b>해서 똑같이 대화를 연습할 수 있어요. 읽어주기(목소리)는 파일로 열어도 대개 됩니다.</li>
+            <li>마이크가 안 되면 <b>아래 입력창에 선택한 언어로 타이핑</b>해서 똑같이 대화를 연습할 수 있어요. 읽어주기(목소리)는 파일로 열어도 대개 됩니다.</li>
             <li>안드로이드 폰에서 마이크를 쓰려면 이 파일을 <b>GitHub Pages 같은 HTTPS 주소</b>에 올려서 여는 게 가장 안정적이에요. PC에서는 폴더에서 <code>python -m http.server</code>를 실행하고 <code>http://localhost:8000/english-call-buddy.html</code>로 열어도 돼요.</li>
             <li>처음에 뜨는 <b>"마이크 허용"</b>을 눌러 주세요. 한 번 거절했다면 주소창의 자물쇠(사이트 설정) → 마이크 → 허용으로 바꾸면 돼요.</li>
-            <li>음성 인식은 인터넷 연결이 필요해요(크롬이 구글 서버에서 영어를 알아들어요). 목소리는 기기에 있는 영어(en-US) 음성을 자동으로 골라 써요.</li>
+            <li>음성 인식은 인터넷 연결이 필요해요(크롬이 구글 서버에서 선택한 언어를 알아들어요). 목소리는 기기에 있는 해당 언어 음성(영어 en-US · 일본어 ja-JP · 중국어 zh-CN)을 자동으로 골라 써요. 그 언어 음성 팩이 없으면 안내가 떠요.</li>
+            <li>발음 교정은 <b>브라우저가 받아쓴 글자(음성 인식 결과)</b>를 목표 문장과 비교하는 방식이라 정확한 소리 자체를 분석하지는 못해요. 성조·세부 억양의 정밀 분석은 제한적이에요.</li>
             <li>이 앱은 무료 기능만 써요. 결제 유도는 없어요. 'AI 자유 대화'는 설정에서 <b>본인 Gemini API 키</b>를 넣었을 때만 켜지고, 키는 이 브라우저(localStorage)에만 저장돼요.</li>
           </ul>
         </div>
@@ -1086,6 +1152,8 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 
       <div class="subtitle" id="subtitleBox" aria-live="polite">
         <p class="sub-en" id="subEn"></p>
+        <p class="sub-read" id="subRead" hidden></p>
+        <p class="sub-pron" id="subPron" hidden></p>
         <p class="sub-ko" id="subKo"></p>
         <p class="sub-off-hint" id="subOffHint" hidden>자막이 꺼져 있어요. 들으면서 따라 말해 보세요.</p>
       </div>
@@ -1100,9 +1168,29 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
         <p class="tip-text" id="tipText"></p>
       </div>
 
+      <div class="pron" id="pronBox" hidden>
+        <div class="pron-head">
+          <span class="pron-label">발음 교정</span>
+          <span class="pron-score" id="pronScore"></span>
+        </div>
+        <p class="pron-goal" id="pronGoal"></p>
+        <p class="pron-lowconf" id="pronLowConf" hidden></p>
+        <div class="pron-tips" id="pronTips"></div>
+        <div class="pron-actions">
+          <button class="pron-btn is-main" id="pronSlowBtn" type="button">🐢 이 문장 천천히 듣기 (0.75x)</button>
+          <button class="pron-btn" id="pronRetryBtn" type="button">🎤 다시 말해 보기</button>
+        </div>
+        <p class="pron-note">브라우저 음성 인식 결과(받아쓴 글자)를 목표 문장과 비교한 교정이라, 성조·세부 억양의 정밀 분석은 제한적이에요.</p>
+      </div>
+
       <div class="hints" id="hintsBox" hidden>
         <div class="hints-head">
           <span class="hints-title">이렇게 말해 보세요</span>
+        </div>
+        <div class="hint-goal" id="hintGoal" hidden>
+          <span class="hint-goal-label">🎯 따라 말할 한 문장</span>
+          <p class="hint-goal-text" id="hintGoalText"></p>
+          <p class="hint-goal-tip" id="hintGoalTip"></p>
         </div>
         <div class="hint-list" id="hintList"></div>
         <p class="hints-note" id="hintNote" hidden></p>
@@ -1123,7 +1211,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       <form class="textbar" id="textForm" autocomplete="off" novalidate>
         <input class="text-input" id="textInput" type="text" lang="en" enterkeyhint="send"
                placeholder="영어로 입력 (예: I'd like a latte, please.)"
-               aria-label="영어로 답 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+               aria-label="선택한 언어로 답 입력" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
         <button class="send-btn" id="sendBtn" type="submit" aria-label="보내기">
           <svg class="ic" aria-hidden="true"><use href="#ic-send"/></svg>
         </button>
@@ -1219,6 +1307,16 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       <div class="sheet-body">
 
         <section>
+          <h3>연습할 언어</h3>
+          <div class="seg" id="setLang" role="radiogroup" aria-label="연습할 언어">
+            <button class="seg-opt" type="button" role="radio" data-lang="en" aria-checked="true">영어</button>
+            <button class="seg-opt" type="button" role="radio" data-lang="ja" aria-checked="false">일본어</button>
+            <button class="seg-opt" type="button" role="radio" data-lang="zh" aria-checked="false">중국어</button>
+          </div>
+          <p class="sheet-note">음성 인식·읽어주기·상황극·AI 대화가 선택한 언어로 바뀌어요. 통화 중에는 바꿀 수 없고, 홈 화면에서 바꿔 주세요.</p>
+        </section>
+
+        <section>
           <h3>대화 모드</h3>
           <div class="seg seg-vert" id="setMode" role="radiogroup" aria-label="대화 모드">
             <button class="seg-opt" type="button" role="radio" data-mode="free" aria-checked="true">
@@ -1270,7 +1368,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
         </section>
 
         <section>
-          <h3>자막 (영어 문장)</h3>
+          <h3>자막 (원문 문장)</h3>
           <div class="seg" id="setSubs" role="radiogroup" aria-label="자막 표시">
             <button class="seg-opt" type="button" role="radio" data-subs="1" aria-checked="true">표시</button>
             <button class="seg-opt" type="button" role="radio" data-subs="0" aria-checked="false">숨김</button>
@@ -1397,6 +1495,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     alwaysShowKo: 'ecb.alwaysShowKo',
     talk: 'ecb.talk',
     theme: 'ecb.theme',
+    lang: 'ecb.lang',
     last: 'ecb.lastSummary'
   };
 
@@ -1412,7 +1511,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
   /* ============================================================
      Scenario scripts (100% free, no API key)
      ============================================================ */
-  const SCENARIOS = [
+  const SCENARIOS_EN = [
     {
       id: 'cafe', title: '카페 주문', sub: '라떼 한 잔 주문하고 결제까지', meta: '5턴 · 약 2분',
       opening: { en: 'Hi there! Welcome to Sunny Café. What can I get for you today?', ko: '안녕하세요! 써니 카페에 오신 걸 환영해요. 오늘 뭐 드실래요?' },
@@ -1755,23 +1854,1070 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     }
   ];
 
-  const AI_OPENING = {
-    en: "Hi! I'm Sunny. It's so nice to talk with you. What would you like to talk about today?",
-    ko: '안녕하세요! 저는 써니예요. 만나서 반가워요. 오늘은 무슨 이야기를 해 볼까요?'
-  };
-  const AI_STARTERS = [
-    { en: "I'd like to talk about my day.", ko: '오늘 하루 이야기를 하고 싶어요.' },
-    { en: 'Can we talk about food?', ko: '음식 이야기해도 될까요?' },
-    { en: 'I want to practice travel English.', ko: '여행 영어를 연습하고 싶어요.' }
+  /* ============================================================
+     일본어·중국어 상황극 (무료, API 키 없음)
+     reply는 원문(일본어/중국어) + 읽기(read: 히라가나/병음) + 한국어 해석(ko)
+     한국어 발음은 read에서 자동 변환한다(kanaToHangul / pinyinToHangul).
+     ============================================================ */
+  const SCENARIOS_JA = [
+    {
+      id: 'cafe', title: 'カフェで注文', sub: 'ラテを注文して会計まで', meta: '4ターン · 約2分',
+      opening: { en: 'いらっしゃいませ！サニーカフェへようこそ。ご注文はお決まりですか？', read: 'いらっしゃいませ！サニーカフェへ ようこそ。ごちゅうもんは おきまりですか？', ko: '어서 오세요! 써니 카페에 오신 걸 환영해요. 주문은 정하셨나요?' },
+      steps: [
+        {
+          hint: '주문할 땐 ‘~をください’ 또는 ‘~をお願いします’가 가장 자연스러워요.',
+          goal: 'アイスのラテをください。', goalRead: 'アイスの ラテを ください。',
+          pronTip: '‘アイス’는 ‘아이스’, ‘ラテ’는 ‘라테(테를 또렷하게)’. ‘をください’는 ‘오 쿠다사이’로 또박또박.',
+          suggestions: [
+            { en: 'アイスのラテをください。', read: 'アイスの ラテを ください。', pron: '아이스노 라테오 쿠다사이.', ko: '아이스 라테 한 잔 주세요.' },
+            { en: 'ホットのアメリカーノをお願いします。', read: 'ホットの アメリカーノを おねがいします。', pron: '홋토노 아메리카-노오 오네가이시마스.', ko: '따뜻한 아메리카노로 부탁드려요.' },
+            { en: 'お茶をください。', read: 'おちゃを ください。', pron: '오차오 쿠다사이.', ko: '차 한 잔 주세요.' }
+          ],
+          learn: { en: 'アイスのラテをください。', read: 'アイスの ラテを ください。', ko: '아이스 라테 한 잔 주세요.' },
+          rules: [
+            { keys: ['ラテ', 'カプチーノ', 'モカ'], reply: { en: 'ラテですね！いいですね。ホットとアイス、どちらにしますか？', read: 'ラテですね！いいですね。ホットと アイス、どちらに しますか？', ko: '라테요! 좋은 선택이에요. 따뜻하게 드릴까요, 아이스로 드릴까요?' } },
+            { keys: ['アメリカーノ', 'コーヒー', 'エスプレッソ'], reply: { en: 'アメリカーノですね、かしこまりました。ホットとアイス、どちらにしますか？', read: 'アメリカーノですね、かしこまりました。ホットと アイス、どちらに しますか？', ko: '아메리카노요, 알겠습니다. 따뜻한 걸로 드릴까요, 아이스로요?' } },
+            { keys: ['お茶', 'ティー', 'チャイ', '抹茶'], reply: { en: 'お茶、いいですね。ホットとアイス、どちらにしますか？', read: 'おちゃ、いいですね。ホットと アイス、どちらに しますか？', ko: '차 좋아요. 따뜻하게 드릴까요, 아이스로 드릴까요?' } }
+          ],
+          fallback: { en: 'かしこまりました。どんな飲み物になさいますか？', read: 'かしこまりました。どんな のみものに なさいますか？', ko: '네! 어떤 음료를 원하세요?' }
+        },
+        {
+          hint: '따뜻한 건 ホット, 차가운 건 アイス라고 해요.',
+          goal: 'アイスでお願いします。', goalRead: 'アイスで おねがいします。',
+          pronTip: '‘アイス’의 ‘ス’는 짧게 ‘스’. ‘お願いします’는 ‘오네가이시마스’로 ‘가이’를 또렷하게.',
+          suggestions: [
+            { en: 'アイスでお願いします。', read: 'アイスで おねがいします。', pron: '아이스데 오네가이시마스.', ko: '아이스로 부탁드려요.' },
+            { en: 'ホットでお願いします。', read: 'ホットで おねがいします。', pron: '홋토데 오네가이시마스.', ko: '따뜻한 걸로 부탁드려요.' },
+            { en: 'アイスのほうで。', read: 'アイスの ほうで。', pron: '아이스노 호-데.', ko: '아이스 쪽으로요.' }
+          ],
+          learn: { en: 'アイスでお願いします。', read: 'アイスで おねがいします。', ko: '아이스로 주세요.' },
+          rules: [
+            { keys: ['アイス', 'つめたい', '冷たい'], reply: { en: 'アイスですね！サイズはスモール、ミディアム、ラージのどれにしますか？', read: 'アイスですね！サイズは スモール、ミディアム、ラージの どれに しますか？', ko: '아이스로요! 사이즈는 스몰, 미디엄, 라지 중 어떤 걸로 드릴까요?' } },
+            { keys: ['ホット', 'あたたかい', '温かい', '暖かい'], reply: { en: 'ホットですね！サイズはスモール、ミディアム、ラージのどれにしますか？', read: 'ホットですね！サイズは スモール、ミディアム、ラージの どれに しますか？', ko: '따뜻한 걸로요! 사이즈는 스몰, 미디엄, 라지 중 어떤 걸로 드릴까요?' } }
+          ],
+          fallback: { en: 'すみません、ホットとアイス、どちらにしますか？', read: 'すみません、ホットと アイス、どちらに しますか？', ko: '죄송해요, 따뜻하게 드릴까요, 아이스로 드릴까요?' }
+        },
+        {
+          hint: '사이즈는 ‘スモール · ミディアム · ラージ’로 말해요.',
+          goal: 'ミディアムでお願いします。', goalRead: 'ミディアムで おねがいします。',
+          pronTip: '‘ミディアム’은 ‘미디아무’에 가깝게 ‘디’를 또렷하게. ‘ラージ’의 ‘ラ-’는 길게 늘여요(장음).',
+          suggestions: [
+            { en: 'ミディアムでお願いします。', read: 'ミディアムで おねがいします。', pron: '미디아무데 오네가이시마스.', ko: '미디엄으로 부탁드려요.' },
+            { en: 'ラージでお願いします。', read: 'ラージで おねがいします。', pron: '라-지데 오네가이시마스.', ko: '라지로 주세요.' },
+            { en: 'スモールでお願いします。', read: 'スモールで おねがいします。', pron: '스모-루데 오네가이시마스.', ko: '스몰로 주세요.' }
+          ],
+          learn: { en: 'ミディアムでお願いします。', read: 'ミディアムで おねがいします。', ko: '미디엄으로요.' },
+          rules: [
+            { keys: ['スモール', '小さい', 'small'], reply: { en: 'スモールですね、かしこまりました。ほかに何かご注文はありますか？', read: 'スモールですね、かしこまりました。ほかに なにか ごちゅうもんは ありますか？', ko: '스몰이요, 알겠습니다. 같이 주문하실 것 있으세요?' } },
+            { keys: ['ミディアム', 'ふつう', '普通', 'medium'], reply: { en: 'ミディアムですね、いいですよ。ほかに何かご注文はありますか？', read: 'ミディアムですね、いいですよ。ほかに なにか ごちゅうもんは ありますか？', ko: '미디엄이요, 좋아요. 같이 주문하실 것 있으세요?' } },
+            { keys: ['ラージ', '大きい', 'large'], reply: { en: 'ラージですね、いいですよ。ほかに何かご注文はありますか？', read: 'ラージですね、いいですよ。ほかに なにか ごちゅうもんは ありますか？', ko: '라지요, 좋아요. 같이 주문하실 것 있으세요?' } }
+          ],
+          fallback: { en: 'スモール、ミディアム、ラージのどれになさいますか？', read: 'スモール、ミディアム、ラージの どれに なさいますか？', ko: '스몰, 미디엄, 라지 중 어떤 걸로 드릴까요?' }
+        },
+        {
+          hint: '더 필요 없다고 할 땐 ‘いいえ、大丈夫です’라고 해요.',
+          goal: 'いいえ、大丈夫です。', goalRead: 'いいえ、だいじょうぶです。',
+          pronTip: '‘大丈夫’는 ‘다이죠-부(장음)’. ‘いいえ’는 ‘이-에’로 첫음을 길게.',
+          suggestions: [
+            { en: 'いいえ、大丈夫です。', read: 'いいえ、だいじょうぶです。', pron: '이-에, 다이죠-부데스.', ko: '아니요, 괜찮아요.' },
+            { en: 'クロワッサンもお願いします。', read: 'クロワッサンも おねがいします。', pron: '쿠로왓산모 오네가이시마스.', ko: '크루아상도 주세요.' },
+            { en: 'おすすめは何ですか？', read: 'おすすめは なんですか？', pron: '오스스메와 난데스카?', ko: '뭐가 맛있어요?' }
+          ],
+          learn: { en: 'いいえ、大丈夫です。', read: 'いいえ、だいじょうぶです。', ko: '아니요, 괜찮아요.' },
+          rules: [
+            { keys: ['おすすめ', 'お勧め', '人気', '何が'], stay: true, reply: { en: 'バタークロワッサンが一番人気です。一ついかがですか？', read: 'バタークロワッサンが いちばんにんきです。ひとつ いかがですか？', ko: '버터 크루아상이 제일 인기예요. 하나 넣어 드릴까요?' } },
+            { keys: ['クロワッサン', 'サンド', 'ケーキ', 'マフィン', 'クッキー', 'ベーグル', 'パン'], reply: { en: 'いいですね！ご注文に追加します。お支払いはどうなさいますか？', read: 'いいですね！ごちゅうもんに ついかします。おしはらいは どうなさいますか？', ko: '좋은 선택이에요! 주문에 넣을게요. 어떻게 결제하시겠어요?' } },
+            { keys: ['いいえ', '大丈夫', 'けっこう', 'いらない'], reply: { en: 'かしこまりました。では以上ですね。お支払いはどうなさいますか？', read: 'かしこまりました。では いじょうですね。おしはらいは どうなさいますか？', ko: '네, 알겠습니다. 그럼 그게 다네요. 어떻게 결제하시겠어요?' } }
+          ],
+          fallback: { en: 'かしこまりました。ほかに何かご注文はありますか？', read: 'かしこまりました。ほかに なにか ごちゅうもんは ありますか？', ko: '네. 더 주문하실 것 있으세요?' }
+        }
+      ]
+    },
+    {
+      id: 'airport', title: '空港チェックイン', sub: 'パスポートを見せて席を選ぶ', meta: '4ターン · 約2分',
+      opening: { en: 'おはようございます！サン航空へようこそ。パスポートを見せていただけますか？', read: 'おはようございます！サンこうくうへ ようこそ。パスポートを みせて いただけますか？', ko: '좋은 아침이에요! 썬 에어에 오신 걸 환영해요. 여권 보여 주시겠어요?' },
+      steps: [
+        {
+          hint: '여권을 건넬 때는 ‘はい、どうぞ’라고 해요.',
+          goal: 'はい、どうぞ。パスポートです。', goalRead: 'はい、どうぞ。パスポートです。',
+          pronTip: '‘どうぞ’는 ‘도-조’로 ‘도-’를 길게. ‘パスポート’는 ‘파스포-토’로 ‘포-’를 길게.',
+          suggestions: [
+            { en: 'はい、どうぞ。パスポートです。', read: 'はい、どうぞ。パスポートです。', pron: '하이, 도-조. 파스포-토데스.', ko: '네, 여기요. 여권이에요.' },
+            { en: 'はい、これです。', read: 'はい、これです。', pron: '하이, 코레데스.', ko: '네, 이거예요.' },
+            { en: 'はい、どうぞ。', read: 'はい、どうぞ。', pron: '하이, 도-조.', ko: '네, 여기요.' }
+          ],
+          learn: { en: 'はい、どうぞ。パスポートです。', read: 'はい、どうぞ。パスポートです。', ko: '네, 여기요. 여권이에요.' },
+          rules: [
+            { keys: ['どうぞ', 'パスポート', 'はい', 'これ'], reply: { en: 'ありがとうございます。お荷物はお預けになりますか？', read: 'ありがとうございます。おにもつは おあずけに なりますか？', ko: '감사합니다. 오늘 부치실 짐이 있으세요?' } }
+          ],
+          fallback: { en: 'パスポートを見せていただけますか？', read: 'パスポートを みせて いただけますか？', ko: '먼저 여권 보여 주시겠어요?' }
+        },
+        {
+          hint: '기내용 가방은 手荷物, 부치는 짐은 ‘預ける荷物’라고 해요.',
+          goal: 'いいえ、手荷物だけです。', goalRead: 'いいえ、てにもつだけです。',
+          pronTip: '‘手荷物’은 ‘테니모츠’로 ‘테’를 또렷하게. ‘だけ’는 ‘다케(ㅋ를 약하게)’.',
+          suggestions: [
+            { en: 'いいえ、手荷物だけです。', read: 'いいえ、てにもつだけです。', pron: '이-에, 테니모츠다케데스.', ko: '아니요, 기내용 가방만요.' },
+            { en: 'はい、スーツケースが一つあります。', read: 'はい、スーツケースが ひとつ あります。', pron: '하이, 스-츠케-스가 히토츠 아리마스.', ko: '네, 캐리어 하나 있어요.' },
+            { en: 'スーツケースを一つ預けます。', read: 'スーツケースを ひとつ あずけます。', pron: '스-츠케-스오 히토츠 아즈케마스.', ko: '캐리어 하나 부칠게요.' }
+          ],
+          learn: { en: 'いいえ、手荷物だけです。', read: 'いいえ、てにもつだけです。', ko: '아니요, 기내용 가방만요.' },
+          rules: [
+            { keys: ['いいえ', '手荷物', 'だけ', 'ない', 'ありません'], reply: { en: 'お預けの荷物はないですね。窓側と通路側、どちらがいいですか？', read: 'おあずけの にもつは ないですね。まどがわと つうろがわ、どちらが いいですか？', ko: '부치는 짐은 없으시군요. 창가 자리와 통로 자리 중 어디로 드릴까요?' } },
+            { keys: ['はい', 'スーツケース', '荷物', '預け', '一つ', '二つ'], reply: { en: '一つですね、かしこまりました。窓側と通路側、どちらがいいですか？', read: 'ひとつですね、かしこまりました。まどがわと つうろがわ、どちらが いいですか？', ko: '하나요, 알겠습니다. 창가 자리와 통로 자리 중 어디로 드릴까요?' } }
+          ],
+          fallback: { en: 'お預けになる荷物はありますか？', read: 'おあずけに なる にもつは ありますか？', ko: '부치실 짐이 있으세요?' }
+        },
+        {
+          hint: '창가 자리는 窓側, 통로 자리는 通路側이라고 해요.',
+          goal: '窓側でお願いします。', goalRead: 'まどがわで おねがいします。',
+          pronTip: '‘窓側’은 ‘마도가와’, ‘通路側’은 ‘츠-로가와(츠- 장음)’. ‘側’은 ‘가와’로 읽어요.',
+          suggestions: [
+            { en: '窓側でお願いします。', read: 'まどがわで おねがいします。', pron: '마도가와데 오네가이시마스.', ko: '창가 자리로 주세요.' },
+            { en: '通路側でお願いします。', read: 'つうろがわで おねがいします。', pron: '츠-로가와데 오네가이시마스.', ko: '통로 자리로 주세요.' },
+            { en: 'どちらでもいいです。', read: 'どちらでも いいです。', pron: '도치라데모 이-데스.', ko: '아무 쪽이나 괜찮아요.' }
+          ],
+          learn: { en: '窓側でお願いします。', read: 'まどがわで おねがいします。', ko: '창가 자리로 주세요.' },
+          rules: [
+            { keys: ['窓側', '窓', 'まど'], reply: { en: '窓側ですね、いいですよ。こちらが搭乗券です。何かご質問はありますか？', read: 'まどがわですね、いいですよ。こちらが とうじょうけんです。なにか ごしつもんは ありますか？', ko: '창가 자리요, 좋아요. 탑승권 여기 있습니다. 궁금한 거 있으세요?' } },
+            { keys: ['通路側', '通路', 'つうろ'], reply: { en: '通路側ですね、かしこまりました。こちらが搭乗券です。何かご質問はありますか？', read: 'つうろがわですね、かしこまりました。こちらが とうじょうけんです。なにか ごしつもんは ありますか？', ko: '통로 자리요, 알겠습니다. 탑승권 여기 있습니다. 궁금한 거 있으세요?' } },
+            { keys: ['どちら', 'どっち', 'かまわない', '大丈夫'], reply: { en: 'では窓側にいたします。こちらが搭乗券です。何かご質問はありますか？', read: 'では まどがわに いたします。こちらが とうじょうけんです。なにか ごしつもんは ありますか？', ko: '그럼 창가 자리로 드릴게요. 탑승권 여기 있습니다. 궁금한 거 있으세요?' } }
+          ],
+          fallback: { en: '窓側と通路側、どちらにしますか？', read: 'まどがわと つうろがわ、どちらに しますか？', ko: '창가 자리와 통로 자리 중 어느 쪽이 좋으세요?' }
+        },
+        {
+          hint: '게이트는 ゲート, 탑승은 搭乗라고 해요.',
+          goal: 'ゲートはどこですか？', goalRead: 'ゲートは どこですか？',
+          pronTip: '‘ゲート’는 ‘게-토’로 ‘게-’를 길게. ‘どこですか’는 끝을 올려 물어요.',
+          suggestions: [
+            { en: 'ゲートはどこですか？', read: 'ゲートは どこですか？', pron: '게-토와 도코데스카?', ko: '게이트가 어디예요?' },
+            { en: '搭乗は何時ですか？', read: 'とうじょうは なんじですか？', pron: '토-죠-와 난지데스카?', ko: '탑승은 몇 시예요?' },
+            { en: 'いいえ、大丈夫です。', read: 'いいえ、だいじょうぶです。', pron: '이-에, 다이죠-부데스.', ko: '아니요, 괜찮아요.' }
+          ],
+          learn: { en: 'ゲートはどこですか？', read: 'ゲートは どこですか？', ko: '게이트가 어디예요?' },
+          rules: [
+            { keys: ['ゲート', 'gate'], reply: { en: '12Bゲートです。ここから歩いて5分です。搭乗は9時30分に始まります。気をつけて！', read: 'じゅうにビーゲートです。ここから あるいて ごふんです。とうじょうは くじさんじっぷんに はじまります。きをつけて！', ko: '12B 게이트예요. 여기서 걸어서 5분이면 돼요. 탑승은 9시 30분에 시작해요. 안전한 여행 되세요!' } },
+            { keys: ['搭乗', '何時', 'いつ', '時間'], reply: { en: '搭乗は9時30分、12Bゲートです。気をつけて！', read: 'とうじょうは くじさんじっぷん、じゅうにビーゲートです。きをつけて！', ko: '탑승은 9시 30분, 12B 게이트예요. 안전한 여행 되세요!' } },
+            { keys: ['いいえ', '大丈夫', 'ない', 'ありません'], reply: { en: 'では、12Bゲート、搭乗は9時30分です。気をつけて！', read: 'では、じゅうにビーゲート、とうじょうは くじさんじっぷんです。きをつけて！', ko: '네, 알겠습니다. 게이트는 12B, 탑승은 9시 30분이에요. 안전한 여행 되세요!' } }
+          ],
+          fallback: { en: 'ほかに何かご質問はありますか？', read: 'ほかに なにか ごしつもんは ありますか？', ko: '더 궁금한 게 있으세요?' }
+        }
+      ]
+    },
+    {
+      id: 'hotel', title: 'ホテルチェックイン', sub: '予約確認からWi-Fiまで', meta: '4ターン · 約2分',
+      opening: { en: 'こんばんは！サニーホテルへようこそ。ご予約はされていますか？', read: 'こんばんは！サニーホテルへ ようこそ。ごよやくは されていますか？', ko: '안녕하세요! 써니 호텔에 오신 걸 환영합니다. 예약하셨어요?' },
+      steps: [
+        {
+          hint: '예약했다고 할 땐 ‘~という名前で予約しています’라고 해요.',
+          goal: 'はい、チョンという名前で予約しています。', goalRead: 'はい、チョンという なまえで よやくしています。',
+          pronTip: '‘予約’는 ‘요야쿠’로 ‘요’를 또렷하게. ‘名前’은 ‘나마에’. ‘チョン’은 ‘쵸’에 가까워요.',
+          suggestions: [
+            { en: 'はい、チョンという名前で予約しています。', read: 'はい、チョンという なまえで よやくしています。', pron: '하이, 쵸니토 이우 나마에데 요야쿠시테이마스.', ko: '네, 정(チョン) 이름으로 예약했어요.' },
+            { en: 'はい、予約しました。', read: 'はい、よやくしました。', pron: '하이, 요야쿠시마시타.', ko: '네, 예약했어요.' },
+            { en: 'いいえ、予約していません。', read: 'いいえ、よやくしていません。', pron: '이-에, 요야쿠시테이마센.', ko: '아니요, 예약 안 했어요.' }
+          ],
+          learn: { en: 'はい、チョンという名前で予約しています。', read: 'はい、チョンという なまえで よやくしています。', ko: '네, 정 이름으로 예약했어요.' },
+          rules: [
+            { keys: ['いいえ', 'してない', 'していません', 'ありません', 'ない'], stay: true, reply: { en: 'かしこまりました。今夜お部屋はご入用ですか？', read: 'かしこまりました。こんや おへやは ごにゅうようですか？', ko: '괜찮아요. 오늘 밤 방이 필요하세요?' } },
+            { keys: ['はい', '予約', 'チョン', '名前', 'しています'], reply: { en: '確認しますね… はい、ありました。1人部屋2泊ですね。身分証明書かパスポートをお願いします。', read: 'かくにんしますね… はい、ありました。ひとりべや にはくですね。みぶんしょうめいしょか パスポートを おねがいします。', ko: '잠시 확인해 볼게요… 네, 찾았어요. 1인실 2박이네요. 신분증이나 여권 보여 주시겠어요?' } }
+          ],
+          fallback: { en: 'ご予約のお名前をお願いできますか？', read: 'ごよやくの おなまえを おねがいできますか？', ko: '예약하신 성함이 어떻게 되세요?' }
+        },
+        {
+          hint: '여권을 건넬 땐 ‘はい、どうぞ’라고 해요.',
+          goal: 'はい、パスポートです。どうぞ。', goalRead: 'はい、パスポートです。どうぞ。',
+          pronTip: '‘パスポート’는 ‘파스포-토’로 장음. ‘どうぞ’는 ‘도-조’로 첫음을 길게.',
+          suggestions: [
+            { en: 'はい、パスポートです。どうぞ。', read: 'はい、パスポートです。どうぞ。', pron: '하이, 파스포-토데스. 도-조.', ko: '네, 여권이에요. 여기요.' },
+            { en: 'はい、どうぞ。', read: 'はい、どうぞ。', pron: '하이, 도-조.', ko: '네, 여기요.' },
+            { en: 'はい、これです。', read: 'はい、これです。', pron: '하이, 코레데스.', ko: '네, 이거예요.' }
+          ],
+          learn: { en: 'はい、パスポートです。どうぞ。', read: 'はい、パスポートです。どうぞ。', ko: '네, 여권이에요. 여기요.' },
+          rules: [
+            { keys: ['はい', 'どうぞ', 'パスポート', 'id', 'これ'], reply: { en: 'ありがとうございます。朝食を追加なさいますか？1人15ドルです。', read: 'ありがとうございます。ちょうしょくを ついか なさいますか？ひとり じゅうごドルです。', ko: '감사합니다. 조식을 추가하시겠어요? 1인당 15달러예요.' } }
+          ],
+          fallback: { en: 'パスポートを見せていただけますか？', read: 'パスポートを みせて いただけますか？', ko: '여권 보여 주시겠어요?' }
+        },
+        {
+          hint: '필요 없다고 할 땐 ‘いいえ、大丈夫です’면 충분해요.',
+          goal: 'いいえ、大丈夫です。', goalRead: 'いいえ、だいじょうぶです。',
+          pronTip: '‘大丈夫’는 ‘다이죠-부’로 ‘죠-’를 길게. ‘いいえ’는 ‘이-에’.',
+          suggestions: [
+            { en: 'いいえ、大丈夫です。', read: 'いいえ、だいじょうぶです。', pron: '이-에, 다이죠-부데스.', ko: '아니요, 괜찮아요.' },
+            { en: 'はい、お願いします。', read: 'はい、おねがいします。', pron: '하이, 오네가이시마스.', ko: '네, 부탁드려요.' },
+            { en: '朝食は付いていますか？', read: 'ちょうしょくは ついていますか？', pron: '쵸-쇼쿠와 츠이테이마스카?', ko: '조식 포함인가요?' }
+          ],
+          learn: { en: 'いいえ、大丈夫です。', read: 'いいえ、だいじょうぶです。', ko: '아니요, 괜찮아요.' },
+          rules: [
+            { keys: ['付いて', '含ま', 'いくら', '料金'], stay: true, reply: { en: '朝食は別で15ドルです。追加なさいますか？', read: 'ちょうしょくは べつで じゅうごドルです。ついか なさいますか？', ko: '따로 15달러예요. 추가하시겠어요?' } },
+            { keys: ['いいえ', '大丈夫', 'いらない', 'けっこう'], reply: { en: 'かしこまりました。お部屋は502号室、チェックアウトは午前11時です。ほかにご入用のものはありますか？', read: 'かしこまりました。おへやは ごひゃくにごうしつ、チェックアウトは ごぜん じゅういちじです。ほかに ごにゅうようの ものは ありますか？', ko: '네. 502호이고 체크아웃은 오전 11시예요. 더 필요하신 건 없으세요?' } },
+            { keys: ['はい', 'お願い', '追加', '頼み'], reply: { en: 'ありがとうございます。朝食は朝7時から10時まで、2階です。お部屋は502号室です。ほかにご入用のものはありますか？', read: 'ありがとうございます。ちょうしょくは あさ しちじから じゅうじまで、にかいです。おへやは ごひゃくにごうしつです。ほかに ごにゅうようの ものは ありますか？', ko: '조식은 오전 7시부터 10시까지, 2층이에요. 502호입니다. 더 필요하신 건 없으세요?' } }
+          ],
+          fallback: { en: '朝食を追加なさいますか？1人15ドルです。', read: 'ちょうしょくを ついか なさいますか？ひとり じゅうごドルです。', ko: '15달러짜리 조식을 추가하시겠어요?' }
+        },
+        {
+          hint: '체크아웃은 チェックアウト, 와이파이는 Wi-Fi라고 해요.',
+          goal: 'Wi-Fiのパスワードを教えていただけますか？', goalRead: 'ワイファイの パスワードを おしえていただけますか？',
+          pronTip: '‘パスワード’는 ‘파스와-도’로 ‘와-’를 길게. ‘教えて’는 ‘오시에테’.',
+          suggestions: [
+            { en: 'Wi-Fiのパスワードを教えていただけますか？', read: 'ワイファイの パスワードを おしえていただけますか？', pron: '와이파이노 파스와-도오 오시에테 이타다케마스카?', ko: '와이파이 비밀번호를 알려주시겠어요?' },
+            { en: 'チェックアウトは何時ですか？', read: 'チェックアウトは なんじですか？', pron: '칵쿠아우토와 난지데스카?', ko: '체크아웃은 몇 시예요?' },
+            { en: 'いいえ、以上です。', read: 'いいえ、いじょうです。', pron: '이-에, 이죠-데스.', ko: '아니요, 그게 다예요.' }
+          ],
+          learn: { en: 'Wi-Fiのパスワードを教えていただけますか？', read: 'ワイファイの パスワードを おしえていただけますか？', ko: '와이파이 비밀번호를 알려주시겠어요?' },
+          rules: [
+            { keys: ['チェックアウト', '何時', '時間'], reply: { en: 'チェックアウトは午前11時です。ごゆっくりお過ごしください！', read: 'チェックアウトは ごぜん じゅういちじです。ごゆっくり おすごしください！', ko: '체크아웃은 오전 11시예요. 편안한 투숙 되세요!' } },
+            { keys: ['wi-fi', 'wifi', 'ワイファイ', 'パスワード'], reply: { en: 'Wi-Fiのパスワードはsunny2026です。ごゆっくりお過ごしください！', read: 'ワイファイの パスワードは sunny2026 です。ごゆっくり おすごしください！', ko: '와이파이 비밀번호는 sunny2026이에요. 편안한 투숙 되세요!' } },
+            { keys: ['いいえ', '大丈夫', '以上', 'ない'], reply: { en: 'かしこまりました。ごゆっくりお過ごしください！', read: 'かしこまりました。ごゆっくり おすごしください！', ko: '네, 편안한 투숙 되세요!' } }
+          ],
+          fallback: { en: 'ほかにご入用のものはありますか？', read: 'ほかに ごにゅうようの ものは ありますか？', ko: '더 필요하신 건 없으세요?' }
+        }
+      ]
+    },
+    {
+      id: 'restaurant', title: 'レストランで注文', sub: '席の案内から会計まで', meta: '4ターン · 約2分',
+      opening: { en: 'こんばんは！サニーキッチンへようこそ。何名様ですか？', read: 'こんばんは！サニーキッチンへ ようこそ。なんめいさまですか？', ko: '안녕하세요! 써니 키친에 오신 걸 환영합니다. 몇 분이세요?' },
+      steps: [
+        {
+          hint: '‘두 명이요’는 ‘二人です’라고 해요.',
+          goal: '二人です。', goalRead: 'ふたりです。',
+          pronTip: '‘二人’은 ‘후타리’로 ‘후’를 또렷하게. ‘です’는 ‘데스’로 끝을 짧게.',
+          suggestions: [
+            { en: '二人です。', read: 'ふたりです。', pron: '후타리데스.', ko: '두 명이요.' },
+            { en: '一人です。', read: 'ひとりです。', pron: '히토리데스.', ko: '혼자예요.' },
+            { en: '四人です。', read: 'よにんです。', pron: '요닌데스.', ko: '네 명이요.' }
+          ],
+          learn: { en: '二人です。', read: 'ふたりです。', ko: '두 명이요.' },
+          rules: [
+            { keys: ['二人', '2人', '一人', '三人', '四人', 'ひとり', 'ふたり', 'よにん', 'さんにん'], reply: { en: 'こちらへどうぞ。お飲み物はいかがですか？', read: 'こちらへ どうぞ。おのみものは いかがですか？', ko: '이쪽으로 오세요. 먼저 마실 것 드릴까요?' } }
+          ],
+          fallback: { en: '何名様ですか？', read: 'なんめいさまですか？', ko: '몇 분이세요?' }
+        },
+        {
+          hint: '‘물 주세요’는 ‘お水をください’라고 해요.',
+          goal: 'お水をください。', goalRead: 'おみずを ください。',
+          pronTip: '‘お水’는 ‘오미즈’로 ‘즈’를 부드럽게. ‘ください’는 ‘쿠다사이’로 또박또박.',
+          suggestions: [
+            { en: 'お水をください。', read: 'おみずを ください。', pron: '오미즈오 쿠다사이.', ko: '물 주세요.' },
+            { en: 'お水を二つください。', read: 'おみずを ふたつ ください。', pron: '오미즈오 후타츠 쿠다사이.', ko: '물 두 잔 주세요.' },
+            { en: 'アイスティーをください。', read: 'アイスティーを ください。', pron: '아이스티-오 쿠다사이.', ko: '아이스티로 할게요.' }
+          ],
+          learn: { en: 'お水をください。', read: 'おみずを ください。', ko: '물 주세요.' },
+          rules: [
+            { keys: ['水', 'お水'], reply: { en: 'お水ですね。ご注文はお決まりですか？', read: 'おみずですね。ごちゅうもんは おきまりですか？', ko: '물로 드릴게요. 주문하시겠어요?' } },
+            { keys: ['お茶', 'ビール', 'ワイン', 'ジュース', 'コーラ', 'コーヒー', 'アイスティー'], reply: { en: 'いいですね。ご注文はお決まりですか？', read: 'いいですね。ごちゅうもんは おきまりですか？', ko: '좋은 선택이에요. 주문하시겠어요?' } }
+          ],
+          fallback: { en: 'お飲み物は何になさいますか？', read: 'おのみものは なにに なさいますか？', ko: '마실 것은 뭘로 드릴까요?' }
+        },
+        {
+          hint: '‘~ 주세요’는 ‘~をお願いします’ 또는 ‘~をください’예요.',
+          goal: '焼き魚定食をお願いします。', goalRead: 'やきざかな ていしょくを おねがいします。',
+          pronTip: '‘焼き魚’는 ‘야키자카나’, ‘定食’은 ‘테-쇼쿠’로 ‘테-’를 길게.',
+          suggestions: [
+            { en: '焼き魚定食をお願いします。', read: 'やきざかな ていしょくを おねがいします。', pron: '야키자카나 테-쇼쿠오 오네가이시마스.', ko: '생선구이 정식 주세요.' },
+            { en: 'ビビンバをお願いします。', read: 'ビビンバを おねがいします。', pron: '비빔바오 오네가이시마스.', ko: '비빔밥으로 할게요.' },
+            { en: '今日のおすすめは何ですか？', read: 'きょうの おすすめは なんですか？', pron: '쿄-노 오스스메와 난데스카?', ko: '오늘의 특선이 뭐예요?' }
+          ],
+          learn: { en: '今日のおすすめは何ですか？', read: 'きょうの おすすめは なんですか？', ko: '오늘의 특선이 뭐예요?' },
+          rules: [
+            { keys: ['おすすめ', '特選', 'スペシャル', '何が'], stay: true, reply: { en: '今日のおすすめは焼きサーモンと野菜です。いかがですか？', read: 'きょうの おすすめは やきサーモンと やさいです。いかがですか？', ko: '오늘의 특선은 구운 연어와 야채예요. 드셔 보시겠어요?' } },
+            { keys: ['焼き魚', '定食', 'サーモン', '魚', 'ビビンバ', 'ご飯'], reply: { en: 'かしこまりました。ほかに何かご注文はありますか？', read: 'かしこまりました。ほかに なにか ごちゅうもんは ありますか？', ko: '알겠습니다. 더 드실 건 없으세요?' } },
+            { keys: ['ステーキ', 'パスタ', 'チキン', 'スープ', 'サラダ', 'ピザ'], reply: { en: 'いい選択ですね！ほかに何かご注文はありますか？', read: 'いいせんたくですね！ほかに なにか ごちゅうもんは ありますか？', ko: '좋은 선택이에요! 더 드실 건 없으세요?' } }
+          ],
+          fallback: { en: 'ご注文はお決まりですか？メニューについて質問がありますか？', read: 'ごちゅうもんは おきまりですか？メニューについて しつもんが ありますか？', ko: '주문하시겠어요, 아니면 메뉴가 궁금하세요?' }
+        },
+        {
+          hint: '계산서는 ‘お会計’라고 해요.',
+          goal: 'お会計をお願いします。', goalRead: 'おかいけいを おねがいします。',
+          pronTip: '‘お会計’은 ‘오카이케-’로 ‘케-’를 길게. ‘お願いします’는 ‘오네가이시마스’.',
+          suggestions: [
+            { en: 'お会計をお願いします。', read: 'おかいけいを おねがいします。', pron: '오카이케-오 오네가이시마스.', ko: '계산서 주세요.' },
+            { en: '以上です。お会計をお願いします。', read: 'いじょうです。おかいけいを おねがいします。', pron: '이죠-데스. 오카이케-오 오네가이시마스.', ko: '그게 다예요. 계산서 주세요.' },
+            { en: 'デザートをください。', read: 'デザートを ください。', pron: '데자-토오 쿠다사이.', ko: '디저트 주세요.' }
+          ],
+          learn: { en: 'お会計をお願いします。', read: 'おかいけいを おねがいします。', ko: '계산서 주세요.' },
+          rules: [
+            { keys: ['デザート', 'コーヒー', 'ケーキ'], stay: true, reply: { en: 'はい！デザートメニューをお持ちします。', read: 'はい！デザートメニューを おもちします。', ko: '네! 디저트 메뉴 가져다드릴게요.' } },
+            { keys: ['会計', 'お勘定', 'チェック'], reply: { en: 'かしこまりました。合計は4000円です。ご来店ありがとうございました！', read: 'かしこまりました。ごうけいは よんせんえんです。ごらいてん ありがとうございました！', ko: '네. 총 4,000엔입니다. 와 주셔서 감사해요!' } },
+            { keys: ['以上', 'いいえ', '大丈夫', 'いらない'], reply: { en: 'かしこまりました。合計は4000円です。ご来店ありがとうございました！', read: 'かしこまりました。ごうけいは よんせんえんです。ごらいてん ありがとうございました！', ko: '네. 총 4,000엔입니다. 와 주셔서 감사해요!' } }
+          ],
+          fallback: { en: 'ほかに何かご注文はありますか？', read: 'ほかに なにか ごちゅうもんは ありますか？', ko: '오늘 더 필요하신 건 없으세요?' }
+        }
+      ]
+    },
+    {
+      id: 'smalltalk', title: 'ちょっとした雑談', sub: '天気や週末の話をする', meta: '4ターン · 約2分',
+      opening: { en: 'こんにちは！今日はいいお天気ですね。お元気ですか？', read: 'こんにちは！きょうは いい おてんきですね。おげんきですか？', ko: '안녕하세요! 오늘 겨울 날씨 좋네요, 그죠? 요즘 어떻게 지내세요?' },
+      steps: [
+        {
+          hint: '안부를 물을 땐 ‘はい、元気です。そちらは？’라고 해요.',
+          goal: 'はい、元気です。そちらは？', goalRead: 'はい、げんきです。そちらは？',
+          pronTip: '‘元気’는 ‘겐키’로 ㄴ 받침처럼. ‘そちらは？’는 끝을 올려 물어요.',
+          suggestions: [
+            { en: 'はい、元気です。そちらは？', read: 'はい、げんきです。そちらは？', pron: '하이, 겐키데스. 소치라와?', ko: '네, 잘 지내요. 당신은요?' },
+            { en: 'まあまあです。ありがとうございます。', read: 'まあまあです。ありがとうございます。', pron: '마-마-데스. 아리가토- 고자이마스.', ko: '그럭저럭 괜찮아요. 고마워요.' },
+            { en: '元気です。', read: 'げんきです。', pron: '겐키데스.', ko: '잘 지내요.' }
+          ],
+          learn: { en: 'はい、元気です。そちらは？', read: 'はい、げんきです。そちらは？', ko: '네, 잘 지내요. 당신은요?' },
+          rules: [
+            { keys: ['そちら', 'あなた', 'きみ'], reply: { en: '私も元気です！冬の天気は好きですか？', read: 'わたしも げんきです！ふゆの てんきは すきですか？', ko: '저도 잘 지내요! 이런 겨울 날씨 좋아하세요?' } },
+            { keys: ['元気', 'はい', 'まあまあ', 'いい', 'ふつう'], reply: { en: 'それはよかったです！冬の天気は好きですか？', read: 'それは よかったです！ふゆの てんきは すきですか？', ko: '다행이에요! 이런 겨울 날씨 좋아하세요?' } }
+          ],
+          fallback: { en: 'お元気ですか？', read: 'おげんきですか？', ko: '오늘 기분은 어떠세요?' }
+        },
+        {
+          hint: '취향을 말할 땐 ‘~が好きです’를 써요.',
+          goal: 'はい、冬が好きです。', goalRead: 'はい、ふゆが すきです。',
+          pronTip: '‘冬’은 ‘후유’로 ‘후’를 또렷하게. ‘好き’는 ‘스키’로 ‘키’를 짧게.',
+          suggestions: [
+            { en: 'はい、冬が好きです。', read: 'はい、ふゆが すきです。', pron: '하이, 후유가 스키데스.', ko: '네, 겨울을 좋아해요.' },
+            { en: 'ちょっと寒いですね。', read: 'ちょっと さむいですね。', pron: '춋토 사무이데스네.', ko: '저한테는 좀 추워요.' },
+            { en: '春のほうが好きです。', read: 'はるの ほうが すきです。', pron: '하루노 호-가 스키데스.', ko: '저는 봄이 더 좋아요.' }
+          ],
+          learn: { en: 'はい、冬が好きです。', read: 'はい、ふゆが すきです。', ko: '네, 겨울을 좋아해요.' },
+          rules: [
+            { keys: ['寒い', '苦手', 'きらい', '嫌い', '夏', '暑い'], reply: { en: 'そうですよね、冬は寒いですよね！週末はふだん何をしていますか？', read: 'そうですよね、ふゆは さむいですよね！しゅうまつは ふだん なにを していますか？', ko: '그쵸, 겨울은 정말 추울 때가 있죠! 주말에는 보통 뭐 하세요?' } },
+            { keys: ['好き', 'はい', '春', '秋', '雪', '冬'], reply: { en: '私もです！この季節が好きです。週末はふだん何をしていますか？', read: 'わたしもです！この きせつが すきです。しゅうまつは ふだん なにを していますか？', ko: '저도요, 이 계절 좋아해요! 주말에는 보통 뭐 하세요?' } }
+          ],
+          fallback: { en: '冬の天気は好きですか？', read: 'ふゆの てんきは すきですか？', ko: '이런 날씨 좋아하세요?' }
+        },
+        {
+          hint: '‘보통 ~해요’는 ‘ふだん~ています’라고 해요.',
+          goal: 'ふだん家族と散歩しています。', goalRead: 'ふだん かぞくと さんぽしています。',
+          pronTip: '‘家族’은 ‘카조쿠’, ‘散歩’는 ‘산포’로 ‘포’를 짧게. ‘しています’는 ‘시테이마스’.',
+          suggestions: [
+            { en: 'ふだん家族と散歩しています。', read: 'ふだん かぞくと さんぽしています。', pron: '후단 카조쿠토 산포시테이마스.', ko: '보통 가족과 산책해요.' },
+            { en: '家で映画を見ています。', read: 'いえで えいがを みています。', pron: '이에데 에-가오 미테이마스.', ko: '집에서 영화 보는 걸 좋아해요.' },
+            { en: '週末も仕事です。', read: 'しゅうまつも しごとです。', pron: '슈-마츠모 시고토데스.', ko: '주말에도 일해요.' }
+          ],
+          learn: { en: 'ふだん家族と散歩しています。', read: 'ふだん かぞくと さんぽしています。', ko: '보통 가족과 산책해요.' },
+          rules: [
+            { keys: ['仕事', '忙しい', '週末も', '残業'], reply: { en: '週末もお仕事ですか？お忙しいですね！ストレス解消は何をしていますか？', read: 'しゅうまつも おしごとですか？おいそがしいですね！ストレスかいしょうは なにを していますか？', ko: '주말에도 일하세요? 바쁘시겠어요! 스트레스 풀려고 뭐 하세요?' } },
+            { keys: ['散歩', '家族', '運動', 'ジム', '公園', '走', 'ゴルフ', '山'], reply: { en: '健康的でいいですね！ストレス解消は何をしていますか？', read: 'けんこうてきで いいですね！ストレスかいしょうは なにを していますか？', ko: '건강에도 좋고 멋지네요! 스트레스 풀려고는 뭐 하세요?' } },
+            { keys: ['映画', '読書', '音楽', '料理', '旅行', 'テレビ', 'ドラマ', 'ユーチューブ', '本', 'ゲーム'], reply: { en: '楽しそうですね！ストレス解消は何をしていますか？', read: 'たのしそうですね！ストレスかいしょうは なにを していますか？', ko: '재미있겠네요! 스트레스 풀려고는 뭐 하세요?' } }
+          ],
+          fallback: { en: '週末はふだん何をしていますか？', read: 'しゅうまつは ふだん なにを していますか？', ko: '주말에는 보통 뭐 하세요?' }
+        },
+        {
+          hint: '‘~하는 걸 좋아해요’는 ‘~するのが好きです’라고 해요.',
+          goal: '音楽を聞いたり、散歩をしたりするのが好きです。', goalRead: 'おんがくを きいたり、さんぽを したり するのが すきです。',
+          pronTip: '‘音楽’은 ‘옹가쿠’, ‘聞いたり’는 ‘키이타리’로 ‘키-’를 길게. ‘したり’는 ‘시타리’.',
+          suggestions: [
+            { en: '音楽を聞いたり、散歩をしたりするのが好きです。', read: 'おんがくを きいたり、さんぽを したり するのが すきです。', pron: '옹가쿠오 키이타리, 산포오 시타리 스루노가 스키데스.', ko: '음악 듣기와 산책을 좋아해요.' },
+            { en: '毎朝運動しています。', read: 'まいあさ うんどうしています。', pron: '마이아사 운도-시테이마스.', ko: '매일 아침 운동해요.' },
+            { en: '家でユーチューブを見ます。', read: 'いえで ユーチューブを みます。', pron: '이에데 유-츄-부오 미마스.', ko: '집에서 유튜브를 봐요.' }
+          ],
+          learn: { en: 'お話しできてよかったです。', read: 'おはなしできて よかったです。', ko: '이야기 나눠서 정말 좋았어요.' },
+          rules: [
+            { keys: ['音楽', '散歩', '運動', 'ユーチューブ', '読書', '料理', 'テレビ', 'ドラマ', 'ジム', '家族', '映画', '旅行', 'コーヒー', 'お茶'], reply: { en: '素敵ですね。今日はお話しできてよかったです。またお会いしましょう！', read: 'すてきですね。きょうは おはなしできて よかったです。また おあいしましょう！', ko: '정말 멋지네요. 오늘 이야기 나눠서 좋았어요. 다음에 또 봐요!' } }
+          ],
+          fallback: { en: 'そうですか？楽しそうですね。お話しできてよかったです。またお会いしましょう！', read: 'そうですか？たのしそうですね。おはなしできて よかったです。また おあいしましょう！', ko: '그래요? 재미있겠네요. 오늘 이야기 나눠서 좋았어요. 다음에 또 봐요!' }
+        }
+      ]
+    }
   ];
 
+  const SCENARIOS_ZH = [
+    {
+      id: 'cafe', title: '咖啡店点单', sub: '点一杯拿铁到付款', meta: '4轮 · 约2分钟',
+      opening: { en: '你好！欢迎来到阳光咖啡。请问您要点什么？', read: 'nǐ hǎo! huān yíng lái dào yáng guāng kā fēi. qǐng wèn nín yào diǎn shén me?', ko: '안녕하세요! 써니 카페에 오신 걸 환영해요. 오늘 뭐 드실래요?' },
+      steps: [
+        {
+          hint: '주문할 땐 ‘我要一杯 ~’ 또는 ‘请给我一杯 ~’가 자연스러워요.',
+          goal: '请给我一杯冰拿铁。', goalRead: 'qǐng gěi wǒ yì bēi bīng ná tiě',
+          pronTip: '‘请’(칭)의 q는 ‘ㅊ’ 기음, ‘杯’(베이)의 b는 ‘ㅂ’에 가까워요. ‘拿铁’는 ‘나티에’로 ‘티에’를 짧게.',
+          suggestions: [
+            { en: '请给我一杯冰拿铁。', read: 'qǐng gěi wǒ yì bēi bīng ná tiě', pron: '칭 게이 워 이 베이 빙 나티에.', ko: '아이스 라테 한 잔 주세요.' },
+            { en: '我要一杯热美式。', read: 'wǒ yào yì bēi rè měi shì', pron: '워 야오 이 베이 러 메이스.', ko: '따뜻한 아메리카노 한 잔 주세요.' },
+            { en: '请给我一杯绿茶。', read: 'qǐng gěi wǒ yì bēi lǜ chá', pron: '칭 게이 워 이 베이 뤼 차.', ko: '녹차 한 잔 주세요.' }
+          ],
+          learn: { en: '请给我一杯冰拿铁。', read: 'qǐng gěi wǒ yì bēi bīng ná tiě', ko: '아이스 라테 한 잔 주세요.' },
+          rules: [
+            { keys: ['拿铁', '卡布奇诺', '摩卡'], reply: { en: '拿铁，好选择！您要热的还是冰的？', read: 'ná tiě, hǎo xuǎn zé! nín yào rè de hái shì bīng de?', ko: '라테요! 좋은 선택이에요. 따뜻하게 드릴까요, 아이스로 드릴까요?' } },
+            { keys: ['美式', '咖啡', '浓缩'], reply: { en: '美式咖啡，好的。您要热的还是冰的？', read: 'měi shì kā fēi, hǎo de. nín yào rè de hái shì bīng de?', ko: '아메리카노요, 바로 준비할게요. 따뜻한 걸로 드릴까요, 아이스로요?' } },
+            { keys: ['绿茶', '茶', '奶茶', '抹茶'], reply: { en: '茶，很好。您要热的还是冰的？', read: 'chá, hěn hǎo. nín yào rè de hái shì bīng de?', ko: '차 좋아요. 따뜻하게 드릴까요, 아이스로 드릴까요?' } }
+          ],
+          fallback: { en: '好的！您想要什么饮料？', read: 'hǎo de! nín xiǎng yào shén me yǐn liào?', ko: '네! 어떤 음료를 원하세요?' }
+        },
+        {
+          hint: '따뜻한 건 热, 차가운 건 冰이라고 해요.',
+          goal: '冰的，谢谢。', goalRead: 'bīng de xiè xie',
+          pronTip: '‘冰’(빙)의 b는 숨 섞지 않는 ‘ㅂ’, ‘谢谢’는 ‘시에시에’로 둘째 ‘시에’를 가볍게.',
+          suggestions: [
+            { en: '冰的，谢谢。', read: 'bīng de, xiè xie', pron: '빙 더, 시에시에.', ko: '아이스로 주세요.' },
+            { en: '热的，谢谢。', read: 'rè de, xiè xie', pron: '러 더, 시에시에.', ko: '따뜻한 걸로 주세요.' },
+            { en: '我要冰的。', read: 'wǒ yào bīng de', pron: '워 야오 빙 더.', ko: '아이스로 할게요.' }
+          ],
+          learn: { en: '冰的，谢谢。', read: 'bīng de xiè xie', ko: '아이스로 주세요.' },
+          rules: [
+            { keys: ['冰', '冷的', '凉'], reply: { en: '冰的，好的！杯型要小杯、中杯还是大杯？', read: 'bīng de, hǎo de! bēi xíng yào xiǎo bēi zhōng bēi hái shì dà bēi?', ko: '아이스로요! 사이즈는 스몰, 미디엄, 라지 중 어떤 걸로 드릴까요?' } },
+            { keys: ['热', '热的', '温'], reply: { en: '热的，好的！杯型要小杯、中杯还是大杯？', read: 'rè de, hǎo de! bēi xíng yào xiǎo bēi zhōng bēi hái shì dà bēi?', ko: '따뜻한 걸로요! 사이즈는 스몰, 미디엄, 라지 중 어떤 걸로 드릴까요?' } }
+          ],
+          fallback: { en: '不好意思，您要热的还是冰的？', read: 'bù hǎo yì si, nín yào rè de hái shì bīng de?', ko: '죄송해요, 따뜻하게 드릴까요, 아이스로 드릴까요?' }
+        },
+        {
+          hint: '사이즈는 ‘小杯 · 中杯 · 大杯’로 말해요.',
+          goal: '中杯，谢谢。', goalRead: 'zhōng bēi xiè xie',
+          pronTip: '‘中’(중)의 zh는 권설음, ‘杯’(베이)는 ‘베이’로 길지 않게.',
+          suggestions: [
+            { en: '中杯，谢谢。', read: 'zhōng bēi, xiè xie', pron: '중 베이, 시에시에.', ko: '미디엄으로요.' },
+            { en: '大杯，谢谢。', read: 'dà bēi, xiè xie', pron: '다 베이, 시에시에.', ko: '라지로 주세요.' },
+            { en: '小杯，谢谢。', read: 'xiǎo bēi, xiè xie', pron: '시아오 베이, 시에시에.', ko: '스몰로 주세요.' }
+          ],
+          learn: { en: '中杯，谢谢。', read: 'zhōng bēi xiè xie', ko: '미디엄으로요.' },
+          rules: [
+            { keys: ['小杯', '小'], reply: { en: '小杯，好的。还要点别的吗？我们的牛角包很新鲜。', read: 'xiǎo bēi, hǎo de. hái yào diǎn bié de ma? wǒ men de niú jiǎo bāo hěn xīn xiān.', ko: '스몰이요, 알겠습니다. 같이 드실 것도 있으세요? 갓 구운 크루아상이 있어요.' } },
+            { keys: ['中杯', '中'], reply: { en: '中杯，很好。还要点别的吗？我们的牛角包很新鲜。', read: 'zhōng bēi, hěn hǎo. hái yào diǎn bié de ma? wǒ men de niú jiǎo bāo hěn xīn xiān.', ko: '미디엄이요, 좋아요. 같이 드실 것도 있으세요? 갓 구운 크루아상이 있어요.' } },
+            { keys: ['大杯', '大'], reply: { en: '大杯，好的。还要点别的吗？我们的牛角包很新鲜。', read: 'dà bēi, hǎo de. hái yào diǎn bié de ma? wǒ men de niú jiǎo bāo hěn xīn xiān.', ko: '라지요, 좋아요. 같이 드실 것도 있으세요? 갓 구운 크루아상이 있어요.' } }
+          ],
+          fallback: { en: '没问题。您要小杯、中杯还是大杯？', read: 'méi wèn tí. nín yào xiǎo bēi zhōng bēi hái shì dà bēi?', ko: '괜찮아요. 스몰, 미디엄, 라지 중 어떤 걸로 드릴까요?' }
+        },
+        {
+          hint: '더 필요 없다고 할 땐 ‘不用了，谢谢’라고 해요.',
+          goal: '不用了，谢谢。', goalRead: 'bú yòng le xiè xie',
+          pronTip: '‘不’는 4성 앞에서 ‘부’, ‘用’(융)은 입술을 둥글게 ‘융’으로 발음해요.',
+          suggestions: [
+            { en: '不用了，谢谢。', read: 'bú yòng le, xiè xie', pron: '부융러, 시에시에.', ko: '아니요, 괜찮아요.' },
+            { en: '要一个牛角包。', read: 'yào yí gè niú jiǎo bāo', pron: '야오 이 거 니우지아오바오.', ko: '크루아상 하나 주세요.' },
+            { en: '你们有什么推荐？', read: 'nǐ men yǒu shén me tuī jiàn?', pron: '니먼 여우 션머 투이지엔?', ko: '뭐가 맛있어요?' }
+          ],
+          learn: { en: '不用了，谢谢。', read: 'bú yòng le xiè xie', ko: '아니요, 괜찮아요.' },
+          rules: [
+            { keys: ['推荐', '什么好', '受欢迎'], stay: true, reply: { en: '我们的黄油牛角包最受欢迎。要加一个吗？', read: 'wǒ men de huáng yóu niú jiǎo bāo zuì shòu huān yíng. yào jiā yí gè ma?', ko: '버터 크루아상이 제일 인기예요. 하나 넣어 드릴까요?' } },
+            { keys: ['牛角包', '三明治', '蛋糕', '松饼', '曲奇', '面包'], reply: { en: '好选择！我给您加进订单。您想怎么付款？', read: 'hǎo xuǎn zé! wǒ gěi nín jiā jìn dìng dān. nín xiǎng zěn me fù kuǎn?', ko: '좋은 선택이에요! 주문에 넣을게요. 어떻게 결제하시겠어요?' } },
+            { keys: ['不用', '不要', '没有', '不了'], reply: { en: '好的，那就这些了。您想怎么付款？', read: 'hǎo de, nà jiù zhè xiē le. nín xiǎng zěn me fù kuǎn?', ko: '네, 알겠습니다. 그럼 그게 다네요. 어떻게 결제하시겠어요?' } }
+          ],
+          fallback: { en: '好的。还要一个牛角包吗，还是就这些？', read: 'hǎo de. hái yào yí gè niú jiǎo bāo ma, hái shì jiù zhè xiē?', ko: '네. 크루아상 하나 넣어 드릴까요, 아니면 그게 다인가요?' }
+        }
+      ]
+    },
+    {
+      id: 'airport', title: '机场值机', sub: '出示护照到选座位', meta: '4轮 · 约2分钟',
+      opening: { en: '早上好！欢迎乘坐阳光航空。请给我看一下您的护照。', read: 'zǎo shang hǎo! huān yíng chéng zuò yáng guāng háng kōng. qǐng gěi wǒ kàn yí xià nín de hù zhào.', ko: '좋은 아침이에요! 썬 에어에 오신 걸 환영해요. 여권 보여 주시겠어요?' },
+      steps: [
+        {
+          hint: '여권을 건넬 때는 ‘给您’라고 해요.',
+          goal: '好的，给您。这是我的护照。', goalRead: 'hǎo de gěi nín zhè shì wǒ de hù zhào',
+          pronTip: '‘护照’(후자오)의 zh는 권설음 ‘ㅈ’, ‘这是’는 ‘저 스’로 짧게. ‘给您’는 ‘게이 닌’.',
+          suggestions: [
+            { en: '好的，给您。这是我的护照。', read: 'hǎo de, gěi nín. zhè shì wǒ de hù zhào.', pron: '하오 더, 게이 닌. 저 스 워 더 후자오.', ko: '네, 여기요. 제 여권이에요.' },
+            { en: '好，给您。', read: 'hǎo, gěi nín.', pron: '하오, 게이 닌.', ko: '네, 여기요.' },
+            { en: '好的，当然可以。', read: 'hǎo de, dāng rán kě yǐ.', pron: '하오 더, 당란 커이.', ko: '네, 그럼요.' }
+          ],
+          learn: { en: '好的，给您。这是我的护照。', read: 'hǎo de gěi nín zhè shì wǒ de hù zhào', ko: '네, 여기요. 제 여권이에요.' },
+          rules: [
+            { keys: ['给您', '护照', '这是', '好的', '给', '这'], reply: { en: '谢谢。今天有需要托运的行李吗？', read: 'xiè xie. jīn tiān yǒu xū yào tuō yùn de xíng li ma?', ko: '감사합니다. 오늘 부치실 짐이 있으세요?' } }
+          ],
+          fallback: { en: '请先给我看一下您的护照。', read: 'qǐng xiān gěi wǒ kàn yí xià nín de hù zhào.', ko: '먼저 여권 보여 주시겠어요?' }
+        },
+        {
+          hint: '기내용 가방은 随身行李, 부치는 짐은 托运行李라고 해요.',
+          goal: '没有，只有随身行李。', goalRead: 'méi yǒu zhǐ yǒu suí shēn xíng li',
+          pronTip: '‘没有’(메이여우)는 3성이 이어져 부드럽게, ‘行李’는 ‘싱리’로 읽어요.',
+          suggestions: [
+            { en: '没有，只有随身行李。', read: 'méi yǒu, zhǐ yǒu suí shēn xíng li.', pron: '메이여우, 즈여우 수이션싱리.', ko: '아니요, 기내용 가방만요.' },
+            { en: '有，一个行李箱。', read: 'yǒu, yí gè xíng li xiāng.', pron: '여우, 이 거 싱리시앙.', ko: '네, 캐리어 하나요.' },
+            { en: '我要托运一个行李箱。', read: 'wǒ yào tuō yùn yí gè xíng li xiāng.', pron: '워 야오 퉈윈 이 거 싱리시앙.', ko: '캐리어 하나 부칠게요.' }
+          ],
+          learn: { en: '没有，只有随身行李。', read: 'méi yǒu zhǐ yǒu suí shēn xíng li', ko: '아니요, 기내용 가방만요.' },
+          rules: [
+            { keys: ['没有', '随身', '只有'], reply: { en: '没有托运的行李，好的。您要靠窗还是靠走道的座位？', read: 'méi yǒu tuō yùn de xíng li, hǎo de. nín yào kào chuāng hái shì kào zǒu dào de zuò wèi?', ko: '부치는 짐은 없으시군요. 창가 자리와 통로 자리 중 어디로 드릴까요?' } },
+            { keys: ['有', '一个', '两个', '箱子', '行李', '托运'], reply: { en: '一个行李箱，好的。请放到秤上… 可以了！您要靠窗还是靠走道的座位？', read: 'yí gè xíng li xiāng, hǎo de. qǐng fàng dào chèng shàng… kě yǐ le! nín yào kào chuāng hái shì kào zǒu dào de zuò wèi?', ko: '가방 하나요, 알겠습니다. 저울 위에 올려 주세요… 좋아요! 창가 자리와 통로 자리 중 어디로 드릴까요?' } }
+          ],
+          fallback: { en: '今天有需要托运的行李吗？', read: 'jīn tiān yǒu xū yào tuō yùn de xíng li ma?', ko: '오늘 부치실 짐이 있으세요?' }
+        },
+        {
+          hint: '창가 자리는 靠窗的座位, 통로 자리는 靠走道的座位라고 해요.',
+          goal: '靠窗的座位，谢谢。', goalRead: 'kào chuāng de zuò wèi xiè xie',
+          pronTip: '‘窗’(촹)의 ch는 권설음 ‘ㅊ’, ‘座位’(주오웨이)의 zuò는 ‘주오’로 짧게, ‘靠’(카오)를 또렷하게.',
+          suggestions: [
+            { en: '靠窗的座位，谢谢。', read: 'kào chuāng de zuò wèi, xiè xie.', pron: '카오 촹 더 주오웨이, 시에시에.', ko: '창가 자리로 주세요.' },
+            { en: '靠走道的座位，谢谢。', read: 'kào zǒu dào de zuò wèi, xiè xie.', pron: '카오 조우다오 더 주오웨이, 시에시에.', ko: '통로 자리로 주세요.' },
+            { en: '都可以。', read: 'dōu kě yǐ.', pron: '도우 커이.', ko: '아무 쪽이나 괜찮아요.' }
+          ],
+          learn: { en: '靠窗的座位，谢谢。', read: 'kào chuāng de zuò wèi xiè xie', ko: '창가 자리로 주세요.' },
+          rules: [
+            { keys: ['靠窗', '窗'], reply: { en: '靠窗的座位，好的。这是您的登机牌。您有什么问题吗？', read: 'kào chuāng de zuò wèi, hǎo de. zhè shì nín de dēng jī pái. nín yǒu shén me wèn tí ma?', ko: '창가 자리요, 좋아요. 탑승권 여기 있습니다. 궁금한 거 있으세요?' } },
+            { keys: ['走道', '过道', '靠走道'], reply: { en: '靠走道的座位，好的。这是您的登机牌。您有什么问题吗？', read: 'kào zǒu dào de zuò wèi, hǎo de. zhè shì nín de dēng jī pái. nín yǒu shén me wèn tí ma?', ko: '통로 자리요, 알겠습니다. 탑승권 여기 있습니다. 궁금한 거 있으세요?' } },
+            { keys: ['都', '随便', '一样', '可以'], reply: { en: '那我给您靠窗的座位。这是您的登机牌。您有什么问题吗？', read: 'nà wǒ gěi nín kào chuāng de zuò wèi. zhè shì nín de dēng jī pái. nín yǒu shén me wèn tí ma?', ko: '그럼 창가 자리로 드릴게요. 탑승권 여기 있습니다. 궁금한 거 있으세요?' } }
+          ],
+          fallback: { en: '您要靠窗的座位还是靠走道的座位？', read: 'nín yào kào chuāng de zuò wèi hái shì kào zǒu dào de zuò wèi?', ko: '창가 자리와 통로 자리 중 어느 쪽이 좋으세요?' }
+        },
+        {
+          hint: '게이트는 登机口, 탑승은 登机라고 해요.',
+          goal: '登机口在哪里？', goalRead: 'dēng jī kǒu zài nǎ lǐ',
+          pronTip: '‘登’(덩)의 d는 숨 섞지 않는 ‘ㄷ’, ‘口’(코우)는 ‘코우’, ‘哪里’는 ‘나리’로 3성 ‘나’를 낮게.',
+          suggestions: [
+            { en: '登机口在哪里？', read: 'dēng jī kǒu zài nǎ lǐ?', pron: '덩지코우 자이 나리?', ko: '게이트가 어디예요?' },
+            { en: '几点开始登机？', read: 'jǐ diǎn kāi shǐ dēng jī?', pron: '지디엔 카이스 덩지?', ko: '탑승은 몇 시예요?' },
+            { en: '没有问题，谢谢。', read: 'méi yǒu wèn tí, xiè xie.', pron: '메이여우 원티, 시에시에.', ko: '아니요, 괜찮아요.' }
+          ],
+          learn: { en: '登机口在哪里？', read: 'dēng jī kǒu zài nǎ lǐ', ko: '게이트가 어디예요?' },
+          rules: [
+            { keys: ['登机口', '口'], reply: { en: '登机口是12B，从这里走五分钟。9点30分开始登机。祝您旅途愉快！', read: 'dēng jī kǒu shì shí èr b, cóng zhè lǐ zǒu wǔ fēn zhōng. jiǔ diǎn sān shí fēn kāi shǐ dēng jī. zhù nín lǚ tú yú kuài!', ko: '12B 게이트예요. 여기서 걸어서 5분이면 돼요. 탑승은 9시 30분에 시작해요. 안전한 여행 되세요!' } },
+            { keys: ['几点', '时间', '什么时候'], reply: { en: '9点30分在12B登机口开始登机。祝您旅途愉快！', read: 'jiǔ diǎn sān shí fēn zài shí èr b dēng jī kǒu kāi shǐ dēng jī. zhù nín lǚ tú yú kuài!', ko: '탑승은 9시 30분, 12B 게이트에서 시작해요. 안전한 여행 되세요!' } },
+            { keys: ['没有', '不用', '谢谢', '没问题', '好的'], reply: { en: '好的。您的登机口是12B，9点30分开始登机。祝您旅途愉快！', read: 'hǎo de. nín de dēng jī kǒu shì shí èr b, jiǔ diǎn sān shí fēn kāi shǐ dēng jī. zhù nín lǚ tú yú kuài!', ko: '네, 알겠습니다. 게이트는 12B이고 탑승은 9시 30분이에요. 안전한 여행 되세요!' } }
+          ],
+          fallback: { en: '还有什么需要我帮忙的吗？', read: 'hái yǒu shén me xū yào wǒ bāng máng de ma?', ko: '더 도와드릴 게 있을까요?' }
+        }
+      ]
+    },
+    {
+      id: 'hotel', title: '酒店入住', sub: '从确认预订到Wi-Fi', meta: '4轮 · 约2分钟',
+      opening: { en: '晚上好！欢迎来到阳光酒店。请问您有预订吗？', read: 'wǎn shang hǎo! huān yíng lái dào yáng guāng jiǔ diàn. qǐng wèn nín yǒu yù dìng ma?', ko: '안녕하세요! 써니 호텔에 오신 걸 환영합니다. 예약하셨어요?' },
+      steps: [
+        {
+          hint: '예약했다고 할 땐 ‘我以~的名字预订了’라고 해요.',
+          goal: '有，我以郑的名字预订了。', goalRead: 'yǒu wǒ yǐ zhèng de míng zi yù dìng le',
+          pronTip: '‘预订’(위딩)의 yù는 ü(위)로 입술을 둥글게, ‘名字’는 ‘밍즈’로 가볍게.',
+          suggestions: [
+            { en: '有，我以郑的名字预订了。', read: 'yǒu, wǒ yǐ zhèng de míng zi yù dìng le.', pron: '여우, 워 이 정더 밍즈 위딩러.', ko: '네, 정(郑) 이름으로 예약했어요.' },
+            { en: '有，用郑的名字。', read: 'yǒu, yòng zhèng de míng zi.', pron: '여우, 융 정더 밍즈.', ko: '네, 정 이름으로요.' },
+            { en: '没有，我没有预订。', read: 'méi yǒu, wǒ méi yǒu yù dìng.', pron: '메이여우, 워 메이여우 위딩.', ko: '아니요, 예약 안 했어요.' }
+          ],
+          learn: { en: '有，我以郑的名字预订了。', read: 'yǒu wǒ yǐ zhèng de míng zi yù dìng le', ko: '네, 정 이름으로 예약했어요.' },
+          rules: [
+            { keys: ['没有', '没', '不'], stay: true, reply: { en: '没关系。您今晚需要房间吗？', read: 'méi guān xi. nín jīn wǎn xū yào fáng jiān ma?', ko: '괜찮아요. 오늘 밤 방이 필요하세요?' } },
+            { keys: ['有', '预订', '郑', '名字', '订'], reply: { en: '我查一下… 找到了。单人间两晚。请给我看一下您的身份证或护照。', read: 'wǒ chá yí xià… zhǎo dào le. dān rén jiān liǎng wǎn. qǐng gěi wǒ kàn yí xià nín de shēn fèn zhèng huò hù zhào.', ko: '잠시 확인해 볼게요… 네, 찾았어요. 1인실 2박이네요. 신분증이나 여권 보여 주시겠어요?' } }
+          ],
+          fallback: { en: '请问您有预订吗？您怎么称呼？', read: 'qǐng wèn nín yǒu yù dìng ma? nín zěn me chēng hu?', ko: '예약하셨어요? 성함이 어떻게 되세요?' }
+        },
+        {
+          hint: '여권을 건넬 땐 ‘这是我的护照’라고 해요.',
+          goal: '这是我的护照。', goalRead: 'zhè shì wǒ de hù zhào',
+          pronTip: '‘护照’의 zh는 권설음 ‘ㅈ’, ‘这’(저)는 4성으로 떨어뜨려요. ‘是’는 ‘스’로 짧게.',
+          suggestions: [
+            { en: '这是我的护照。', read: 'zhè shì wǒ de hù zhào.', pron: '저 스 워 더 후자오.', ko: '여기 여권이요.' },
+            { en: '好的，给您。', read: 'hǎo de, gěi nín.', pron: '하오 더, 게이 닌.', ko: '네, 여기 있어요.' },
+            { en: '这是我的身份证。', read: 'zhè shì wǒ de shēn fèn zhèng.', pron: '저 스 워 더 션펀정.', ko: '여기 신분증이요.' }
+          ],
+          learn: { en: '这是我的护照。', read: 'zhè shì wǒ de hù zhào', ko: '여기 여권이요.' },
+          rules: [
+            { keys: ['护照', '给您', '身份证', '好的', '这', '给'], reply: { en: '谢谢。您想加早餐吗？每人15美元。', read: 'xiè xie. nín xiǎng jiā zǎo cān ma? měi rén shí wǔ měi yuán.', ko: '감사합니다. 조식을 추가하시겠어요? 1인당 15달러예요.' } }
+          ],
+          fallback: { en: '请给我看一下您的身份证或护照。', read: 'qǐng gěi wǒ kàn yí xià nín de shēn fèn zhèng huò hù zhào.', ko: '신분증이나 여권 보여 주시겠어요?' }
+        },
+        {
+          hint: '필요 없다고 할 땐 ‘不用了，谢谢’면 충분해요.',
+          goal: '不用了，谢谢。', goalRead: 'bú yòng le xiè xie',
+          pronTip: '‘不’는 ‘부’, ‘用’(융)은 입술을 둥글게 ‘융’. ‘谢谢’는 ‘시에시에’.',
+          suggestions: [
+            { en: '不用了，谢谢。', read: 'bú yòng le, xiè xie.', pron: '부융러, 시에시에.', ko: '아니요, 괜찮아요.' },
+            { en: '好的，加早餐。', read: 'hǎo de, jiā zǎo cān.', pron: '하오 더, 지아 자오찬.', ko: '네, 조식 추가할게요.' },
+            { en: '早餐包括吗？', read: 'zǎo cān bāo kuò ma?', pron: '자오찬 바오쿼 마?', ko: '조식 포함인가요?' }
+          ],
+          learn: { en: '早餐包括吗？', read: 'zǎo cān bāo kuò ma', ko: '조식 포함인가요?' },
+          rules: [
+            { keys: ['包括', '含', '免费', '多少', '钱'], stay: true, reply: { en: '早餐另外收15美元。您要加吗？', read: 'zǎo cān lìng wài shōu shí wǔ měi yuán. nín yào jiā ma?', ko: '따로 15달러예요. 추가하시겠어요?' } },
+            { keys: ['不用', '不要', '不加', '谢谢'], reply: { en: '好的。您的房间是502号，退房时间是上午11点。还需要别的吗？', read: 'hǎo de. nín de fáng jiān shì wǔ líng èr hào, tuì fáng shí jiān shì shàng wǔ shí yī diǎn. hái xū yào bié de ma?', ko: '네. 502호이고 체크아웃은 오전 11시예요. 더 필요하신 건 없으세요?' } },
+            { keys: ['好的', '加', '要', '包括'], reply: { en: '好的，我给您加上早餐。早餐是早上7点到10点。您的房间是502号。还需要别的吗？', read: 'hǎo de, wǒ gěi nín jiā shàng zǎo cān. zǎo cān shì zǎo shang qī diǎn dào shí diǎn. nín de fáng jiān shì wǔ líng èr hào. hái xū yào bié de ma?', ko: '좋아요, 조식 추가했어요. 조식은 오전 7시부터 10시까지예요. 502호입니다. 더 필요하신 건 없으세요?' } }
+          ],
+          fallback: { en: '您要加15美元的早餐吗？', read: 'nín yào jiā shí wǔ měi yuán de zǎo cān ma?', ko: '15달러짜리 조식을 추가하시겠어요?' }
+        },
+        {
+          hint: '체크아웃은 退房, 와이파이는 Wi-Fi라고 해요.',
+          goal: '退房时间是几点？', goalRead: 'tuì fáng shí jiān shì jǐ diǎn',
+          pronTip: '‘退’(투이)는 ‘ㅌ’ 기음, ‘时间’(스지엔)의 sh는 권설음 ‘ㅅ’, ‘几点’(지디엔)의 j는 ‘ㅈ’보다 센 소리.',
+          suggestions: [
+            { en: '退房时间是几点？', read: 'tuì fáng shí jiān shì jǐ diǎn?', pron: '투이팡 스지엔 스 지디엔?', ko: '체크아웃은 몇 시예요?' },
+            { en: 'Wi-Fi密码是多少？', read: 'wāi fài mì mǎ shì duō shao?', pron: '와이파이 미마 스 둬샤오?', ko: '와이파이 비밀번호 알려 주시겠어요?' },
+            { en: '没有了，谢谢。', read: 'méi yǒu le, xiè xie.', pron: '메이여우러, 시에시에.', ko: '아니요, 그게 다예요. 감사합니다.' }
+          ],
+          learn: { en: 'Wi-Fi密码是多少？', read: 'wāi fài mì mǎ shì duō shao', ko: '와이파이 비밀번호 알려 주시겠어요?' },
+          rules: [
+            { keys: ['退房', '几点', '时间'], reply: { en: '退房时间是上午11点。祝您入住愉快！', read: 'tuì fáng shí jiān shì shàng wǔ shí yī diǎn. zhù nín rù zhù yú kuài!', ko: '체크아웃은 오전 11시예요. 편안한 투숙 되세요!' } },
+            { keys: ['wi-fi', 'wifi', '密码', '网络'], reply: { en: 'Wi-Fi密码是 sunny2026。祝您入住愉快！', read: 'wāi fài mì mǎ shì sunny2026. zhù nín rù zhù yú kuài!', ko: '와이파이 비밀번호는 sunny2026이에요. 편안한 투숙 되세요!' } },
+            { keys: ['没有', '不用', '谢谢', '太好了'], reply: { en: '好的。祝您入住愉快！', read: 'hǎo de. zhù nín rù zhù yú kuài!', ko: '네, 편안한 투숙 되세요!' } }
+          ],
+          fallback: { en: '还需要别的吗？', read: 'hái xū yào bié de ma?', ko: '더 필요하신 건 없으세요?' }
+        }
+      ]
+    },
+    {
+      id: 'restaurant', title: '餐厅点餐', sub: '从带位到结账', meta: '4轮 · 约2分钟',
+      opening: { en: '晚上好！欢迎来到阳光厨房。请问几位？', read: 'wǎn shang hǎo! huān yíng lái dào yáng guāng chú fáng. qǐng wèn jǐ wèi?', ko: '안녕하세요! 써니 키친에 오신 걸 환영합니다. 몇 분이세요?' },
+      steps: [
+        {
+          hint: '‘두 명이요’는 ‘两位’라고 해요.',
+          goal: '两位，谢谢。', goalRead: 'liǎng wèi xiè xie',
+          pronTip: '‘两’(리앙)의 l은 혀끝을 윗잇몸에 대고, ‘位’(웨이)는 4성으로 떨어뜨려요.',
+          suggestions: [
+            { en: '两位，谢谢。', read: 'liǎng wèi, xiè xie.', pron: '리앙웨이, 시에시에.', ko: '두 명이요, 감사합니다.' },
+            { en: '一位，谢谢。', read: 'yí wèi, xiè xie.', pron: '이웨이, 시에시에.', ko: '혼자예요.' },
+            { en: '四位，谢谢。', read: 'sì wèi, xiè xie.', pron: '스웨이, 시에시에.', ko: '네 명이요.' }
+          ],
+          learn: { en: '两位，谢谢。', read: 'liǎng wèi xiè xie', ko: '두 명이요, 감사합니다.' },
+          rules: [
+            { keys: ['两', '二', '三', '四', '五', '一', '位', '人'], reply: { en: '这边请。这是菜单。先喝点什么？', read: 'zhè biān qǐng. zhè shì cài dān. xiān hē diǎn shén me?', ko: '이쪽으로 오세요. 메뉴 여기 있습니다. 먼저 마실 것 드릴까요?' } }
+          ],
+          fallback: { en: '请问几位？', read: 'qǐng wèn jǐ wèi?', ko: '몇 분이세요?' }
+        },
+        {
+          hint: '‘물 주세요’는 ‘给我一杯水’라고 해요.',
+          goal: '先给我一杯水吧。', goalRead: 'xiān gěi wǒ yì bēi shuǐ ba',
+          pronTip: '‘水’(슈이)의 sh는 권설음, ‘先’(시엔)의 x는 ‘ㅅ’에 가까워요. ‘杯’는 ‘베이’.',
+          suggestions: [
+            { en: '先给我一杯水吧。', read: 'xiān gěi wǒ yì bēi shuǐ ba.', pron: '시엔 게이 워 이 베이 슈이 바.', ko: '일단 물 한 잔 주세요.' },
+            { en: '给我两杯水。', read: 'gěi wǒ liǎng bēi shuǐ.', pron: '게이 워 리앙 베이 슈이.', ko: '물 두 잔 주세요.' },
+            { en: '我要一杯冰茶。', read: 'wǒ yào yì bēi bīng chá.', pron: '워 야오 이 베이 빙 차.', ko: '아이스티로 할게요.' }
+          ],
+          learn: { en: '先给我一杯水吧。', read: 'xiān gěi wǒ yì bēi shuǐ ba', ko: '일단 물 한 잔 주세요.' },
+          rules: [
+            { keys: ['水'], reply: { en: '好的，水。您准备好点菜了吗？', read: 'hǎo de, shuǐ. nín zhǔn bèi hǎo diǎn cài le ma?', ko: '물로 드릴게요. 주문하시겠어요?' } },
+            { keys: ['茶', '可乐', '果汁', '啤酒', '咖啡', '汽水'], reply: { en: '好选择。您准备好点菜了吗？', read: 'hǎo xuǎn zé. nín zhǔn bèi hǎo diǎn cài le ma?', ko: '좋은 선택이에요. 주문하시겠어요?' } }
+          ],
+          fallback: { en: '您想喝点什么？', read: 'nín xiǎng hē diǎn shén me?', ko: '마실 것은 뭘로 드릴까요?' }
+        },
+        {
+          hint: '‘~ 주세요’는 ‘请给我一份 ~’예요.',
+          goal: '请给我一份烤鱼。', goalRead: 'qǐng gěi wǒ yí fèn kǎo yú',
+          pronTip: '‘鱼’(위)는 ü(위)로 입술을 둥글게, ‘份’(펀)의 f는 윗니로 아랫입술을 물어요.',
+          suggestions: [
+            { en: '请给我一份烤鱼。', read: 'qǐng gěi wǒ yí fèn kǎo yú.', pron: '칭 게이 워 이 펀 카오 위.', ko: '생선구이 주세요.' },
+            { en: '我要一份拌饭。', read: 'wǒ yào yí fèn bàn fàn.', pron: '워 야오 이 펀 반판.', ko: '비빔밥으로 할게요.' },
+            { en: '今天的特餐是什么？', read: 'jīn tiān de tè cān shì shén me?', pron: '진티엔 더 터찬 스 션머?', ko: '오늘의 특선이 뭐예요?' }
+          ],
+          learn: { en: '今天的特餐是什么？', read: 'jīn tiān de tè cān shì shén me', ko: '오늘의 특선이 뭐예요?' },
+          rules: [
+            { keys: ['特餐', '推荐', '特色', '什么好'], stay: true, reply: { en: '今天的特餐是烤三文鱼配蔬菜。您要试试吗？', read: 'jīn tiān de tè cān shì kǎo sān wén yú pèi shū cài. nín yào shì shi ma?', ko: '오늘의 특선은 구운 연어와 야채예요. 드셔 보시겠어요?' } },
+            { keys: ['烤鱼', '鱼', '三文鱼', '拌饭', '饭'], reply: { en: '一份烤鱼，好选择。还要别的吗？', read: 'yí fèn kǎo yú, hǎo xuǎn zé. hái yào bié de ma?', ko: '구운 생선 하나요, 좋은 선택이에요. 더 드실 건 없으세요?' } },
+            { keys: ['牛排', '意大利面', '鸡肉', '汤', '面', '沙拉', '披萨', '猪肉', '牛肉'], reply: { en: '好选择！还要别的吗？', read: 'hǎo xuǎn zé! hái yào bié de ma?', ko: '좋은 선택이에요! 더 드실 건 없으세요?' } }
+          ],
+          fallback: { en: '您准备好点菜了吗，还是对菜单有疑问？', read: 'nín zhǔn bèi hǎo diǎn cài le ma, hái shì duì cài dān yǒu yí wèn?', ko: '주문하시겠어요, 아니면 메뉴가 궁금하세요?' }
+        },
+        {
+          hint: '계산서는 ‘买单’ 또는 ‘结账’이라고 해요.',
+          goal: '买单，谢谢。', goalRead: 'mǎi dān xiè xie',
+          pronTip: '‘买’(마이)는 3성으로 낮게 깔았다 올리고, ‘单’(단)의 d는 숨 섞지 않는 ‘ㄷ’이에요.',
+          suggestions: [
+            { en: '买单，谢谢。', read: 'mǎi dān, xiè xie.', pron: '마이단, 시에시에.', ko: '계산서 주세요.' },
+            { en: '不用了，买单。', read: 'bú yòng le, mǎi dān.', pron: '부융러, 마이단.', ko: '더 없어요, 계산서 주세요.' },
+            { en: '再来一份甜点。', read: 'zài lái yí fèn tián diǎn.', pron: '자이 라이 이 펀 티엔디엔.', ko: '디저트 하나 더 주세요.' }
+          ],
+          learn: { en: '买单，谢谢。', read: 'mǎi dān xiè xie', ko: '계산서 주세요.' },
+          rules: [
+            { keys: ['甜点', '蛋糕', '咖啡', '冰淇淋'], stay: true, reply: { en: '好的！我给您拿甜点菜单。', read: 'hǎo de! wǒ gěi nín ná tián diǎn cài dān.', ko: '네! 디저트 메뉴 가져다드릴게요.' } },
+            { keys: ['买单', '结账', '账单', '付钱'], reply: { en: '好的。一共40美元。谢谢光临！', read: 'hǎo de. yí gòng sì shí měi yuán. xiè xie guāng lín!', ko: '네. 총 40달러입니다. 와 주셔서 감사해요!' } },
+            { keys: ['不用', '没有', '好了', '够了'], reply: { en: '好的。一共40美元。谢谢光临！', read: 'hǎo de. yí gòng sì shí měi yuán. xiè xie guāng lín!', ko: '네. 총 40달러입니다. 와 주셔서 감사해요!' } }
+          ],
+          fallback: { en: '今天还需要别的吗？', read: 'jīn tiān hái xū yào bié de ma?', ko: '오늘 더 필요하신 건 없으세요?' }
+        }
+      ]
+    },
+    {
+      id: 'smalltalk', title: '闲聊', sub: '聊聊天气和周末', meta: '4轮 · 约2分钟',
+      opening: { en: '你好！今天天气真好，对吧？你最近怎么样？', read: 'nǐ hǎo! jīn tiān tiān qì zhēn hǎo, duì ba? nǐ zuì jìn zěn me yàng?', ko: '안녕하세요! 오늘 겨울 날씨 좋네요, 그죠? 요즘 어떻게 지내세요?' },
+      steps: [
+        {
+          hint: '안부를 물을 땐 ‘我很好，谢谢。你呢？’라고 해요.',
+          goal: '我很好，谢谢。你呢？', goalRead: 'wǒ hěn hǎo xiè xie nǐ ne',
+          pronTip: '‘很’(헌)은 3성으로 낮게, ‘你’(니)도 3성이라 이어서 올려요. ‘呢’(너)는 가볍게.',
+          suggestions: [
+            { en: '我很好，谢谢。你呢？', read: 'wǒ hěn hǎo, xiè xie. nǐ ne?', pron: '워 헌 하오, 시에시에. 니 너?', ko: '잘 지내요, 고마워요. 당신은요?' },
+            { en: '挺好的，谢谢。', read: 'tǐng hǎo de, xiè xie.', pron: '팅 하오 더, 시에시에.', ko: '꽤 좋아요, 고마워요.' },
+            { en: '还不错，你呢？', read: 'hái bú cuò, nǐ ne?', pron: '하이 부추오, 니 너?', ko: '그럭저럭 괜찮아요. 당신은요?' }
+          ],
+          learn: { en: '我很好，谢谢。你呢？', read: 'wǒ hěn hǎo xiè xie nǐ ne', ko: '잘 지내요, 고마워요. 당신은요?' },
+          rules: [
+            { keys: ['你呢', '你', '还好', '不错', '好'], reply: { en: '我也很好，谢谢！你喜欢这样的冬天吗？', read: 'wǒ yě hěn hǎo, xiè xie! nǐ xǐ huan zhè yàng de dōng tiān ma?', ko: '저도 잘 지내요, 고마워요! 이런 겨울 날씨 좋아하세요?' } }
+          ],
+          fallback: { en: '我很好，谢谢！你今天心情怎么样？', read: 'wǒ hěn hǎo, xiè xie! nǐ jīn tiān xīn qíng zěn me yàng?', ko: '저는 좋아요, 고마워요! 오늘 기분은 어떠세요?' }
+        },
+        {
+          hint: '취향을 말할 땐 ‘我喜欢~’ 또는 ‘我更喜欢~’를 써요.',
+          goal: '是的，我喜欢冬天。', goalRead: 'shì de wǒ xǐ huan dōng tiān',
+          pronTip: '‘喜欢’(시환)의 x는 ‘ㅅ’에 가까워요. ‘冬’(둥)의 d는 숨 섞지 않는 ‘ㄷ’.',
+          suggestions: [
+            { en: '是的，我喜欢冬天。', read: 'shì de, wǒ xǐ huan dōng tiān.', pron: '스 더, 워 시환 둥티엔.', ko: '네, 겨울을 좋아해요.' },
+            { en: '有点冷。', read: 'yǒu diǎn lěng.', pron: '여우 디엔 렁.', ko: '저한테는 좀 추워요.' },
+            { en: '我更喜欢春天。', read: 'wǒ gèng xǐ huan chūn tiān.', pron: '워 겅 시환 춘티엔.', ko: '저는 봄이 더 좋아요.' }
+          ],
+          learn: { en: '是的，我喜欢冬天。', read: 'shì de wǒ xǐ huan dōng tiān', ko: '네, 겨울을 좋아해요.' },
+          rules: [
+            { keys: ['冷', '不喜欢', '讨厌', '夏天', '热'], reply: { en: '是啊，冬天真的很冷！周末你一般做什么？', read: 'shì a, dōng tiān zhēn de hěn lěng! zhōu mò nǐ yì bān zuò shén me?', ko: '그쵸, 겨울은 정말 추울 때가 있죠! 주말에는 보통 뭐 하세요?' } },
+            { keys: ['喜欢', '是的', '春天', '秋天', '雪', '冬天'], reply: { en: '我也是，我喜欢这个季节！周末你一般做什么？', read: 'wǒ yě shì, wǒ xǐ huan zhè ge jì jié! zhōu mò nǐ yì bān zuò shén me?', ko: '저도요, 이 계절 좋아해요! 주말에는 보통 뭐 하세요?' } }
+          ],
+          fallback: { en: '你喜欢这样的天气吗？', read: 'nǐ xǐ huan zhè yàng de tiān qì ma?', ko: '이런 날씨 좋아하세요?' }
+        },
+        {
+          hint: '‘보통 ~해요’는 ‘我一般~’라고 해요.',
+          goal: '我一般和家人散步。', goalRead: 'wǒ yì bān hé jiā rén sàn bù',
+          pronTip: '‘家人’(지아런)의 j는 ‘ㅈ’보다 센 소리, ‘散步’(산부)의 sàn은 4성으로 떨어뜨려요.',
+          suggestions: [
+            { en: '我一般和家人散步。', read: 'wǒ yì bān hé jiā rén sàn bù.', pron: '워 이반 허 지아런 산부.', ko: '보통 가족과 산책해요.' },
+            { en: '我喜欢在家看电影。', read: 'wǒ xǐ huan zài jiā kàn diàn yǐng.', pron: '워 시환 자이 지아 칸 디엔잉.', ko: '집에서 영화 보는 걸 좋아해요.' },
+            { en: '我周末也上班。', read: 'wǒ zhōu mò yě shàng bān.', pron: '워 조우모 예 상반.', ko: '주말에도 일해요.' }
+          ],
+          learn: { en: '我一般和家人散步。', read: 'wǒ yì bān hé jiā rén sàn bù', ko: '보통 가족과 산책해요.' },
+          rules: [
+            { keys: ['上班', '工作', '忙', '加班'], reply: { en: '周末也上班吗？你一定很忙！你一般怎么放松？', read: 'zhōu mò yě shàng bān ma? nǐ yí dìng hěn máng! nǐ yì bān zěn me fàng sōng?', ko: '주말에도 일하세요? 바쁘시겠어요! 스트레스 풀려고 뭐 하세요?' } },
+            { keys: ['散步', '家人', '运动', '健身', '公园', '跑步', '骑车', '高尔夫'], reply: { en: '听起来很健康！你一般怎么放松？', read: 'tīng qǐ lái hěn jiàn kāng! nǐ yì bān zěn me fàng sōng?', ko: '건강에도 좋고 멋지네요! 스트레스 풀려고는 뭐 하세요?' } },
+            { keys: ['电影', '看书', '音乐', '做饭', '旅游', '电视', '电视剧', '视频', '书', '游戏'], reply: { en: '听起来很有意思！你一般怎么放松？', read: 'tīng qǐ lái hěn yǒu yì si! nǐ yì bān zěn me fàng sōng?', ko: '재미있겠네요! 스트레스 풀려고는 뭐 하세요?' } }
+          ],
+          fallback: { en: '听起来不错！周末你一般做什么？', read: 'tīng qǐ lái bú cuò! zhōu mò nǐ yì bān zuò shén me?', ko: '좋네요! 주말에는 보통 뭐 하세요?' }
+        },
+        {
+          hint: '‘~하는 걸 좋아해요’는 ‘我喜欢 + 동사’예요.',
+          goal: '我喜欢听音乐和散步。', goalRead: 'wǒ xǐ huan tīng yīn yuè hé sàn bù',
+          pronTip: '‘听’(팅)의 t는 숨을 내쉬는 ‘ㅌ’, ‘音乐’(인위에)의 yuè는 üe(위에)로 입술을 둥글게.',
+          suggestions: [
+            { en: '我喜欢听音乐和散步。', read: 'wǒ xǐ huan tīng yīn yuè hé sàn bù.', pron: '워 시환 팅 인위에 허 산부.', ko: '음악 듣기와 산책을 좋아해요.' },
+            { en: '我每天早上运动。', read: 'wǒ měi tiān zǎo shang yùn dòng.', pron: '워 메이티엔 자오샹 윈동.', ko: '매일 아침 운동해요.' },
+            { en: '我在家看视频。', read: 'wǒ zài jiā kàn shì pín.', pron: '워 자이 지아 칸 스핀.', ko: '집에서 유튜브를 봐요.' }
+          ],
+          learn: { en: '今天和你聊天很开心。', read: 'jīn tiān hé nǐ liáo tiān hěn kāi xīn', ko: '이야기 나눠서 정말 좋았어요.' },
+          rules: [
+            { keys: ['音乐', '散步', '运动', '视频', '看书', '做饭', '电视', '电视剧', '健身', '家人', '电影', '旅游', '咖啡', '茶'], reply: { en: '真好。今天和你聊天很开心。下次再见！', read: 'zhēn hǎo. jīn tiān hé nǐ liáo tiān hěn kāi xīn. xià cì zài jiàn!', ko: '정말 멋지네요. 오늘 이야기 나눠서 좋았어요. 다음에 또 봐요!' } }
+          ],
+          fallback: { en: '是吗？听起来很有意思。今天和你聊天很开心。下次再见！', read: 'shì ma? tīng qǐ lái hěn yǒu yì si. jīn tiān hé nǐ liáo tiān hěn kāi xīn. xià cì zài jiàn!', ko: '그래요? 재미있겠네요. 오늘 이야기 나눠서 좋았어요. 다음에 또 봐요!' }
+        }
+      ]
+    }
+  ];
+
+  /* ── 영어 스텝별 목표 문장 + 발음 포인트 (기존 영어 시나리오는 그대로 둔 채 붙인다) ── */
+  const EN_STEP_PRON = {
+    cafe_0: { goal: "I'd like an iced latte, please.", pronTip: "‘I'd like’는 ‘아이드 라익’으로 붙여 읽고, ‘latte’는 ‘라-테이’(앞 음절 강세). ‘please’의 s는 가볍게 ‘즈’." },
+    cafe_1: { goal: 'Iced, please.', pronTip: '‘iced’는 ‘아이스트’로 끝 자음을 짧게. ‘please’의 l은 혀끝을 윗잇몸에 붙여요.' },
+    cafe_2: { goal: 'Medium, please.', pronTip: '‘medium’은 ‘미-디엄’(첫 음절 강세). ‘please’의 p는 숨을 터뜨려 ‘프’.' },
+    cafe_3: { goal: "No, thank you. That's all.", pronTip: '‘thank’의 th는 혀끝을 윗니 사이에 살짝 물고 ‘생크’. ‘That\'s all’은 ‘댓츠 올’로 이어요.' },
+    cafe_4: { goal: 'By card, please.', pronTip: '‘card’의 r은 혀를 살짝 말고 끝 d는 약하게. ‘please’를 붙여 부드럽게.' },
+    airport_0: { goal: "Here's my passport.", pronTip: '‘Here\'s’는 ‘히어즈’로 이어지고, ‘passport’는 ‘패스포트’(첫 음절 강세).' },
+    airport_1: { goal: 'No, just a carry-on.', pronTip: '‘just a’는 ‘저스터’처럼 연음, ‘carry-on’은 ‘캐리온’으로 붙여 말해요.' },
+    airport_2: { goal: 'A window seat, please.', pronTip: '‘window’는 ‘윈도우’(첫 음절 강세), ‘seat’의 t는 끝에서 짧게 끊어요.' },
+    airport_3: { goal: 'Which gate is it?', pronTip: '‘Which gate’는 ‘위치 게이트’로 t를 살짝. 질문은 끝을 올려요.' },
+    hotel_0: { goal: 'I have a reservation under the name Jung.', pronTip: '‘reservation’은 ‘레저베이션’(베이에 강세), ‘under the’는 ‘언더더’로 이어요.' },
+    hotel_1: { goal: "Here's my passport.", pronTip: '‘Here\'s my’는 ‘히어즈 마이’. ‘passport’의 p는 숨을 터뜨리고 ‘패스포트’.' },
+    hotel_2: { goal: 'No, thank you.', pronTip: '‘No’는 입술을 둥글게 ‘노우’. ‘thank’의 th는 혀끝을 윗니 사이에.' },
+    hotel_3: { goal: 'Could I get the Wi-Fi password?', pronTip: '‘Could I’는 ‘쿠다이’로 연음, ‘password’는 ‘패스워드’(첫 음절 강세).' },
+    restaurant_0: { goal: 'Table for two, please.', pronTip: '‘Table’은 ‘테이블’, ‘for two’는 ‘포 투’로 또박또박. ‘please’의 l을 살려요.' },
+    restaurant_1: { goal: 'Just water, please.', pronTip: '‘water’는 ‘워러’에 가깝게 t를 부드럽게. ‘just’의 t는 짧게.' },
+    restaurant_2: { goal: "I'd like the grilled fish, please.", pronTip: '‘grilled’의 d는 약하게, ‘fish’의 sh는 ‘시’로 길게. ‘I\'d like the’는 붙여 읽어요.' },
+    restaurant_3: { goal: 'Could we have the bill, please?', pronTip: '‘Could we’는 ‘쿠드 위’, ‘bill’의 l은 혀끝을 윗잇몸에 붙여요.' },
+    smalltalk_0: { goal: "I'm doing well, thanks. How about you?", pronTip: '‘doing’은 ‘두잉’, ‘How about you’는 ‘하우어바웃츄’처럼 붙여 말해요.' },
+    smalltalk_1: { goal: 'Yes, I love winter.', pronTip: '‘love’의 v는 윗니로 아랫입술을 물고 목을 울려요. ‘winter’의 t는 약하게.' },
+    smalltalk_2: { goal: 'I usually go for a walk with my family.', pronTip: '‘usually’는 ‘유주얼리’(3음절). ‘walk’의 l은 소리 내지 않아요.' },
+    smalltalk_3: { goal: 'It was so nice talking with you.', pronTip: '‘talking with you’는 ‘토킹 위드 유’로 이어지고, ‘with’의 th는 혀끝으로.' }
+  };
+  SCENARIOS_EN.forEach(function (sc) {
+    sc.lang = 'en';
+    sc.steps.forEach(function (st, i) {
+      const p = EN_STEP_PRON[sc.id + '_' + i];
+      if (p) {
+        st.goal = p.goal;
+        st.goalRead = '';
+        st.pronTip = p.pronTip;
+      } else {
+        st.goal = st.learn ? st.learn.en : '';
+        st.goalRead = '';
+        st.pronTip = '';
+      }
+    });
+  });
+  SCENARIOS_JA.forEach(function (sc) { sc.lang = 'ja'; });
+  SCENARIOS_ZH.forEach(function (sc) { sc.lang = 'zh'; });
+
+  /* ── 언어 설정 ── */
+  const LANG_CFG = {
+    en: {
+      code: 'en', label: '영어', short: 'EN', htmlLang: 'en', rec: 'en-US', tts: 'en-US',
+      voiceLabel: '영어(미국) 음성',
+      placeholder: "영어로 입력 (예: I'd like a latte, please.)",
+      noVoice: '이 기기에 영어(en-US) 음성 팩이 없어요. 폰 설정에서 텍스트 음성 변환(영어)을 확인해 주세요.',
+      heroTitle: '영어, 전화 걸듯 말해 보세요',
+      heroSub: 'Sunny와 2분이면 끝나는 상황극 영어 통화',
+      aiSub: '영어로 편하게 말해 보세요. Sunny가 받아 주고, 문장도 바로 고쳐 줘요.'
+    },
+    ja: {
+      code: 'ja', label: '일본어', short: 'JA', htmlLang: 'ja', rec: 'ja-JP', tts: 'ja-JP',
+      voiceLabel: '일본어 음성',
+      placeholder: '日本語で入力（例：アイスラテをください）',
+      noVoice: '이 기기에 일본어(ja-JP) 음성 팩이 없어요. 폰 설정의 텍스트 음성 변환에서 일본어 음성을 추가해 주세요.',
+      heroTitle: '일본어, 전화 걸듯 말해 보세요',
+      heroSub: 'Sunny와 2분이면 끝나는 상황극 일본어 통화',
+      aiSub: '일본어로 편하게 말해 보세요. Sunny가 받아 주고, 문장도 바로 고쳐 줘요.'
+    },
+    zh: {
+      code: 'zh', label: '중국어', short: 'ZH', htmlLang: 'zh-CN', rec: 'zh-CN', tts: 'zh-CN',
+      voiceLabel: '중국어 음성',
+      placeholder: '用中文输入（例：我要一杯冰拿铁）',
+      noVoice: '이 기기에 중국어(zh-CN) 음성 팩이 없어요. 폰 설정의 텍스트 음성 변환에서 중국어 음성을 추가해 주세요.',
+      heroTitle: '중국어, 전화 걸듯 말해 보세요',
+      heroSub: 'Sunny와 2분이면 끝나는 상황극 중국어 통화',
+      aiSub: '중국어로 편하게 말해 보세요. Sunny가 받아 주고, 문장도 바로 고쳐 줘요.'
+    }
+  };
+  const SCENARIOS_BY_LANG = { en: SCENARIOS_EN, ja: SCENARIOS_JA, zh: SCENARIOS_ZH };
+  function scenariosFor(lang) { return SCENARIOS_BY_LANG[lang] || SCENARIOS_EN; }
+  function langCfg() { return LANG_CFG[prefs.lang] || LANG_CFG.en; }
+
+  const AI_OPENING = {
+    en: { en: "Hi! I'm Sunny. It's so nice to talk with you. What would you like to talk about today?", ko: '안녕하세요! 저는 써니예요. 만나서 반가워요. 오늘은 무슨 이야기를 해 볼까요?' },
+    ja: { en: 'こんにちは！私はサニーです。お話しできてうれしいです。今日は何について話しましょうか？', read: 'こんにちは！わたしは サニーです。おはなしできて うれしいです。きょうは なにについて はなしましょうか？', ko: '안녕하세요! 저는 써니예요. 만나서 반가워요. 오늘은 무슨 이야기를 해 볼까요?' },
+    zh: { en: '你好！我是Sunny。很高兴和你聊天。今天想聊些什么呢？', read: 'nǐ hǎo! wǒ shì Sunny. hěn gāo xìng hé nǐ liáo tiān. jīn tiān xiǎng liáo xiē shén me ne?', ko: '안녕하세요! 저는 써니예요. 만나서 반가워요. 오늘은 무슨 이야기를 해 볼까요?' }
+  };
+  const AI_STARTERS = {
+    en: [
+      { en: "I'd like to talk about my day.", ko: '오늘 하루 이야기를 하고 싶어요.' },
+      { en: 'Can we talk about food?', ko: '음식 이야기해도 될까요?' },
+      { en: 'I want to practice travel English.', ko: '여행 영어를 연습하고 싶어요.' }
+    ],
+    ja: [
+      { en: '今日の出来事について話したいです。', read: 'きょうの できごとについて はなしたいです。', pron: '쿄-노 데키고토니츠이테 하나시타이데스.', ko: '오늘 하루 이야기를 하고 싶어요.' },
+      { en: '食べ物の話をしてもいいですか？', read: 'たべものの はなしを しても いいですか？', pron: '타베모노노 하나시오 시테모 이-데스카?', ko: '음식 이야기해도 될까요?' },
+      { en: '旅行の日本語を練習したいです。', read: 'りょこうの にほんごを れんしゅうしたいです。', pron: '료코-노 니혼고오 렌슈-시타이데스.', ko: '여행 일본어를 연습하고 싶어요.' }
+    ],
+    zh: [
+      { en: '我想聊聊今天的事。', read: 'wǒ xiǎng liáo liáo jīn tiān de shì.', pron: '워 시앙 리아오 리아오 진티엔 더 스.', ko: '오늘 하루 이야기를 하고 싶어요.' },
+      { en: '我们可以聊聊吃的吗？', read: 'wǒ men kě yǐ liáo liáo chī de ma?', pron: '워먼 커이 리아오리아오 츠더 마?', ko: '음식 이야기해도 될까요?' },
+      { en: '我想练习旅行中文。', read: 'wǒ xiǎng liàn xí lǚ xíng zhōng wén.', pron: '워 시앙 리엔시 뤼싱 중원.', ko: '여행 중국어를 연습하고 싶어요.' }
+    ]
+  };
+
   /* ============================================================
-     Pure text helpers (used by the free roleplay engine)
+     읽기 → 한국어 발음 표기 자동 변환 (일본어 가나 / 중국어 병음)
+     + 발음 교정(인식 결과 비교)
      ============================================================ */
+  const KANA_MAP = {
+    'あ': '아', 'ぁ': '아', 'い': '이', 'ぃ': '이', 'う': '우', 'ぅ': '우', 'え': '에', 'ぇ': '에', 'お': '오', 'ぉ': '오',
+    'か': '카', 'き': '키', 'く': '쿠', 'け': '케', 'こ': '코',
+    'さ': '사', 'し': '시', 'す': '스', 'せ': '세', 'そ': '소',
+    'た': '타', 'ち': '치', 'つ': '츠', 'て': '테', 'と': '토',
+    'な': '나', 'に': '니', 'ぬ': '누', 'ね': '네', 'の': '노',
+    'は': '하', 'ひ': '히', 'ふ': '후', 'へ': '헤', 'ほ': '호',
+    'ま': '마', 'み': '미', 'む': '무', 'め': '메', 'も': '모',
+    'や': '야', 'ゆ': '유', 'よ': '요',
+    'ら': '라', 'り': '리', 'る': '루', 'れ': '레', 'ろ': '로',
+    'わ': '와', 'を': '오',
+    'が': '가', 'ぎ': '기', 'ぐ': '구', 'げ': '게', 'ご': '고',
+    'ざ': '자', 'じ': '지', 'ず': '즈', 'ぜ': '제', 'ぞ': '조',
+    'だ': '다', 'ぢ': '지', 'づ': '즈', 'で': '데', 'ど': '도',
+    'ば': '바', 'び': '비', 'ぶ': '부', 'べ': '베', 'ぼ': '보',
+    'ぱ': '파', 'ぴ': '피', 'ぷ': '푸', 'ぺ': '페', 'ぽ': '포',
+    'きゃ': '캬', 'きゅ': '큐', 'きょ': '쿄', 'しゃ': '샤', 'しゅ': '슈', 'しょ': '쇼',
+    'ちゃ': '챠', 'ちゅ': '츄', 'ちょ': '쵸', 'にゃ': '냐', 'にゅ': '뉴', 'にょ': '뇨',
+    'ひゃ': '햐', 'ひゅ': '휴', 'ひょ': '효', 'みゃ': '먀', 'みゅ': '뮤', 'みょ': '묘',
+    'りゃ': '랴', 'りゅ': '류', 'りょ': '료', 'ぎゃ': '갸', 'ぎゅ': '규', 'ぎょ': '교',
+    'じゃ': '쟈', 'じゅ': '쥬', 'じょ': '죠', 'びゃ': '뱌', 'びゅ': '뷰', 'びょ': '뵤',
+    'ぴゃ': '퍄', 'ぴゅ': '퓨', 'ぴょ': '표',
+    'ふぁ': '화', 'ふぃ': '휘', 'ふぇ': '훼', 'ふぉ': '훠', 'てぃ': '티', 'でぃ': '디',
+    'しぇ': '시에', 'じぇ': '지에', 'ちぇ': '체', 'うぃ': '위', 'うぇ': '웨', 'うぉ': '워', 'ゔ': '부'
+  };
+  const CHO_TO_JONG = [1, 1, 4, 7, 7, 8, 16, 17, 17, 19, 19, 21, 19, 19, 19, 1, 7, 17, 7];
+  const JONG_JAMO = { 1: 'ㄱ', 4: 'ㄴ', 7: 'ㄷ', 8: 'ㄹ', 16: 'ㅁ', 17: 'ㅂ', 19: 'ㅅ', 21: 'ㅇ', 23: 'ㅊ', 25: 'ㅌ' };
+  function kataToHira(s) {
+    return String(s || '').replace(/[\u30a1-\u30f6]/g, function (ch) { return String.fromCharCode(ch.charCodeAt(0) - 0x60); });
+  }
+  function attachJong(prev, jong) {
+    if (!prev) return JONG_JAMO[jong] || '';
+    const last = prev.charCodeAt(prev.length - 1);
+    if (last >= 0xAC00 && last <= 0xD7A3) {
+      const idx = last - 0xAC00;
+      if (idx % 28 === 0) return prev.slice(0, -1) + String.fromCharCode(last + jong);
+    }
+    return prev + (JONG_JAMO[jong] || '');
+  }
+  function nextKanaToken(s, i) {
+    if (i >= s.length) return '';
+    const t2 = s.substr(i, 2);
+    if (KANA_MAP[t2]) return t2;
+    return KANA_MAP[s[i]] ? s[i] : '';
+  }
+  function kanaToHangul(read) {
+    const s = kataToHira(String(read || ''));
+    let out = '';
+    let i = 0;
+    while (i < s.length) {
+      const ch = s[i];
+      if (ch === 'っ') {
+        const nxt = nextKanaToken(s, i + 1);
+        const h = nxt ? KANA_MAP[nxt] : '';
+        let jong = 7;
+        if (h) {
+          const code = h.charCodeAt(0);
+          if (code >= 0xAC00 && code <= 0xD7A3) jong = CHO_TO_JONG[Math.floor((code - 0xAC00) / 588)];
+        }
+        out = attachJong(out, jong);
+        i += 1;
+        continue;
+      }
+      if (ch === 'ん') { out = attachJong(out, 4); i += 1; continue; }
+      if (ch === 'ー') { out += '-'; i += 1; continue; }
+      const t2 = s.substr(i, 2);
+      if (KANA_MAP[t2]) { out += KANA_MAP[t2]; i += 2; continue; }
+      if (KANA_MAP[ch]) { out += KANA_MAP[ch]; i += 1; continue; }
+      out += ch; i += 1;
+    }
+    return out.replace(/콘니치하/g, '콘니치와').replace(/콘반하/g, '콘방와');
+  }
+
+  const PINYIN_FINALS = {
+    a: [[0, 0]], o: [[8, 0]], e: [[4, 0]], i: [[20, 0]], u: [[13, 0]], v: [[16, 0]],
+    ai: [[0, 0], [20, 0]], ei: [[5, 0], [20, 0]], ao: [[0, 0], [8, 0]], ou: [[8, 0], [13, 0]],
+    an: [[0, 4]], en: [[4, 4]], ang: [[0, 21]], eng: [[4, 21]], ong: [[8, 21]], er: [[4, 8]],
+    ia: [[20, 0], [0, 0]], ie: [[20, 0], [5, 0]], iao: [[20, 0], [0, 0], [8, 0]], iu: [[20, 0], [13, 0]],
+    ian: [[20, 0], [5, 4]], in: [[20, 4]], iang: [[20, 0], [0, 21]], ing: [[20, 21]], iong: [[20, 0], [8, 21]],
+    ua: [[9, 0]], uo: [[14, 0]], uai: [[9, 0], [20, 0]], ui: [[13, 0], [20, 0]],
+    uan: [[9, 4]], un: [[13, 4]], uang: [[9, 21]], ueng: [[13, 0], [4, 21]],
+    ve: [[15, 0]], van: [[16, 0], [5, 4]], vn: [[16, 4]]
+  };
+  const PINYIN_INIT = { b: 'ㅂ', p: 'ㅍ', m: 'ㅁ', f: 'ㅍ', d: 'ㄷ', t: 'ㅌ', n: 'ㄴ', l: 'ㄹ', g: 'ㄱ', k: 'ㅋ', h: 'ㅎ', j: 'ㅈ', q: 'ㅊ', x: 'ㅅ', zh: 'ㅈ', ch: 'ㅊ', sh: 'ㅅ', r: 'ㄹ', z: 'ㅈ', c: 'ㅊ', s: 'ㅅ' };
+  const CHO_JAMO = ['ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const CHO_INDEX = {};
+  CHO_JAMO.forEach(function (j, i) { CHO_INDEX[j] = i; });
+  const Y_MAP = { yi: '이', ya: '야', ye: '예', yao: '야오', you: '요우', yan: '옌', yin: '인', yang: '양', ying: '잉', yong: '용', yu: '위', yue: '위에', yuan: '위엔', yun: '윈', yo: '요' };
+  const W_MAP = { wu: '우', wa: '와', wo: '워', wai: '와이', wei: '웨이', wan: '완', wen: '원', wang: '왕', weng: '웡' };
+  function composeHangul(choJamo, v, b) {
+    const ci = (CHO_INDEX[choJamo] !== undefined) ? CHO_INDEX[choJamo] : 11;
+    return String.fromCharCode(0xAC00 + (ci * 21 + v) * 28 + (b || 0));
+  }
+  function stripTone(py) {
+    return String(py || '').replace(/[üǖǘǚǜ]/g, 'v').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function pinyinSyllableToHangul(tok) {
+    const base = stripTone(tok).replace(/[^a-z]/g, '');
+    if (!base) return tok;
+    if (Y_MAP[base]) return Y_MAP[base];
+    if (W_MAP[base]) return W_MAP[base];
+    let ini = '';
+    const initials = ['zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's'];
+    for (let i = 0; i < initials.length; i++) { if (base.indexOf(initials[i]) === 0) { ini = initials[i]; break; } }
+    let fin = base.slice(ini.length);
+    if ((ini === 'j' || ini === 'q' || ini === 'x') && fin.charAt(0) === 'u') fin = 'v' + fin.slice(1);
+    const parts = PINYIN_FINALS[fin];
+    if (!parts) return tok;
+    let out = '';
+    for (let i = 0; i < parts.length; i++) {
+      const cho = (i === 0 && ini) ? PINYIN_INIT[ini] : 'ㅇ';
+      out += composeHangul(cho, parts[i][0], parts[i][1]);
+    }
+    return out;
+  }
+  function pinyinToHangul(read) {
+    const pyClass = 'A-Za-zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜü';
+    const tokRe = new RegExp('^([^' + pyClass + ']*)([' + pyClass + ']+)(.*)$');
+    return String(read || '').split(/\s+/).map(function (tok) {
+      if (!tok) return '';
+      const m = tok.match(tokRe);
+      if (!m) return tok;
+      const core = m[2];
+      const hasTone = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(core);
+      const isPinyin = hasTone || (core.length <= 6 && PINYIN_FINALS[stripTone(core).replace(/^(zh|ch|sh|[bpmfdtnlgkhjqxrzcs])/, '')] !== undefined);
+      if (!isPinyin) return tok;
+      return m[1] + pinyinSyllableToHangul(core) + m[3];
+    }).join(' ').replace(/\s+/g, ' ').trim();
+  }
+  function autoPron(lang, read) {
+    if (lang === 'ja') return kanaToHangul(read);
+    if (lang === 'zh') return pinyinToHangul(read);
+    return '';
+  }
+
+  /* ---- 발음 교정: 인식된 글자 vs 목표 문장 ---- */
+  function pronWords(s) {
+    return String(s || '').toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9']+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  }
+  function pronChars(s) {
+    return Array.from(String(s || '').toLowerCase().replace(/\s+/g, '').replace(/[.,!?;:'"()\[\]{}~、。！？・…「」『』]/g, ''));
+  }
+  function cjkKeyChar(ch, lang) {
+    if (lang === 'ja') {
+      const code = ch.charCodeAt(0);
+      if (code >= 0x30A1 && code <= 0x30F6) return String.fromCharCode(code - 0x60);
+    }
+    return ch;
+  }
+  function lcsAlign(a, b) {
+    const n = a.length, m = b.length;
+    const dp = [];
+    for (let i = 0; i <= n; i++) dp.push(new Uint16Array(m + 1));
+    for (let i = n - 1; i >= 0; i--) {
+      for (let j = m - 1; j >= 0; j--) {
+        dp[i][j] = (a[i] === b[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+      }
+    }
+    const out = [];
+    let i = 0, j = 0;
+    while (i < n) {
+      if (j < m && a[i] === b[j]) { out.push({ t: a[i], ok: true }); i++; j++; }
+      else if (j < m && dp[i][j + 1] >= dp[i + 1][j]) { j++; }
+      else { out.push({ t: a[i], ok: false }); i++; }
+    }
+    return out;
+  }
+  function assessPronunciation(goal, heard, lang, conf) {
+    const res = { score: 0, tokens: [], missed: [], conf: null, lowConf: false };
+    res.conf = (typeof conf === 'number' && isFinite(conf) && conf > 0) ? Math.min(1, conf) : null;
+    res.lowConf = res.conf !== null && res.conf < 0.6;
+    if (lang === 'en') {
+      const g = pronWords(goal);
+      const h = pronWords(heard);
+      const al = lcsAlign(g, h);
+      res.tokens = al;
+      res.missed = al.filter(function (x) { return !x.ok; }).map(function (x) { return x.t; });
+      res.score = g.length ? Math.round(res.missed.length ? (g.length - res.missed.length) / g.length * 100 : 100) : 0;
+    } else {
+      const gRaw = pronChars(goal);
+      const hRaw = pronChars(heard);
+      const g = gRaw.map(function (c) { return cjkKeyChar(c, lang); });
+      const h = hRaw.map(function (c) { return cjkKeyChar(c, lang); });
+      const al = lcsAlign(g, h);
+      res.tokens = al.map(function (x, i) { return { t: gRaw[i], ok: x.ok }; });
+      res.missed = res.tokens.filter(function (x) { return !x.ok; }).map(function (x) { return x.t; });
+      res.score = res.tokens.length ? Math.round((res.tokens.length - res.missed.length) / res.tokens.length * 100) : 0;
+    }
+    return res;
+  }
+  function enWordTip(w) {
+    const s = String(w || '').toLowerCase();
+    if (/th/.test(s)) return 'th는 혀끝을 윗니 사이에 살짝 물고 바람을 내보내요.';
+    if (/r/.test(s) && /l/.test(s)) return 'r은 혀를 말고, l은 혀끝을 윗잇몸에 붙여요.';
+    if (/ph/.test(s)) return 'ph는 f처럼 윗니로 아랫입술을 살짝 물고 소리 내요.';
+    if (/f/.test(s)) return 'f는 윗니로 아랫입술을 살짝 물고 바람을 내요.';
+    if (/v/.test(s)) return 'v는 윗니로 아랫입술을 물고 목을 울려요.';
+    if (/r/.test(s)) return 'r은 혀끝을 입천장 가까이 말아 올려요.';
+    if (/l/.test(s)) return 'l은 혀끝을 윗잇몸에 붙이고 울려요.';
+    if (/w/.test(s)) return 'w는 입술을 둥글게 오므려 시작해요.';
+    if (/ing$/.test(s)) return '-ing는 ‘잉’으로 받침 ㅇ을 살려요.';
+    if (/ed$/.test(s)) return '-ed는 /t/·/d/·/ɪd/ 중 하나로 짧게 끝나요.';
+    return '한 음절씩 끊어 천천히 따라 해 보세요.';
+  }
+  function jaCharTip(ch) {
+    if (ch === 'っ') return '작은 っ는 잠깐 멈추는 촉음이에요. 앞뒤 글자 사이에 짧게 쉬어요.';
+    if (ch === 'ー') return 'ー는 앞 소리를 한 박 더 길게 끄는 장음이에요.';
+    if (ch === 'ん') return 'ん은 받침 ㄴ처럼 코로 가볍게 울려요.';
+    if (/[がぎぐげござじずぜぞだぢづでどばびぶべぼ]/.test(ch)) return '탁음은 목을 울려요(が=가 · ざ=자 · だ=다 · ば=바).';
+    if (/[ぱぴぷぺぽ]/.test(ch)) return '반탁음 ぱ행은 입술을 팍 터뜨려 ‘파·피·푸·페·포’로 내요.';
+    if (ch === 'は') return '조사 は는 ‘와’로 읽어요.';
+    if (ch === 'へ') return '조사 へ는 ‘에’로 읽어요.';
+    if (ch === 'を') return 'を는 ‘오’로 읽어요.';
+    if (/[ゃゅょ]/.test(ch)) return '작은 ゃ·ゅ·ょ는 앞 글자와 합쳐 한 박으로 읽어요.';
+    return '한 글자씩 천천히 따라 해 보세요.';
+  }
+  const TONE_MARK = {
+    'ā': '1', 'á': '2', 'ǎ': '3', 'à': '4', 'ē': '1', 'é': '2', 'ě': '3', 'è': '4',
+    'ī': '1', 'í': '2', 'ǐ': '3', 'ì': '4', 'ō': '1', 'ó': '2', 'ǒ': '3', 'ò': '4',
+    'ū': '1', 'ú': '2', 'ǔ': '3', 'ù': '4', 'ǖ': '1', 'ǘ': '2', 'ǚ': '3', 'ǜ': '4'
+  };
+  const TONE_DESC = { '1': '1성 — 높고 평평하게 길게', '2': '2성 — 중간에서 위로 올려요', '3': '3성 — 낮게 깔았다가 올려요', '4': '4성 — 높은 데서 힘있게 떨어뜨려요', '0': '경성 — 가볍고 짧게' };
+  function toneOf(py) {
+    const s = String(py || '');
+    for (let i = 0; i < s.length; i++) if (TONE_MARK[s[i]]) return TONE_MARK[s[i]];
+    return '0';
+  }
+  function zhConsTip(py) {
+    const s = stripTone(py);
+    if (/^(zh|ch|sh)/.test(s)) return '권설음 — 혀를 살짝 말아 발음해요.';
+    if (/^r/.test(s)) return 'r은 권설음에 가까운 ‘ㄹ’이에요.';
+    if (/^[jqx]/.test(s)) return 'j·q·x는 혀 앞쪽에서 숨을 내는 소리예요.';
+    if (/^[zcs]/.test(s)) return 'z·c·s는 혀끝을 앞니 뒤에 대고 발음해요.';
+    return '';
+  }
   function normalizeText(s) {
-    return String(s || '').toLowerCase()
+    return kataToHira(String(s || '').toLowerCase())
       .replace(/[\u2018\u2019`\u00b4]/g, "'")
-      .replace(/[.,!?;:"()\[\]{}\u2013\u2014]/g, ' ')
+      .replace(/[.,!?;:"()\[\]{}\u2013\u2014、。！？・…「」『』]/g, ' ')
       .replace(/\s+/g, ' ')
       .trim();
   }
@@ -1781,6 +2927,11 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
   function keyMatches(norm, key) {
     const k = normalizeText(key);
     if (!k) return false;
+    if (/[^\x00-\x7f]/.test(k)) {
+      const loose = norm.replace(/\s+/g, '');
+      const kl = k.replace(/\s+/g, '');
+      return !!kl && loose.indexOf(kl) !== -1;
+    }
     try {
       const re = new RegExp('(?:^|[^a-z])' + escapeRe(k) + "(?:s|es|ed|d|ing)?(?=$|[^a-z'])");
       if (re.test(norm)) return true;
@@ -1792,7 +2943,16 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     can: 1, could: 1, would: 1, get: 1, have: 1, like: 1, id: 1, "i'd": 1, here: 1, are: 1, do: 1, for: 1, at: 1, of: 1, and: 1,
     am: 1, be: 1, this: 1, that: 1, we: 1, us: 1, one: 1, very: 1, much: 1, yes: 1, yeah: 1, sure: 1, well: 1, just: 1
   };
-  function suggestionScore(suggestion, text) {
+  function suggestionScore(suggestion, text, lang) {
+    if (lang && lang !== 'en') {
+      const a = pronChars(suggestion);
+      if (!a.length) return 0;
+      const hb = {};
+      pronChars(text).forEach(function (c) { hb[c] = 1; });
+      let hit = 0;
+      a.forEach(function (c) { if (hb[c]) hit++; });
+      return hit / a.length;
+    }
     const st = normalizeText(suggestion).split(' ').filter(function (w) { return w && !SUG_STOP[w]; });
     if (!st.length) return 0;
     const ut = {};
@@ -1818,9 +2978,16 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     { re: /\bmore better\b/i, tip: "'more better'가 아니라 'better'예요." },
     { re: /\bvery like\b/i, tip: "'very like' 대신 'really like' 또는 'love'를 써요." }
   ];
-  function getCorrectionTip(text) {
+  function getCorrectionTip(text, lang) {
     const t = String(text || '').trim();
     if (!t) return null;
+    const code = lang || prefs.lang || 'en';
+    const label = (LANG_CFG[code] || LANG_CFG.en).label;
+    if (code !== 'en') {
+      if (/[가-힣]/.test(t) && !/[a-zA-Z\u3040-\u30ff\u4e00-\u9fff]/.test(t)) return label + '로 말해 보세요! 아래 추천 문장을 그대로 따라 해도 좋아요.';
+      if (/[가-힣]/.test(t)) return '한국어 대신 ' + label + '로 말해 보세요. 아래 추천 문장을 참고해요.';
+      return null;
+    }
     if (/[가-힣]/.test(t) && !/[a-zA-Z]/.test(t)) return "영어로 말해 보세요! 아래 추천 문장을 그대로 따라 해도 좋아요.";
     if (/[가-힣]/.test(t)) return '한국어 대신 영어로 말해 보세요. 아래 추천 문장을 참고해요.';
     for (let i = 0; i < CORRECTION_RULES.length; i++) {
@@ -1830,7 +2997,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     if (t.split(/\s+/).length === 1 && t.length <= 14) return '한 단어로도 통했어요! 문장으로 말하는 연습을 하면 더 좋아요.';
     return null;
   }
-  function evaluateStep(step, text) {
+  function evaluateStep(step, text, lang) {
     const norm = normalizeText(text);
     for (let i = 0; i < step.rules.length; i++) {
       const rule = step.rules[i];
@@ -1854,8 +3021,11 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     settingsBtn: $('#settingsBtn'),
     modeRow: $('#modeRow'),
     modeValue: $('#modeValue'),
+    heroTitle: $('#heroTitle'),
     heroSub1: $('#heroSub1'),
     heroSub2: $('#heroSub2'),
+    langRow: $('#langRow'),
+    aiCardSub: $('#aiCardSub'),
     scSection: $('#scSection'),
     scTitle: $('#scTitle'),
     scNote: $('#scNote'),
@@ -1873,6 +3043,8 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     callStatus: $('#callStatus'),
     subtitleBox: $('#subtitleBox'),
     subEn: $('#subEn'),
+    subRead: $('#subRead'),
+    subPron: $('#subPron'),
     subKo: $('#subKo'),
     subKoBar: $('#subKoBar'),
     subKoBtn: $('#subKoBtn'),
@@ -1880,7 +3052,17 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     subOffHint: $('#subOffHint'),
     tipBox: $('#tipBox'),
     tipText: $('#tipText'),
+    pronBox: $('#pronBox'),
+    pronScore: $('#pronScore'),
+    pronGoal: $('#pronGoal'),
+    pronLowConf: $('#pronLowConf'),
+    pronTips: $('#pronTips'),
+    pronSlowBtn: $('#pronSlowBtn'),
+    pronRetryBtn: $('#pronRetryBtn'),
     hintsBox: $('#hintsBox'),
+    hintGoal: $('#hintGoal'),
+    hintGoalText: $('#hintGoalText'),
+    hintGoalTip: $('#hintGoalTip'),
     hintNote: $('#hintNote'),
     hintList: $('#hintList'),
     noticeBox: $('#noticeBox'),
@@ -1919,6 +3101,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 
     settingsModal: $('#settingsModal'),
     setCloseBtn: $('#setCloseBtn'),
+    setLang: $('#setLang'),
     setMode: $('#setMode'),
     keyInput: $('#keyInput'),
     keySaveBtn: $('#keySaveBtn'),
@@ -1945,15 +3128,18 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     subs: lsGet(STORE.subs) !== '0',
     alwaysShowKo: lsGet(STORE.alwaysShowKo) === '1',
     talk: lsGet(STORE.talk) === 'ptt' ? 'ptt' : 'auto',
-    theme: ['light', 'dark', 'system'].indexOf(lsGet(STORE.theme)) !== -1 ? lsGet(STORE.theme) : 'system'
+    theme: ['light', 'dark', 'system'].indexOf(lsGet(STORE.theme)) !== -1 ? lsGet(STORE.theme) : 'system',
+    lang: ['en', 'ja', 'zh'].indexOf(lsGet(STORE.lang)) !== -1 ? lsGet(STORE.lang) : 'en'
   };
   if (!prefs.key.trim() && prefs.mode === 'ai') { prefs.mode = 'free'; }
-  if (!SCENARIOS.some(function (s) { return s.id === prefs.scenario; })) prefs.scenario = 'cafe';
+  if (!SCENARIOS_EN.some(function (s) { return s.id === prefs.scenario; })) prefs.scenario = 'cafe';
 
   function isAiMode() { return prefs.mode === 'ai' && !!prefs.key.trim(); }
+  function getScenarios() { return scenariosFor(prefs.lang); }
   function getScenario(id) {
-    for (let i = 0; i < SCENARIOS.length; i++) if (SCENARIOS[i].id === id) return SCENARIOS[i];
-    return SCENARIOS[0];
+    const list = getScenarios();
+    for (let i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[0];
   }
 
   /* ============================================================
@@ -1988,11 +3174,16 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     startedAt: 0,
     abortToken: 0,
     speakSeq: 0,
-    subBase: { en: '', ko: '' },
+    subBase: { en: '', ko: '', read: '', pron: '' },
     subUser: '',
     subInterim: '',
     showKoThisTurn: false,
     lastBot: null,
+    inputSource: null,
+    lastConf: null,
+    recConf: { sum: 0, len: 0 },
+    pron: null,
+    noVoiceWarned: false,
     demoBtn: null,
     demoUtter: null,
     utter: null,
@@ -2088,8 +3279,9 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     try { if (el.callStage) el.callStage.scrollTop = 0; } catch (e) {}
   }
   function readyStatus() {
+    const cfg = langCfg();
     if (prefs.talk === 'ptt') return '마이크 버튼을 누르고 있는 동안 말해 보세요';
-    if (!SR) return '아래 입력창에 영어로 입력해 보세요';
+    if (!SR) return '아래 입력창에 ' + cfg.label + '로 입력해 보세요';
     if (!rt.micOn) return '마이크가 꺼져 있어요. 켜거나 아래에 입력해 보세요';
     return '이제 말해 보세요';
   }
@@ -2099,40 +3291,65 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
      ============================================================ */
   let voices = [];
   let chosenVoice = null;
-  function scoreVoice(v) {
+  let chosenLang = null;
+  function voiceRe(code) {
+    return code === 'ja' ? /^ja([-_]|$)/i : (code === 'zh' ? /^zh([-_]|$)/i : /^en([-_]|$)/i);
+  }
+  function voicesForLang(code) {
+    const re = voiceRe(code);
+    let pool = voices.filter(function (v) { return re.test(String(v.lang || '')); });
+    if (code === 'zh') {
+      const cn = pool.filter(function (v) { return /^zh[-_]CN/i.test(String(v.lang || '')); });
+      if (cn.length) pool = cn;
+    }
+    if (code === 'ja') {
+      const jp = pool.filter(function (v) { return /^ja[-_]JP/i.test(String(v.lang || '')); });
+      if (jp.length) pool = jp;
+    }
+    return pool;
+  }
+  function scoreVoice(v, code) {
     const n = String(v.name || '').toLowerCase();
     const l = String(v.lang || '');
     let s = 0;
-    if (/^en[-_]us/i.test(l)) s += 30;
-    else if (/^en[-_]gb/i.test(l)) s += 8;
-    else if (/^en/i.test(l)) s += 4;
+    if (code === 'en') {
+      if (/^en[-_]us/i.test(l)) s += 30;
+      else if (/^en[-_]gb/i.test(l)) s += 8;
+      else if (/^en/i.test(l)) s += 4;
+      if (n.indexOf('samantha') !== -1) s += 20;
+      if (/aria|jenny|guy|emma|ava|andrew|brian|ana/.test(n)) s += 16;
+      if (/zira|david|mark|hazel|susan/.test(n)) s += 10;
+    } else if (code === 'ja') {
+      if (/^ja[-_]jp/i.test(l)) s += 26;
+      if (/kyoko|oma|hatsune|ayumi|haruka|sayaka|nanami|keita/.test(n)) s += 14;
+    } else if (code === 'zh') {
+      if (/^zh[-_]cn/i.test(l)) s += 26;
+      if (/xiaoxiao|xiaoyi|yunxi|yunyang|tingting|huihui|yaoyao|kangkang|yunye/.test(n)) s += 14;
+    }
     if (n.indexOf('google') !== -1) s += 26;
     if (n.indexOf('natural') !== -1) s += 24;
-    if (n.indexOf('samantha') !== -1) s += 20;
-    if (/aria|jenny|guy|emma|ava|andrew|brian|ana/.test(n)) s += 16;
-    if (/zira|david|mark|hazel|susan/.test(n)) s += 10;
     if (n.indexOf('online') !== -1) s += 5;
     if (v.localService) s += 6;
     if (/female|woman/.test(n)) s += 1;
     if (n.indexOf('espeak') !== -1 || n.indexOf('compact') !== -1) s -= 12;
     return s;
   }
-  function pickVoice() {
+  function pickVoice(code) {
+    const lang = code || prefs.lang;
     if (!synth) return null;
     try { if (!voices.length) voices = synth.getVoices() || []; } catch (e) {}
-    if (!voices.length) return chosenVoice;
-    const en = voices.filter(function (v) { return /^en([-_]|$)/i.test(String(v.lang || '')); });
-    const us = en.filter(function (v) { return /^en[-_]us/i.test(String(v.lang || '')); });
-    const pool = (us.length ? us : en).slice(0);
-    if (!pool.length) { chosenVoice = null; return null; }
-    pool.sort(function (a, b) { return scoreVoice(b) - scoreVoice(a); });
+    if (!voices.length) return (chosenLang === lang) ? chosenVoice : null;
+    const pool = voicesForLang(lang).slice(0);
+    if (!pool.length) { if (chosenLang === lang) chosenVoice = null; return null; }
+    pool.sort(function (a, b) { return scoreVoice(b, lang) - scoreVoice(a, lang); });
     chosenVoice = pool[0];
+    chosenLang = lang;
     return chosenVoice;
   }
   function loadVoices() {
     if (!synth) return;
     try { voices = synth.getVoices() || []; } catch (e) { voices = []; }
-    pickVoice();
+    pickVoice(prefs.lang);
   }
   if (synth) {
     loadVoices();
@@ -2164,19 +3381,29 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     $$('.char-robot').forEach(function (robot) { robot.style.removeProperty('--talk-amp'); });
   }
   function estimateSpeakMs(text) {
-    const words = String(text || '').trim().split(/\s+/).filter(Boolean).length || 1;
+    const cfg = langCfg();
     const rate = SPEEDS[prefs.speed].rate;
+    if (cfg.code !== 'en') {
+      const chars = String(text || '').replace(/\s+/g, '').length || 1;
+      const ms = (chars / (5.2 * rate)) * 1000 + 1000;
+      return Math.max(1400, Math.min(ms, 24000));
+    }
+    const words = String(text || '').trim().split(/\s+/).filter(Boolean).length || 1;
     const ms = (words / (2.7 * rate)) * 1000 + 900;
     return Math.max(1400, Math.min(ms, 20000));
   }
-  function speak(text, ko, keepKo) {
+  function speak(text, ko, keepKo, extra) {
     const mySeq = ++rt.speakSeq;
     const myToken = rt.abortToken;
+    const cfg = langCfg();
+    const ex = extra || {};
+    const read = ex.read || '';
+    const pron = ex.pron || (read ? autoPron(cfg.code, read) : '');
     if (!keepKo) rt.showKoThisTurn = false;
-    rt.subBase = { en: text, ko: ko || '' };
+    rt.subBase = { en: text, ko: ko || '', read: read, pron: pron };
     rt.subUser = '';
     rt.subInterim = '';
-    rt.lastBot = { en: text, ko: ko || '' };
+    rt.lastBot = { en: text, ko: ko || '', read: read, pron: pron };
     renderSubtitle();
     setChar('speaking', 'Sunny가 말하는 중…');
     stageTop();
@@ -2202,9 +3429,13 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       wd = setTimeout(function () { done('ok'); }, est + 3500);
       try {
         const u = new SpeechSynthesisUtterance(text);
-        u.lang = 'en-US';
-        const v = chosenVoice || pickVoice();
+        u.lang = cfg.tts;
+        const v = (chosenLang === cfg.code && chosenVoice) ? chosenVoice : pickVoice(cfg.code);
         if (v) u.voice = v;
+        else if (voices.length && rt.noVoiceWarnedLang !== cfg.code) {
+          rt.noVoiceWarnedLang = cfg.code;
+          toast(cfg.noVoice);
+        }
         u.rate = SPEEDS[prefs.speed].rate;
         u.pitch = 1.04;
         u.volume = 1;
@@ -2212,7 +3443,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
         u.onerror = function (ev) {
           const errCode = (ev && ev.error) ? ev.error : 'unknown';
           if (errCode !== 'canceled' && errCode !== 'interrupted') {
-            toast('음성 출력 오류(' + errCode + '): 폰 미디어 볼륨과 영어(미국) 음성을 확인해 주세요');
+            toast('음성 출력 오류(' + errCode + '): 폰 미디어 볼륨과 ' + cfg.voiceLabel + '을 확인해 주세요');
           }
           done('ok');
         };
@@ -2226,6 +3457,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
   }
   function speakDemo(text, btn) {
     if (!synth || !HAS_UTTER) { toast('이 브라우저는 읽어주기를 지원하지 않아요'); return; }
+    const cfg = langCfg();
     const wasPlaying = rt.demoBtn === btn && btn.classList.contains('is-playing');
     try { synth.cancel(); } catch (e) {}
     try { if (synth.paused) synth.resume(); } catch (e) {}
@@ -2235,9 +3467,13 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     rt.demoBtn = btn;
     btn.classList.add('is-playing');
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
-    const v = chosenVoice || pickVoice();
+    u.lang = cfg.tts;
+    const v = (chosenLang === cfg.code && chosenVoice) ? chosenVoice : pickVoice(cfg.code);
     if (v) u.voice = v;
+    else if (voices.length && rt.noVoiceWarnedLang !== cfg.code) {
+      rt.noVoiceWarnedLang = cfg.code;
+      toast(cfg.noVoice);
+    }
     u.rate = SPEEDS[prefs.speed].rate;
     u.pitch = 1.04;
     const clear = function () {
@@ -2248,7 +3484,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     u.onerror = function (ev) {
       const errCode = (ev && ev.error) ? ev.error : 'unknown';
       if (errCode !== 'canceled' && errCode !== 'interrupted') {
-        toast('음성 출력 오류(' + errCode + '): 폰 미디어 볼륨과 영어(미국) 음성을 확인해 주세요');
+        toast('음성 출력 오류(' + errCode + '): 폰 미디어 볼륨과 ' + cfg.voiceLabel + '을 확인해 주세요');
       }
       clear();
     };
@@ -2284,6 +3520,8 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       el.subEn.classList.add('is-interim');
       el.subEn.classList.remove('is-user');
       el.subEn.hidden = false;
+      el.subRead.hidden = true; el.subRead.textContent = '';
+      el.subPron.hidden = true; el.subPron.textContent = '';
       el.subKo.hidden = true; el.subKo.textContent = '';
       el.subOffHint.hidden = true;
       syncSubKoBar();
@@ -2294,6 +3532,8 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       el.subEn.classList.remove('is-interim');
       el.subEn.classList.add('is-user');
       el.subEn.hidden = false;
+      el.subRead.hidden = true; el.subRead.textContent = '';
+      el.subPron.hidden = true; el.subPron.textContent = '';
       el.subKo.hidden = true; el.subKo.textContent = '';
       el.subOffHint.hidden = true;
       syncSubKoBar();
@@ -2303,16 +3543,162 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     if (prefs.subs) {
       el.subEn.textContent = rt.subBase.en || '';
       el.subEn.hidden = !rt.subBase.en;
+      const showRead = !!rt.subBase.read;
+      el.subRead.textContent = (showRead ? rt.subBase.read : '');
+      el.subRead.hidden = !showRead;
+      const showPron = !!rt.subBase.pron;
+      el.subPron.textContent = (showPron ? ('발음 · ' + rt.subBase.pron) : '');
+      el.subPron.hidden = !showPron;
       const showKo = !!rt.subBase.ko && (prefs.alwaysShowKo || rt.showKoThisTurn);
       el.subKo.textContent = rt.subBase.ko || '';
       el.subKo.hidden = !showKo;
       el.subOffHint.hidden = true;
     } else {
       el.subEn.textContent = ''; el.subEn.hidden = true;
+      el.subRead.hidden = true; el.subRead.textContent = '';
+      el.subPron.hidden = true; el.subPron.textContent = '';
       el.subKo.textContent = ''; el.subKo.hidden = true;
       el.subOffHint.hidden = false;
     }
     syncSubKoBar();
+  }
+
+  /* ============================================================
+     Pronunciation coaching UI (recognized text vs goal sentence)
+     ============================================================ */
+  function hidePronCard() {
+    if (el.pronBox) el.pronBox.hidden = true;
+    rt.pron = null;
+  }
+  function addPronTip(head, text) {
+    const p = document.createElement('p');
+    p.className = 'pron-tip';
+    if (head) {
+      const b = document.createElement('b');
+      b.textContent = head + ' · ';
+      p.appendChild(b);
+    }
+    p.appendChild(document.createTextNode(text || ''));
+    el.pronTips.appendChild(p);
+  }
+  function showPronAssessment(goal, heard, lang, conf, pronTip, goalRead) {
+    if (!el.pronBox) return;
+    const a = assessPronunciation(goal, heard, lang, conf);
+    rt.pron = { mode: 'free', goal: goal, lang: lang, pronTip: pronTip || '', goalRead: goalRead || '' };
+    el.pronScore.hidden = false;
+    el.pronScore.className = 'pron-score ' + (a.score >= 80 ? 'great' : (a.score >= 60 ? '' : 'fix'));
+    el.pronScore.textContent = '일치율 ' + a.score + '%';
+    el.pronGoal.hidden = false;
+    el.pronGoal.innerHTML = '';
+    a.tokens.forEach(function (tk, i) {
+      const sp = document.createElement('span');
+      sp.className = tk.ok ? 'pg-ok' : 'pg-miss';
+      sp.textContent = tk.t;
+      if (lang === 'zh') {
+        const pys = String(goalRead || '').trim().split(/\s+/);
+        if (pys[i]) sp.title = pys[i];
+      }
+      el.pronGoal.appendChild(sp);
+      if (lang === 'en' && i < a.tokens.length - 1) el.pronGoal.appendChild(document.createTextNode(' '));
+    });
+    if (a.lowConf) {
+      el.pronLowConf.hidden = false;
+      el.pronLowConf.textContent = '인식 신뢰도가 낮게 나왔어요(' + Math.round(a.conf * 100) + '%). 주변 소음이나 또렷하지 않은 발음 때문일 수 있어요.';
+    } else {
+      el.pronLowConf.hidden = true;
+      el.pronLowConf.textContent = '';
+    }
+    el.pronTips.innerHTML = '';
+    if (a.missed.length === 0) {
+      addPronTip('모든 부분 일치', '목표 문장의 모든 부분이 잘 들렸어요! 이 속도와 또렷함을 유지해 보세요.');
+    } else if (lang === 'en') {
+      const seen = {};
+      a.missed.slice(0, 3).forEach(function (w) {
+        if (seen[w]) return; seen[w] = 1;
+        addPronTip('‘' + w + '’', enWordTip(w));
+      });
+    } else if (lang === 'ja') {
+      const seen = {};
+      a.missed.slice(0, 3).forEach(function (c) {
+        if (seen[c]) return; seen[c] = 1;
+        addPronTip('‘' + c + '’', jaCharTip(c));
+      });
+    } else if (lang === 'zh') {
+      const pys = String(goalRead || '').trim().split(/\s+/);
+      const allChars = pronChars(goal);
+      const alignedPys = (pys.length === allChars.length) ? pys : [];
+      const seen = {};
+      let shown = 0;
+      a.tokens.forEach(function (tk, i) {
+        if (tk.ok || shown >= 3) return;
+        if (seen[tk.t]) return; seen[tk.t] = 1; shown++;
+        if (alignedPys[i]) {
+          const py = alignedPys[i];
+          const cons = zhConsTip(py);
+          addPronTip('‘' + tk.t + '’ (' + py + ')', TONE_DESC[toneOf(py)] + (cons ? ' · ' + cons : ''));
+        } else {
+          addPronTip('‘' + tk.t + '’', '성조를 또렷하게 살려 천천히 따라 해 보세요.');
+        }
+      });
+      if (!shown) addPronTip('성조', '성조를 또렷하게 살려 천천히 따라 해 보세요.');
+    }
+    if (pronTip) addPronTip('발음 포인트', pronTip);
+    el.pronSlowBtn.hidden = false;
+    el.pronRetryBtn.hidden = false;
+    el.pronBox.hidden = false;
+  }
+  function showPronAiComment(comment, conf) {
+    if (!el.pronBox || !comment) return;
+    rt.pron = { mode: 'ai', goal: '', lang: langCfg().code, pronTip: '', goalRead: '' };
+    el.pronScore.hidden = true;
+    el.pronScore.textContent = '';
+    el.pronGoal.hidden = true;
+    el.pronGoal.innerHTML = '';
+    if (typeof conf === 'number' && conf > 0 && conf < 0.6) {
+      el.pronLowConf.hidden = false;
+      el.pronLowConf.textContent = '인식 신뢰도가 낮게 나왔어요(' + Math.round(conf * 100) + '%). 주변 소음 때문일 수 있어요.';
+    } else {
+      el.pronLowConf.hidden = true;
+      el.pronLowConf.textContent = '';
+    }
+    el.pronTips.innerHTML = '';
+    addPronTip('AI 발음 코멘트', comment);
+    el.pronSlowBtn.hidden = true;
+    el.pronRetryBtn.hidden = true;
+    el.pronBox.hidden = false;
+  }
+  function speakGoalSlow() {
+    if (!rt.pron || !rt.pron.goal) return;
+    const cfg = langCfg();
+    if (!synth || !HAS_UTTER) { toast('이 브라우저는 읽어주기를 지원하지 않아요'); return; }
+    try { synth.cancel(); } catch (e) {}
+    try { if (synth.paused) synth.resume(); } catch (e) {}
+    const u = new SpeechSynthesisUtterance(rt.pron.goal);
+    u.lang = cfg.tts;
+    const v = (chosenLang === cfg.code && chosenVoice) ? chosenVoice : pickVoice(cfg.code);
+    if (v) u.voice = v;
+    else if (voices.length && rt.noVoiceWarnedLang !== cfg.code) {
+      rt.noVoiceWarnedLang = cfg.code;
+      toast(cfg.noVoice);
+    }
+    u.rate = 0.75;
+    u.pitch = 1.04;
+    rt.utter = u;
+    u.onerror = function (ev) {
+      const errCode = (ev && ev.error) ? ev.error : 'unknown';
+      if (errCode !== 'canceled' && errCode !== 'interrupted') {
+        toast('음성 출력 오류(' + errCode + '): 폰 미디어 볼륨과 ' + cfg.voiceLabel + '을 확인해 주세요');
+      }
+    };
+    try { synth.speak(u); } catch (e) { toast('음성 출력이 막혔어요. 폰 미디어 볼륨과 브라우저 설정을 확인해 주세요'); }
+  }
+  function onPronRetry() {
+    if (!rt.inCall) return;
+    if (!rt.pron || rt.pron.mode !== 'free' || !rt.pron.goal) return;
+    if (rt.busy) { toast('Sunny가 말을 마치면 다시 말해 볼 수 있어요'); return; }
+    clearTimeout(rt.listenTimer);
+    if (rt.rec) stopRec();
+    startRec('pron');
   }
   function showTip(text) {
     if (!text) { hideTip(); return; }
@@ -2323,15 +3709,22 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
   function showHints(list, note) {
     const items = Array.isArray(list) ? list : [];
     el.hintList.innerHTML = '';
+    if (el.hintGoal) { el.hintGoal.hidden = true; el.hintGoalText.textContent = ''; el.hintGoalTip.textContent = ''; }
     if (!items.length) { el.hintsBox.hidden = true; return; }
+    const cfg = langCfg();
     items.forEach(function (it) {
       const chip = document.createElement('div');
       chip.className = 'hint-chip';
       const en = document.createElement('span');
-      en.className = 'hint-en'; en.lang = 'en'; en.textContent = it.en || '';
+      en.className = 'hint-en'; en.lang = cfg.htmlLang; en.textContent = it.en || '';
+      chip.appendChild(en);
+      if (it.read) {
+        const rd = document.createElement('span');
+        rd.className = 'hint-read'; rd.textContent = it.read + (it.pron ? (' · ' + it.pron) : '');
+        chip.appendChild(rd);
+      }
       const ko = document.createElement('span');
       ko.className = 'hint-ko'; ko.textContent = it.ko || '';
-      chip.appendChild(en);
       if (it.ko) chip.appendChild(ko);
       el.hintList.appendChild(chip);
     });
@@ -2339,6 +3732,20 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     el.hintNote.hidden = !note;
     el.hintsBox.hidden = false;
     el.hintList.scrollLeft = 0;
+  }
+  function showGoalHint(goal, goalRead, pronTip) {
+    if (!el.hintGoal) return;
+    if (!goal) { el.hintGoal.hidden = true; return; }
+    const cfg = langCfg();
+    el.hintGoalText.textContent = goal;
+    el.hintGoalText.lang = cfg.htmlLang;
+    let tip = '';
+    if (goalRead) tip = goalRead + '  ·  ' + (autoPron(cfg.code, goalRead) || '');
+    if (pronTip) tip = tip ? (tip + '  —  ' + pronTip) : pronTip;
+    el.hintGoalTip.textContent = tip;
+    el.hintGoalTip.hidden = !tip;
+    el.hintGoal.hidden = false;
+    el.hintsBox.hidden = false;
   }
   function showNotice(text) {
     el.noticeBox.textContent = text;
@@ -2362,10 +3769,16 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     const who = document.createElement('span');
     who.className = 'tr-who';
     who.textContent = turn.role === 'me' ? '나' : 'Sunny';
+    const cfg = LANG_CFG[turn.lang] || langCfg();
     const en = document.createElement('p');
-    en.className = 'tr-en'; en.lang = 'en'; en.textContent = turn.en || '';
+    en.className = 'tr-en'; en.lang = cfg.htmlLang; en.textContent = turn.en || '';
     item.appendChild(who);
     item.appendChild(en);
+    if (turn.read) {
+      const rd = document.createElement('p');
+      rd.className = 'tr-ko'; rd.textContent = turn.read + (turn.pron ? (' · ' + turn.pron) : '');
+      item.appendChild(rd);
+    }
     if (turn.ko) {
       const ko = document.createElement('p');
       ko.className = 'tr-ko'; ko.textContent = turn.ko;
@@ -2373,9 +3786,10 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     }
     return item;
   }
-  function addTranscript(role, en, ko) {
-    if (rt.session) rt.session.turns.push({ role: role, en: en, ko: ko || '' });
-    el.trList.appendChild(transcriptItem({ role: role, en: en, ko: ko }));
+  function addTranscript(role, en, ko, read, lang) {
+    const turn = { role: role, en: en, ko: ko || '', read: read || '', lang: lang || prefs.lang };
+    if (rt.session) rt.session.turns.push(turn);
+    el.trList.appendChild(transcriptItem(turn));
     el.trCount.textContent = el.trList.children.length + '개';
     el.trList.scrollTop = el.trList.scrollHeight;
   }
@@ -2396,7 +3810,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 
   function buildScenarioGrid() {
     el.scGrid.innerHTML = '';
-    SCENARIOS.forEach(function (sc) {
+    getScenarios().forEach(function (sc) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'sc-card';
@@ -2420,8 +3834,9 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 
   function renderHome() {
     const ai = isAiMode();
+    const cfg = langCfg();
     el.modeValue.textContent = ai ? 'AI 자유 대화 모드 · 내 Gemini 키' : '무료 상황극 모드 · API 키 필요 없음';
-    if (el.heroSub1) el.heroSub1.textContent = ai ? 'Sunny와 어떤 주제든 자유롭게 영어 수다' : 'Sunny와 2분이면 끝나는 상황극 영어 통화';
+    if (el.heroSub1) el.heroSub1.textContent = ai ? ('Sunny와 어떤 주제든 자유롭게 ' + cfg.label + ' 수다') : cfg.heroSub;
     if (el.heroSub2) el.heroSub2.textContent = ai ? '내 Gemini 키 사용 · 문장 바로 교정' : '무료 · API 키 없이 바로 돼요';
     el.scTitle.textContent = ai ? '어떤 이야기를 해 볼까요?' : '어떤 상황으로 연습할까요?';
     el.scNote.textContent = ai ? '자유 대화' : '5가지 상황';
@@ -2464,7 +3879,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     rt.abortToken++;
     rt.speakSeq++;
     rt.session = {
-      startedAt: Date.now(), mode: ai ? 'ai' : 'free',
+      startedAt: Date.now(), mode: ai ? 'ai' : 'free', lang: prefs.lang,
       scenarioId: sc ? sc.id : null, title: sc ? sc.title : 'AI 자유 대화',
       turns: [], learns: [], corrections: [], userCount: 0, completed: false
     };
@@ -2475,14 +3890,19 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     rt.micOn = true;
     rt.pttDown = false;
     rt.autoRetries = 0;
+    rt.noVoiceWarned = false;
     rt.rec = null; rt.recMode = null; rt.recFinal = ''; rt.recInterim = ''; rt.recErr = null;
+    rt.recConf = { sum: 0, len: 0 };
     clearTimeout(rt.listenTimer);
     clearTimeout(rt.pttTail);
-    rt.subBase = { en: '', ko: '' };
+    rt.subBase = { en: '', ko: '', read: '', pron: '' };
     rt.subUser = '';
     rt.subInterim = '';
     rt.showKoThisTurn = false;
     rt.lastBot = null;
+    rt.inputSource = null;
+    rt.lastConf = null;
+    hidePronCard();
 
     clearPreview();
     if (synth) { try { synth.cancel(); } catch (e) {} }
@@ -2505,23 +3925,24 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     requestWakeLock();
 
     const token = rt.abortToken;
+    const cfg = langCfg();
     (async function () {
       setChar('thinking', '연결 중…');
       await sleep(ai ? 520 : 680);
       if (!rt.inCall || token !== rt.abortToken) return;
-      const opening = ai ? AI_OPENING : sc.opening;
+      const opening = ai ? AI_OPENING[cfg.code] : sc.opening;
       rt.busy = true;
       rt.expecting = false;
-      const res = await speak(opening.en, opening.ko);
+      const res = await speak(opening.en, opening.ko, false, opening);
       if (!rt.inCall || token !== rt.abortToken || res === 'cancelled') return;
-      addTranscript('bot', opening.en, opening.ko);
+      addTranscript('bot', opening.en, opening.ko, opening.read || '');
       rt.busy = false;
       rt.expecting = true;
       setChar('idle', readyStatus());
-      if (ai) showHints(AI_STARTERS, '아무 주제나 영어로 말해 보세요. 한국어로 써도 돼요.');
+      if (ai) showHints(AI_STARTERS[cfg.code] || AI_STARTERS.en, '아무 주제나 ' + cfg.label + '로 말해 보세요. 한국어로 써도 돼요.');
       else setStepHints(rt.step);
       if (!SR) noteNoSR();
-      else if (isFileProtocol()) showNotice('파일로 열면 마이크가 막힐 수 있어요. 안 되면 아래 입력창에 영어로 입력해 보세요. (HTTPS 주소에서 열면 마이크가 가장 안정적이에요)');
+      else if (isFileProtocol()) showNotice('파일로 열면 마이크가 막힐 수 있어요. 안 되면 아래 입력창에 ' + cfg.label + '로 입력해 보세요. (HTTPS 주소에서 열면 마이크가 가장 안정적이에요)');
       listenIfReady();
     })();
   }
@@ -2549,6 +3970,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     const step = sc.steps[i];
     if (!step) { showHints([]); return; }
     showHints(step.suggestions || [], step.hint || '');
+    showGoalHint(step.goal || '', step.goalRead || '', step.pronTip || '');
   }
 
   function listenIfReady() {
@@ -2562,7 +3984,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     }, 200);
   }
 
-  function submitUserText(raw, source) {
+  function submitUserText(raw, source, confidence) {
     if (!rt.inCall || rt.busy || !rt.expecting) return;
     const text = String(raw || '').replace(/\s+/g, ' ').trim();
     if (!text) return;
@@ -2573,7 +3995,9 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     rt.showKoThisTurn = false;
     rt.subUser = text;
     rt.subInterim = '';
-    hideTip(); hideNotice(); showHints([]);
+    rt.inputSource = source || 'text';
+    rt.lastConf = (typeof confidence === 'number' && isFinite(confidence) && confidence > 0) ? Math.min(1, confidence) : null;
+    hideTip(); hideNotice(); showHints([]); hidePronCard();
     addTranscript('me', text, '');
     renderSubtitle();
     setChar('thinking', '생각 중…');
@@ -2588,12 +4012,16 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     const sc = getScenario(rt.session.scenarioId);
     const step = sc.steps[rt.step];
     if (!step) { endCall(false); return; }
-    const ev = evaluateStep(step, text);
+    const cfg = langCfg();
+    const ev = evaluateStep(step, text, cfg.code);
     const reply = ev.matched ? ev.rule.reply : step.fallback;
     const stay = ev.stay;
-    const tip = getCorrectionTip(text);
+    const tip = getCorrectionTip(text, cfg.code);
     let sugBest = 0;
-    (step.suggestions || []).forEach(function (s) { sugBest = Math.max(sugBest, suggestionScore(s.en, text)); });
+    (step.suggestions || []).forEach(function (s) { sugBest = Math.max(sugBest, suggestionScore(s.en, text, cfg.code)); });
+    if (rt.inputSource === 'voice' && step.goal) {
+      showPronAssessment(step.goal, text, cfg.code, rt.lastConf, step.pronTip || '', step.goalRead || '');
+    }
 
     await sleep(700 + Math.random() * 220);
     if (!rt.inCall || token !== rt.abortToken) return;
@@ -2603,9 +4031,9 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       if (!rt.inCall || token !== rt.abortToken) return;
     }
     if (tip) { showTip(tip); rt.session.corrections.push(tip); }
-    const res = await speak(reply.en, reply.ko);
+    const res = await speak(reply.en, reply.ko, false, reply);
     if (!rt.inCall || token !== rt.abortToken || res === 'cancelled') return;
-    addTranscript('bot', reply.en, reply.ko);
+    addTranscript('bot', reply.en, reply.ko, reply.read || '');
 
     if (stay) {
       rt.busy = false;
@@ -2615,7 +4043,11 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       listenIfReady();
       return;
     }
-    if (step.learn) rt.session.learns.push({ en: step.learn.en, ko: step.learn.ko });
+    if (step.learn) rt.session.learns.push({
+      en: step.learn.en, ko: step.learn.ko,
+      read: step.learn.read || '',
+      pron: step.learn.read ? (step.learn.pron || autoPron(cfg.code, step.learn.read)) : ''
+    });
     rt.step++;
     if (rt.step >= sc.steps.length) {
       rt.session.completed = true;
@@ -2639,27 +4071,39 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
      AI free talk (optional, user's own Gemini API key)
      ============================================================ */
   const SYS_PROMPT = [
-    'You are "Sunny", a warm, cheerful English speaking partner for a Korean adult learner (intermediate-beginner, around 50 years old).',
-    'Always reply in simple, natural conversational English: 1 to 2 short sentences (max 22 words), easy vocabulary, then one simple follow-up question.',
-    "Gently correct the learner's English: if the user's message has a grammar or word-choice mistake or sounds unnatural, write a short Korean explanation that includes the corrected English sentence in \"correction\" (for example: \"'I want a coffee'보다 'I'd like a coffee, please.'가 자연스러워요.\") and put only the corrected English sentence in \"corrected\".",
+    'You are "Sunny", a warm, cheerful {LANG} speaking partner for a Korean adult learner (intermediate-beginner, around 50 years old).',
+    'Always reply in simple, natural conversational {LANG} (polite everyday style): 1 to 2 short sentences (max 22 words), easy vocabulary, then one simple follow-up question.',
+    "Gently correct the learner's {LANG}: if the user's message has a grammar or word-choice mistake or sounds unnatural, write a short Korean explanation that includes the corrected {LANG} sentence in \"correction\" (for example: \"'I want a coffee'보다 'I'd like a coffee, please.'가 자연스러워요.\") and put only the corrected {LANG} sentence in \"corrected\".",
     "If the user's sentence is correct and natural, leave \"correction\" and \"corrected\" as empty strings and put a short Korean praise such as \"완벽해요!\" or \"좋아요!\" in \"praise\".",
-    'If the user writes in Korean, gently encourage them in "correction" to try it in English and give the English sentence they could say. Still reply naturally in English.',
+    'If the user writes in Korean, gently encourage them in "correction" to try it in {LANG} and give the {LANG} sentence they could say. Still reply naturally in {LANG}.',
     '"ko" must be a natural Korean translation of "reply".',
-    '"hints" must contain 2 short, simple English sentences the learner could say next, each with its Korean meaning in "ko".',
+    '{READ_RULE}',
+    '"hints" must contain 2 short, simple {LANG} sentences the learner could say next, each with its Korean meaning in "ko" (and "read"/"pron" when the language needs them).',
+    'Also add "pronunciation": a short Korean pronunciation-coaching comment (1-2 sentences) about what the learner just said, judged from the speech-recognition transcript — e.g. unclear or missing sounds, stress, Japanese long vowels(ー)/small っ/voiced sounds, Chinese tones(1-4성/경성) and retroflex zh·ch·sh or aspirated q·t·k·p. Mention the specific word that sounded off. If the learner typed instead of speaking (no speech recognition), leave "pronunciation" as an empty string.',
     'Stay friendly and encouraging, avoid sensitive topics, and output JSON only.'
   ].join(' ');
+  function buildSysPrompt(code) {
+    const langName = code === 'ja' ? 'Japanese (polite です・ます form)' : (code === 'zh' ? 'Simplified Chinese (Mandarin)' : 'English');
+    const readRule = code === 'ja'
+      ? '"read" must be the whole reply written in hiragana (write particles は→わ, へ→え as pronounced), and "pron" a Korean-script pronunciation guide (e.g. 코니치와).'
+      : (code === 'zh' ? '"read" must be Pinyin with tone marks, one syllable per Chinese character separated by spaces, and "pron" an approximate Korean-script pronunciation guide.' : 'For English, leave "read" and "pron" as empty strings.');
+    return SYS_PROMPT.replace(/\{LANG\}/g, langName).replace(/\{READ_RULE\}/g, readRule);
+  }
   const AI_SCHEMA = {
     type: 'OBJECT',
     properties: {
-      reply: { type: 'STRING', description: 'English reply: 1-2 short sentences ending with one simple question' },
+      reply: { type: 'STRING', description: 'Reply in the selected language: 1-2 short sentences ending with one simple question' },
+      read: { type: 'STRING', description: 'Japanese: reply in hiragana. Chinese: Pinyin with tone marks, one syllable per character. English: empty string.' },
+      pron: { type: 'STRING', description: 'Approximate Korean-script pronunciation guide of reply (Japanese/Chinese), or empty string for English' },
       ko: { type: 'STRING', description: 'Korean translation of reply' },
       praise: { type: 'STRING', description: 'Short Korean praise, or empty string' },
-      correction: { type: 'STRING', description: 'Short Korean correction note including the corrected English sentence, or empty string' },
-      corrected: { type: 'STRING', description: 'Corrected English sentence only, or empty string' },
+      correction: { type: 'STRING', description: 'Short Korean correction note including the corrected sentence, or empty string' },
+      corrected: { type: 'STRING', description: 'Corrected sentence only, or empty string' },
+      pronunciation: { type: 'STRING', description: 'Short Korean pronunciation coaching comment based on the speech-recognition transcript, or empty string if typed' },
       hints: {
         type: 'ARRAY',
-        description: 'Two suggested English replies the learner could say next',
-        items: { type: 'OBJECT', properties: { en: { type: 'STRING' }, ko: { type: 'STRING' } }, required: ['en', 'ko'] }
+        description: 'Two suggested replies the learner could say next',
+        items: { type: 'OBJECT', properties: { en: { type: 'STRING' }, read: { type: 'STRING' }, pron: { type: 'STRING' }, ko: { type: 'STRING' } }, required: ['en', 'ko'] }
       }
     },
     required: ['reply', 'ko']
@@ -2684,11 +4128,14 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
   async function callGemini(userText) {
     const key = (prefs.key || '').trim();
     if (!key) throw new ApiError('nokey');
-    const contents = rt.aiHistory.concat([{ role: 'user', text: userText }]).map(function (h) {
+    const confNote = (rt.inputSource === 'voice' && rt.lastConf !== null)
+      ? ('\n[음성 인식 신뢰도: ' + Math.round(rt.lastConf * 100) + '% — 발음이 또렷하지 않았을 수 있어요]')
+      : '';
+    const contents = rt.aiHistory.concat([{ role: 'user', text: userText + confNote }]).map(function (h) {
       return { role: h.role === 'model' ? 'model' : 'user', parts: [{ text: h.text }] };
     });
     const body = {
-      systemInstruction: { parts: [{ text: SYS_PROMPT }] },
+      systemInstruction: { parts: [{ text: buildSysPrompt(langCfg().code) }] },
       contents: contents,
       generationConfig: {
         temperature: 0.85,
@@ -2758,6 +4205,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 
   async function handleAI(text) {
     const token = rt.abortToken;
+    const cfg = langCfg();
     const started = Date.now();
     try {
       const res = await callGemini(text);
@@ -2767,6 +4215,9 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       const corr = String(res.correction || '').trim();
       const corrected = String(res.corrected || '').trim();
       const praise = String(res.praise || '').trim();
+      const pronComment = String(res.pronunciation || '').trim();
+      if (pronComment) showPronAiComment(pronComment, rt.lastConf);
+      else if (rt.inputSource === 'voice') hidePronCard();
       if (corr) { showTip(corr); rt.session.corrections.push(corr); }
       if (corrected) rt.session.learns.push({ en: corrected, ko: '고쳐서 말한 문장' });
       if (praise && !corr) {
@@ -2776,13 +4227,15 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       }
       const reply = String(res.reply || '').trim();
       const ko = String(res.ko || '').trim();
-      const sp = await speak(reply, ko);
+      const read = String(res.read || '').trim();
+      const pron = String(res.pron || '').trim();
+      const sp = await speak(reply, ko, false, { read: read, pron: pron });
       if (!rt.inCall || token !== rt.abortToken || sp === 'cancelled') return;
-      addTranscript('bot', reply, ko);
+      addTranscript('bot', reply, ko, read);
       let hints = [];
       if (Array.isArray(res.hints)) {
         hints = res.hints.filter(function (h) { return h && h.en; }).slice(0, 3).map(function (h) {
-          return { en: String(h.en), ko: String(h.ko || '') };
+          return { en: String(h.en), ko: String(h.ko || ''), read: String(h.read || ''), pron: String(h.pron || '') };
         });
       }
       hints.forEach(function (h) { rt.session.learns.push(h); });
@@ -2797,11 +4250,14 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       showNotice(aiErrorMessage(err));
       rt.expecting = true;
       rt.busy = true;
-      const line = 'Hmm, I had a little trouble. Could you say that again?';
-      const lineKo = '앗, 잠시 문제가 생겼어요. 다시 한번 말해 줄래요?';
-      const sp = await speak(line, lineKo);
+      const errLine = {
+        en: { en: 'Hmm, I had a little trouble. Could you say that again?', ko: '앗, 잠시 문제가 생겼어요. 다시 한번 말해 줄래요?' },
+        ja: { en: 'えっと、少しうまく聞こえませんでした。もう一度言っていただけますか？', read: 'えっと、すこし うまく きこえませんでした。もういちど いって いただけますか？', ko: '앗, 잠시 문제가 생겼어요. 다시 한번 말해 줄래요?' },
+        zh: { en: '嗯，我刚才没听清。可以再说一遍吗？', read: 'èn, wǒ gāng cái méi tīng qīng. kě yǐ zài shuō yī biàn ma?', ko: '앗, 잠시 문제가 생겼어요. 다시 한번 말해 줄래요?' }
+      }[cfg.code] || { en: 'Hmm, I had a little trouble. Could you say that again?', ko: '앗, 잠시 문제가 생겼어요. 다시 한번 말해 줄래요?' };
+      const sp = await speak(errLine.en, errLine.ko, false, errLine);
       if (!rt.inCall || token !== rt.abortToken || sp === 'cancelled') return;
-      addTranscript('bot', line, lineKo);
+      addTranscript('bot', errLine.en, errLine.ko, errLine.read || '');
       rt.busy = false;
       rt.expecting = true;
       setChar('idle', '다시 말해 보세요');
@@ -2859,6 +4315,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     clearTimeout(rt.pttTail); rt.pttTail = null;
     stopRec();
     stopSpeakLoop();
+    hidePronCard();
     if (synth) { try { synth.cancel(); } catch (e) {} }
     if (rt.timerId) { clearInterval(rt.timerId); rt.timerId = null; }
     el.replayBtn.classList.remove('is-playing');
@@ -2873,7 +4330,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     }
     const seen = {}; const learns = [];
     sess.learns.forEach(function (l) {
-      if (l && l.en && !seen[l.en]) { seen[l.en] = 1; learns.push({ en: l.en, ko: l.ko || '' }); }
+      if (l && l.en && !seen[l.en]) { seen[l.en] = 1; learns.push({ en: l.en, ko: l.ko || '', read: l.read || '', pron: l.pron || '' }); }
     });
     const seenC = {}; const corr = [];
     sess.corrections.forEach(function (c) {
@@ -2882,6 +4339,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     const summary = {
       date: new Date().toISOString(),
       mode: sess.mode,
+      lang: sess.lang || 'en',
       scenarioId: sess.scenarioId,
       title: sess.title,
       durationSec: dur,
@@ -2900,11 +4358,13 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     if (rt.demoBtn) { rt.demoBtn.classList.remove('is-playing'); rt.demoBtn = null; }
     rt.summary = summary;
     const ai = summary.mode === 'ai';
+    const sLang = LANG_CFG[summary.lang] ? summary.lang : 'en';
+    const sCfg = LANG_CFG[sLang];
     showScreen('summary');
     el.sumTitle.textContent = summary.completed ? '통화 완료! 정말 잘했어요' : '오늘 연습 여기까지!';
     const d = new Date(summary.date);
     const dateStr = isNaN(d.getTime()) ? '' : ((d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + fmtClock(d));
-    el.sumSub.textContent = [ai ? 'AI 자유 대화 · Gemini' : ((summary.title || '상황극') + ' · 무료 상황극'), dateStr].filter(Boolean).join(' · ');
+    el.sumSub.textContent = [sCfg.label, ai ? 'AI 자유 대화 · Gemini' : ((summary.title || '상황극') + ' · 무료 상황극'), dateStr].filter(Boolean).join(' · ');
     el.statTurns.textContent = String(summary.userCount || 0);
     el.statTime.textContent = fmtDur(summary.durationSec || 0);
     el.statTips.textContent = String((summary.corrections || []).length);
@@ -2933,9 +4393,13 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
         btn.appendChild(icSvg);
         btn.addEventListener('click', function () { speakDemo(it.en, btn); });
         const tx = document.createElement('div'); tx.className = 'learn-text';
-        const en = document.createElement('p'); en.className = 'learn-en'; en.lang = 'en'; en.textContent = it.en;
-        const ko = document.createElement('p'); ko.className = 'learn-ko'; ko.textContent = it.ko || '';
+        const en = document.createElement('p'); en.className = 'learn-en'; en.lang = sCfg.htmlLang; en.textContent = it.en;
         tx.appendChild(en);
+        if (it.read) {
+          const rd = document.createElement('p'); rd.className = 'learn-ko'; rd.textContent = it.read + (it.pron ? (' · ' + it.pron) : '');
+          tx.appendChild(rd);
+        }
+        const ko = document.createElement('p'); ko.className = 'learn-ko'; ko.textContent = it.ko || '';
         if (it.ko) tx.appendChild(ko);
         li.appendChild(btn); li.appendChild(tx);
         el.sumLearns.appendChild(li);
@@ -2987,16 +4451,19 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
      Speech recognition
      ============================================================ */
   function noteNoSR() {
-    showNotice('이 브라우저에서는 음성 인식을 쓸 수 없어요(안드로이드·PC 크롬을 추천해요). 아래 입력창에 영어로 입력하면 똑같이 대화를 연습할 수 있어요.');
+    const cfg = langCfg();
+    showNotice('이 브라우저에서는 음성 인식을 쓸 수 없어요(안드로이드·PC 크롬을 추천해요). 아래 입력창에 ' + cfg.label + '로 입력하면 똑같이 대화를 연습할 수 있어요.');
   }
 
   function startRec(mode) {
-    if (!rt.inCall || rt.rec || rt.busy || !rt.expecting) return;
+    if (!rt.inCall || rt.rec || rt.busy) return;
+    if (mode !== 'pron' && !rt.expecting) return;
     if (mode === 'auto' && (!rt.micOn || prefs.talk !== 'auto')) return;
     if (!SR) { noteNoSR(); updateMicUI(); return; }
+    const cfg = langCfg();
     let r;
     try { r = new SR(); } catch (e) { noteNoSR(); return; }
-    r.lang = 'en-US';
+    r.lang = cfg.rec;
     r.continuous = false;
     r.interimResults = true;
     r.maxAlternatives = 1;
@@ -3005,6 +4472,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     rt.recFinal = '';
     rt.recInterim = '';
     rt.recErr = null;
+    rt.recConf = { sum: 0, len: 0 };
     const myToken = rt.abortToken;
 
     r.onstart = function () {
@@ -3012,7 +4480,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       rt.recStartedAt = Date.now();
       updateMicUI();
       stageTop();
-      setChar('listening', mode === 'ptt' ? '듣고 있어요 — 손을 떼면 끝나요' : '듣고 있어요. 영어로 말해 보세요');
+      setChar('listening', mode === 'ptt' ? cfg.listenPtt : (mode === 'pron' ? '따라 말해 보세요 — 목표 문장을 다시 들어요' : cfg.listen));
     };
     r.onspeechstart = function () {
       if (rt.rec !== r) return;
@@ -3026,7 +4494,11 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
         for (let i = ev.resultIndex; i < ev.results.length; i++) {
           const res = ev.results[i];
           const txt = (res[0] && res[0].transcript) || '';
-          if (res.isFinal) finalText += txt; else interim += txt;
+          if (res.isFinal) {
+            finalText += txt;
+            const cf = (res[0] && typeof res[0].confidence === 'number') ? res[0].confidence : 0;
+            if (cf > 0 && txt) { rt.recConf.sum += cf * txt.length; rt.recConf.len += txt.length; }
+          } else interim += txt;
         }
       } catch (e) {}
       if (finalText) rt.recFinal += finalText;
@@ -3048,12 +4520,23 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       const interim = rt.recInterim || '';
       const text = ((rt.recFinal || '') || (err === 'no-speech' ? '' : interim) || '').trim();
       const m = rt.recMode;
+      const conf = rt.recConf.len ? (rt.recConf.sum / rt.recConf.len) : null;
       cleanupRec();
       rt.subInterim = '';
       renderSubtitle();
       if (!rt.inCall || myToken !== rt.abortToken) return;
       updateMicUI();
-      if (text) { submitUserText(text, 'voice'); return; }
+      if (m === 'pron') {
+        const pr = rt.pron;
+        if (text && pr && pr.mode === 'free') {
+          showPronAssessment(pr.goal, text, pr.lang || cfg.code, conf, pr.pronTip, pr.goalRead);
+        } else if (!text) {
+          setStatus('잘 안 들렸어요. 다시 말해 보기를 한 번 더 눌러 주세요');
+        }
+        if (rt.expecting && !rt.busy) { setChar('idle', readyStatus()); listenIfReady(); }
+        return;
+      }
+      if (text) { submitUserText(text, 'voice', conf); return; }
       handleRecNoText(err, m);
     };
     try {
@@ -3086,6 +4569,11 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     if (err === 'network') { handleRecBlocking('network'); return; }
     if (err === 'language-not-supported' || err === 'bad-grammar') { handleRecBlocking('unsupported'); return; }
     // no-speech / aborted / unknown
+    if (mode === 'pron') {
+      if (rt.expecting && !rt.busy) { setChar('idle', readyStatus()); listenIfReady(); }
+      updateMicUI();
+      return;
+    }
     if (mode === 'ptt') {
       if (rt.pttDown) setStatus('아직 잘 못 들었어요. 다시 눌러서 말해 보세요');
       setChar('idle', rt.pttDown ? '아직 잘 못 들었어요. 다시 눌러서 말해 보세요' : '마이크를 누르고 말해 보세요');
@@ -3111,6 +4599,7 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     renderSubtitle();
     rt.micOn = false;
     rt.autoRetries = 0;
+    const cfg = langCfg();
     if (kind === 'denied') {
       setChar('idle', '마이크를 쓸 수 없어요');
       showNotice(isFileProtocol()
@@ -3124,10 +4613,10 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
       showNotice('음성 인식은 인터넷 연결이 필요해요. 연결을 확인한 뒤 마이크 버튼을 다시 눌러 주세요. 입력창은 그대로 쓸 수 있어요.');
     } else if (kind === 'unsupported') {
       setChar('idle', '음성 인식을 쓸 수 없어요');
-      showNotice('이 환경의 음성 인식이 영어(en-US)를 지원하지 않아요. 아래 입력창에 영어로 입력해 주세요.');
+      showNotice('이 환경의 음성 인식이 ' + cfg.label + '(' + cfg.rec + ')를 지원하지 않아요. 아래 입력창에 ' + cfg.label + '로 입력해 주세요.');
     } else {
       setChar('idle', '마이크를 시작하지 못했어요');
-      showNotice('마이크를 시작하지 못했어요. 아래 입력창에 영어로 입력해 주세요.');
+      showNotice('마이크를 시작하지 못했어요. 아래 입력창에 ' + cfg.label + '로 입력해 주세요.');
     }
     updateMicUI();
   }
@@ -3176,7 +4665,8 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
         renderSubtitle();
         if (!rt.inCall) return;
         updateMicUI();
-        if (t) submitUserText(t, 'voice'); else handleRecNoText('aborted', 'ptt');
+        const pttConf = rt.recConf && rt.recConf.len ? (rt.recConf.sum / rt.recConf.len) : null;
+        if (t) submitUserText(t, 'voice', pttConf); else handleRecNoText('aborted', 'ptt');
       }
     }, 1300);
   }
@@ -3255,8 +4745,36 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 
   function applyPrefs() {
     applyTheme();
+    applyLangUI();
     updateToolUI();
     renderSubtitle();
+  }
+  function applyLangUI() {
+    const cfg = langCfg();
+    if (el.heroTitle) el.heroTitle.textContent = cfg.heroTitle;
+    if (el.textInput) {
+      el.textInput.placeholder = cfg.placeholder;
+      el.textInput.lang = cfg.htmlLang;
+    }
+    if (el.aiCardSub) el.aiCardSub.textContent = cfg.aiSub;
+    $$('#langRow .lang-pill').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lang === prefs.lang)); });
+    $$('#setLang .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lang === prefs.lang)); });
+  }
+  function setLangPref(v) {
+    if (!LANG_CFG[v]) return;
+    if (rt.inCall) { toast('통화 중에는 언어를 바꿀 수 없어요. 통화를 끝내고 바꿔 주세요'); renderSettings(); return; }
+    if (v === prefs.lang) return;
+    prefs.lang = v;
+    lsSet(STORE.lang, v);
+    if (synth) { try { synth.cancel(); } catch (e) {} }
+    chosenVoice = null;
+    chosenLang = null;
+    loadVoices();
+    applyPrefs();
+    buildScenarioGrid();
+    renderSettings();
+    renderHome();
+    toast(LANG_CFG[v].label + '로 바꿨어요');
   }
 
   function cycleSpeed() {
@@ -3346,6 +4864,8 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
   }
 
   function renderSettings() {
+    $$('#setLang .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lang === prefs.lang)); });
+    $$('#langRow .lang-pill').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.lang === prefs.lang)); });
     $$('#setMode .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.mode === prefs.mode)); });
     $$('#setSpeed .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.speed === prefs.speed)); });
     $$('#setTalk .seg-opt').forEach(function (b) { b.setAttribute('aria-checked', String(b.dataset.talk === prefs.talk)); });
@@ -3439,6 +4959,20 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
     el.settingsBtn.addEventListener('click', openSettings);
     el.modeRow.addEventListener('click', openSettings);
     el.startBtn.addEventListener('click', startCall);
+    if (el.langRow) {
+      el.langRow.addEventListener('click', function (e) {
+        const b = e.target.closest('.lang-pill'); if (!b) return;
+        setLangPref(b.dataset.lang);
+      });
+    }
+    if (el.setLang) {
+      el.setLang.addEventListener('click', function (e) {
+        const b = e.target.closest('.seg-opt'); if (!b) return;
+        setLangPref(b.dataset.lang);
+      });
+    }
+    if (el.pronSlowBtn) el.pronSlowBtn.addEventListener('click', speakGoalSlow);
+    if (el.pronRetryBtn) el.pronRetryBtn.addEventListener('click', onPronRetry);
     el.lastSummaryBtn.addEventListener('click', function () {
       if (rt.lastSummary) showSummary(rt.lastSummary);
     });
@@ -3594,12 +5128,21 @@ details[open] > summary .chevs { transform: rotate(225deg) translate(-1px, -1px)
 
   // Expose a tiny test surface (pure logic only; harmless in production)
   window.__ecb = {
-    SCENARIOS: SCENARIOS,
+    SCENARIOS: SCENARIOS_EN,
+    SCENARIOS_BY_LANG: SCENARIOS_BY_LANG,
+    LANG_CFG: LANG_CFG,
     evaluateStep: evaluateStep,
     getCorrectionTip: getCorrectionTip,
     suggestionScore: suggestionScore,
     normalizeText: normalizeText,
-    keyMatches: keyMatches
+    keyMatches: keyMatches,
+    kanaToHangul: kanaToHangul,
+    pinyinToHangul: pinyinToHangul,
+    assessPronunciation: assessPronunciation,
+    enWordTip: enWordTip,
+    jaCharTip: jaCharTip,
+    toneOf: toneOf,
+    buildSysPrompt: buildSysPrompt
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
